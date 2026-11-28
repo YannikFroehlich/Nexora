@@ -187,7 +187,9 @@ class LoginForm(AuthenticationForm):
 
         super().confirm_login_allowed(user)
         if not oidc.local_login_allowed(user):
-            raise forms.ValidationError(_("Please sign in with your yfserver account."), code="oidc_only")
+            raise forms.ValidationError(
+                _("Please sign in with your yfserver account."), code="oidc_only"
+            )
 
 
 class SignUpForm(UserCreationForm):

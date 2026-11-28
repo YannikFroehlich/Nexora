@@ -235,10 +235,14 @@ class OIDCOnlyTests(TestCase):
     def setUp(self):
         user_model = get_user_model()
         self.user = user_model.objects.create_user("ada", "ada@example.com", "pw-123456789")
-        self.admin = user_model.objects.create_user("root", "root@example.com", "pw-123456789", is_staff=True)
+        self.admin = user_model.objects.create_user(
+            "root", "root@example.com", "pw-123456789", is_staff=True
+        )
 
     def password_login(self, username):
-        return self.client.post(reverse("login"), {"username": username, "password": "pw-123456789"})
+        return self.client.post(
+            reverse("login"), {"username": username, "password": "pw-123456789"}
+        )
 
     def test_login_page_offers_password_only_as_break_glass(self):
         response = self.client.get(reverse("login"))
@@ -256,7 +260,9 @@ class OIDCOnlyTests(TestCase):
 
     def test_signup_and_password_reset_lead_to_login(self):
         for name in ("signup", "password_reset"):
-            self.assertRedirects(self.client.get(reverse(name)), reverse("login"), fetch_redirect_response=False)
+            self.assertRedirects(
+                self.client.get(reverse(name)), reverse("login"), fetch_redirect_response=False
+            )
 
     @override_settings(OIDC_CLIENT_SECRET="")
     def test_has_no_effect_without_keycloak(self):
