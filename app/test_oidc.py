@@ -246,7 +246,7 @@ class OIDCOnlyTests(TestCase):
 
     def test_login_page_offers_password_only_as_break_glass(self):
         response = self.client.get(reverse("login"))
-        self.assertContains(response, 'class="auth-break-glass"')
+        self.assertContains(response, 'class="auth-break-glass ')
         self.assertNotContains(response, reverse("signup"))
         self.assertNotContains(response, reverse("password_reset"))
 
