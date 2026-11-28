@@ -5524,3 +5524,18 @@ msgstr "Bitte melde dich mit deinem yfserver-Konto an."
 
 msgid "Emergency sign-in for administrators"
 msgstr "Notfall-Login für Administratoren"
+
+msgid "All apps"
+msgstr "Alle Apps"
+
+msgid "part of"
+msgstr "Teil von"
+
+msgid "Color mode"
+msgstr "Farbmodus"
+
+msgid "light"
+msgstr "hell"
+
+msgid "dark"
+msgstr "dunkel"
