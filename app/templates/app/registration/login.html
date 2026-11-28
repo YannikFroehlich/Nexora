@@ -1,105 +1,125 @@
-{% extends "app/base.html" %}
-{% load i18n %}
-{% load static %}
-
-{% block title %}{% translate "Sign in" %} • Nexora{% endblock %}
-
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v={{ APP_VERSION }}">
-{% endblock %}
-
-{% block breadcrumbs %}
-    <nav class="breadcrumbs" aria-label="{% translate 'Breadcrumb' %}">
-        <ol>
-            <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
-            <li aria-current="page">{% translate "Sign in" %}</li>
-        </ol>
+{% load i18n static %}{% get_current_language as CURRENT_LANGUAGE %}<!DOCTYPE html>
+{# Sign-in page in the shared yfserver design (static/yfserver/, source: yfserver-infra/design). #}
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% translate "Sign in" %} • Nexora{{ TITLE_SUFFIX }}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'imgs/icons/nexora_mark.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'imgs/icons/nexora_icon.png' %}">
+    <link rel="preload" href="{% static 'yfserver/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'yfserver/yfserver.css' %}?v={{ APP_VERSION }}">
+    <script src="{% static 'yfserver/yfserver.js' %}?v={{ APP_VERSION }}"></script>
+    <style>
+        :root { --yf-accent: var(--yf-nexora); --yf-on-accent: #06201d; }
+        .auth { min-height: calc(100dvh - 57px - 64px); display: grid; place-items: center; padding: 40px 0; }
+        .auth .yf-card { width: min(440px, 100%); }
+        .app { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+        .app img { width: 40px; height: 40px; }
+        .auth .yf-field label { color: var(--yf-muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+        .auth-error-summary { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--yf-down); background: color-mix(in srgb, var(--yf-down) 8%, var(--yf-unit)); font-size: 14px; }
+        .auth-error-summary ul { margin: 0; padding-left: 18px; }
+        .auth-error-summary h2 { margin: 0 0 4px; font-size: 14px; }
+        .auth-error-summary:focus { outline: 2px solid var(--yf-down); outline-offset: 2px; }
+        .links { margin: 18px 0 0; display: grid; gap: 6px; font-size: 14px; color: var(--yf-muted); }
+        .links a { color: var(--yf-text); }
+        .yf-foot { margin-top: 0; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+</head>
+<body class="yf-page">
+<div class="yf-wrap">
+    <nav class="yf-bar">
+        <span class="yf-wordmark is-small">yfserver<span class="dot">.</span><span class="tld">de</span></span>
+        <span class="yf-spacer"></span>
+        <a class="yf-link" href="{% url 'home' %}">Nexora</a>
+        <a class="yf-link" href="https://my.yfserver.de">{% translate "All apps" %}</a>
     </nav>
-{% endblock %}
 
-{% block content %}
-    <section class="auth-page" aria-labelledby="login-title">
-        <div class="auth-intro">
-            <p class="auth-kicker">{% translate "Nexora account" %}</p>
+    <main class="auth" aria-labelledby="login-title">
+        <section class="yf-card">
+            <div class="app"><img src="{% static 'imgs/icons/nexora_mark.svg' %}" alt=""><span class="yf-label">{% translate "Nexora account" %}</span></div>
             <h1 id="login-title">{% translate "Sign in" %}</h1>
-            <p>{% translate "Sign in to manage your private overlay library." %}</p>
-        </div>
+            <p class="yf-muted">{% translate "Sign in to manage your private overlay library." %}</p>
 
-        <div class="auth-card glass-design card">
             {% if messages %}
-                <div class="auth-messages" role="status" aria-live="polite" aria-atomic="true">
-                    {% for message in messages %}
-                        <p>{{ message }}</p>
-                    {% endfor %}
+                <div class="yf-errors" role="status" aria-live="polite" aria-atomic="true">
+                    {% for message in messages %}<div>{{ message }}</div>{% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="auth-error-summary" role="alert" tabindex="-1" data-error-summary>
+                    <h2>{% translate "Check your entries" %}</h2>
+                    <ul>
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li><a href="#{{ field.auto_id }}">{{ field.label }}: {{ error }}</a></li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
                 </div>
             {% endif %}
 
             {% if OIDC_ENABLED %}
-                <a class="btn action-button auth-submit" href="{% url 'oidc_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+                <a class="yf-btn is-accent is-block" href="{% url 'oidc_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
                     {% translate "Sign in with yfserver account" %}
                 </a>
-                {% if OIDC_ONLY %}
-                    <details class="auth-break-glass">
-                        <summary class="auth-switch">{% translate "Emergency sign-in for administrators" %}</summary>
-                {% else %}
-                    <p class="auth-switch">{% translate "Or sign in with your Nexora password:" %}</p>
-                {% endif %}
             {% endif %}
 
-            <form class="auth-form" method="post" action="{% url 'login' %}">
-                {% csrf_token %}
-
-                {% if form.errors %}
-                    <div class="auth-error-summary" role="alert" tabindex="-1" data-error-summary>
-                        <h2>{% translate "Check your entries" %}</h2>
-                        <ul>
-                            {% for field in form %}
-                                {% for error in field.errors %}
-                                    <li><a href="#{{ field.auto_id }}">{{ field.label }}: {{ error }}</a></li>
-                                {% endfor %}
-                            {% endfor %}
-                            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
-                        </ul>
-                    </div>
-                {% endif %}
-
-                {% for field in form %}
-                    <div class="auth-field">
-                        <label for="{{ field.id_for_label }}">
-                            {{ field.label }}
-                            {% if field.field.required %}<span class="auth-required" aria-hidden="true">*</span><span class="sr-only">{% translate "Required" %}</span>{% endif %}
-                        </label>
-                        {{ field }}
-                        {% if field.errors %}
-                            <div class="auth-field__errors" id="{{ field.auto_id }}_error">{{ field.errors }}</div>
-                        {% endif %}
-                    </div>
-                {% endfor %}
-
-                {% if next %}
-                    <input type="hidden" name="next" value="{{ next }}">
-                {% endif %}
-
-                {% if not OIDC_ONLY %}
-                    <p class="auth-switch">
-                        <a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a>
-                    </p>
-                {% endif %}
-
-                <button class="btn action-button auth-submit" type="submit">
-                    {% translate "Sign in" %}
-                </button>
-            </form>
-            {% if OIDC_ONLY %}</details>{% endif %}
-
-            {% if SIGNUP_ENABLED %}
-                <p class="auth-switch">
-                    {% translate "No account yet?" %}
-                    <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
-                        {% translate "Create account" %}
-                    </a>
-                </p>
+            {% if OIDC_ONLY %}
+                <details class="auth-break-glass" {% if form.errors %}open{% endif %}>
+                    <summary class="yf-divider">{% translate "Emergency sign-in for administrators" %}</summary>
+            {% elif OIDC_ENABLED %}
+                <div class="yf-divider">{% translate "Or sign in with your Nexora password:" %}</div>
             {% endif %}
+
+                <form class="yf-form" method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="yf-field">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}<span aria-hidden="true">*</span><span class="sr-only">{% translate "Required" %}</span>{% endif %}
+                            </label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div id="{{ field.auto_id }}_error">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                    <p><button class="yf-btn is-ghost is-block" type="submit">{% translate "Sign in" %}</button></p>
+                </form>
+
+            {% if OIDC_ONLY %}
+                </details>
+            {% else %}
+                <div class="links">
+                    <a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a>
+                    {% if SIGNUP_ENABLED %}
+                        <span>{% translate "No account yet?" %}
+                            <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create account" %}</a></span>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+<footer class="yf-foot">
+    <div class="yf-wrap">
+        <span>Nexora · {% translate "part of" %} yfserver.de</span>
+        <div class="yf-seg" data-yf-theme role="group" aria-label="{% translate 'Color mode' %}">
+            <button type="button" data-mode="auto">auto</button><button type="button" data-mode="light">{% translate "light" %}</button><button type="button" data-mode="dark">{% translate "dark" %}</button>
         </div>
-    </section>
-{% endblock %}
+    </div>
+</footer>
+<script>
+    // Focus the error summary so screen readers announce it (same as base.js on the other pages).
+    const errorSummary = document.querySelector("[data-error-summary]");
+    if (errorSummary) addEventListener("load", () => errorSummary.focus(), {once: true});
+</script>
+</body>
+</html>
