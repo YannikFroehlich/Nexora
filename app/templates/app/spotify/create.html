@@ -5,8 +5,8 @@
 {% block title %}{% if is_create %}{% translate "Create Spotify Overlay" %}{% else %}{{ overlay.display_name }}{% endif %}{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/spotify.css' %}?v={{ APP_VERSION }}">
-    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}?v={{ APP_VERSION }}">
+    <link rel="stylesheet" href="{% static 'css/spotify.css' %}">
+    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}">
 {% endblock %}
 
 {% block breadcrumbs %}
@@ -456,8 +456,8 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'js/overlay-branding.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/canvas-editor.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/spotify.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/editor-state.js' %}?v={{ APP_VERSION }}"></script>
+    <script src="{% static 'js/overlay-branding.js' %}"></script>
+    <script src="{% static 'js/canvas-editor.js' %}"></script>
+    <script src="{% static 'js/spotify.js' %}"></script>
+    <script src="{% static 'js/editor-state.js' %}"></script>
 {% endblock %}

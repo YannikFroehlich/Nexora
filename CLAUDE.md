@@ -157,7 +157,7 @@ publish globals:
   goes through `innerHTML`). Both the OBS page and the editor preview read the initial state from
   the `chat-initial-state` `json_script`.
 
-Static assets are cache-busted with `?v={{ APP_VERSION }}` (from `APP_VERSION` or the `VERSION` file).
+Static assets are cache-busted by `CompressedManifestStaticFilesStorage` (content hash in the file name, production only); link them with plain `{% static %}`, no `?v=`.
 
 ### Config
 

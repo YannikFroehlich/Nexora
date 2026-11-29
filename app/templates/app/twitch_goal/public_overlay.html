@@ -6,8 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="{% static 'css/twitch-goal.css' %}?v={{ APP_VERSION }}">
-    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}?v={{ APP_VERSION }}">
+    <link rel="stylesheet" href="{% static 'css/twitch-goal.css' %}">
+    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}">
     <title>{{ overlay.display_name }}</title>
 </head>
 <body
@@ -23,8 +23,8 @@
     </main>
     <canvas class="twitch-celebration-canvas" data-celebration-canvas aria-hidden="true"></canvas>
     {{ initial_state|json_script:"twitch-goal-state" }}
-    <script src="{% static 'js/polling.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/overlay-branding.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/twitch-goal.js' %}?v={{ APP_VERSION }}"></script>
+    <script src="{% static 'js/polling.js' %}"></script>
+    <script src="{% static 'js/overlay-branding.js' %}"></script>
+    <script src="{% static 'js/twitch-goal.js' %}"></script>
 </body>
 </html>

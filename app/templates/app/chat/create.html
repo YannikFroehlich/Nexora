@@ -5,9 +5,9 @@
 {% block title %}{% if is_create %}{% translate "Create chat overlay" %}{% else %}{{ chat.display_name }}{% endif %} • Nexora{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/timer.css' %}?v={{ APP_VERSION }}">
-    <link rel="stylesheet" href="{% static 'css/chat.css' %}?v={{ APP_VERSION }}">
-    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}?v={{ APP_VERSION }}">
+    <link rel="stylesheet" href="{% static 'css/timer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}">
+    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}">
 {% endblock %}
 
 {% block breadcrumbs %}
@@ -245,7 +245,7 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'js/overlay-branding.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/chat.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/editor-state.js' %}?v={{ APP_VERSION }}"></script>
+    <script src="{% static 'js/overlay-branding.js' %}"></script>
+    <script src="{% static 'js/chat.js' %}"></script>
+    <script src="{% static 'js/editor-state.js' %}"></script>
 {% endblock %}

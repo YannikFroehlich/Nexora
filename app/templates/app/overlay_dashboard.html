@@ -7,7 +7,7 @@
 {% block meta_description %}{% translate "Manage your Twitch goals, Spotify, score, timer and Win Challenge overlays in one place." %}{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v={{ APP_VERSION }}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 {% endblock %}
 
 {% block breadcrumbs %}
@@ -892,5 +892,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'js/dashboard.js' %}?v={{ APP_VERSION }}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
 {% endblock %}
