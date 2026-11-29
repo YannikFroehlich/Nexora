@@ -7,7 +7,7 @@
 {% block meta_description %}{% translate "Try Nexora's interactive Spotify, Twitch Goal, Win Challenge, stream timer and Score HUD overlay demos without creating an account." %}{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/demo.css' %}?v={{ APP_VERSION }}">
+    <link rel="stylesheet" href="{% static 'css/demo.css' %}">
 {% endblock %}
 
 {% block breadcrumbs %}
@@ -314,5 +314,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'js/demo.js' %}?v={{ APP_VERSION }}"></script>
+    <script src="{% static 'js/demo.js' %}"></script>
 {% endblock %}
