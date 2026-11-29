@@ -287,7 +287,7 @@ def b64url(data):
 SIGNING_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
 
-def logout_token(key=SIGNING_KEY, **overrides):
+def logout_token(key=SIGNING_KEY, kid="k1", **overrides):
     claims = {
         "iss": ISSUER,
         "aud": "nexora",
@@ -298,7 +298,7 @@ def logout_token(key=SIGNING_KEY, **overrides):
     }
     claims.update(overrides)
     claims = {name: value for name, value in claims.items() if value is not None}
-    header = b64url(json.dumps({"alg": "RS256", "kid": "k1", "typ": "JWT"}).encode())
+    header = b64url(json.dumps({"alg": "RS256", "kid": kid, "typ": "JWT"}).encode())
     body = b64url(json.dumps(claims).encode())
     signature = key.sign(f"{header}.{body}".encode(), padding.PKCS1v15(), hashes.SHA256())
     return f"{header}.{body}.{b64url(signature)}"
@@ -353,6 +353,7 @@ class BackchannelLogoutTests(TestCase):
             logout_token(key=other_key),
             logout_token(aud="other-client"),
             logout_token(nonce="id-token"),
+            logout_token(kid=["k1"]),
             "",
         ):
             with self.subTest(token=token):
@@ -391,4 +392,11 @@ class BackchannelLogoutTests(TestCase):
         oidc_backchannel._jwks_cache.clear()
         with patch("app.oidc_backchannel.urlrequest.urlopen", side_effect=urlerror.URLError("x")):
             self.assertEqual(self.post(logout_token()).status_code, 400)
+        self.assertEqual(len(self.remaining()), 3)
+
+    def test_unknown_key_id_refetches_at_most_once_per_cooldown(self):
+        oidc_backchannel._jwks_cache[ISSUER] = (time.time(), {"k0": SIGNING_KEY.public_key()})
+        with patch("app.oidc_backchannel.urlrequest.urlopen") as urlopen:
+            self.assertEqual(self.post(logout_token()).status_code, 400)
+        urlopen.assert_not_called()
         self.assertEqual(len(self.remaining()), 3)
