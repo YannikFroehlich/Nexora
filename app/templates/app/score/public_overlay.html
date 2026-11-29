@@ -7,8 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="{% static 'css/score.css' %}?v={{ APP_VERSION }}">
-    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}?v={{ APP_VERSION }}">
+    <link rel="stylesheet" href="{% static 'css/score.css' %}">
+    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}">
     <title>{{ overlay.display_name }}</title>
 </head>
 <body
@@ -22,8 +22,8 @@
         {% include "app/score/_overlay.html" %}
     </main>
     {{ overlay.state_payload|json_script:"score-state" }}
-    <script src="{% static 'js/polling.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/overlay-branding.js' %}?v={{ APP_VERSION }}"></script>
-    <script src="{% static 'js/score.js' %}?v={{ APP_VERSION }}"></script>
+    <script src="{% static 'js/polling.js' %}"></script>
+    <script src="{% static 'js/overlay-branding.js' %}"></script>
+    <script src="{% static 'js/score.js' %}"></script>
 </body>
 </html>

@@ -136,8 +136,9 @@ exponential backoff to 30 s, slower cadence while `document.hidden`);
 `app/static/js/overlay-branding.js`; `app/static/js/canvas-editor.js` → `window.NexoraCanvasEditor`
 (drag, resize handles and arrow-key nudging for the Spotify, Score and Twitch Goal canvases);
 `app/static/js/overlay-layout.js` → `window.NexoraLayout` (the optional free canvas of Timer and Win
-Challenge, `OverlayLayoutMixin` in `models.py`). Static assets are cache-busted with
-`?v={{ APP_VERSION }}` from the `VERSION` file, so bump it on every release that changes CSS or JS.
+Challenge, `OverlayLayoutMixin` in `models.py`). Static assets are cache-busted by
+`CompressedManifestStaticFilesStorage` (content hash in the file name), so link them with plain
+`{% static %}` and no `?v=`.
 
 ## Testing Guidelines
 
