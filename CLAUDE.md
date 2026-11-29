@@ -110,6 +110,13 @@ Each has a view module in [app/views/](app/views/), a template dir under
   token carries `groups`, membership in `admins` sets `is_staff`/`is_superuser`;
   `OIDC_REQUIRED_GROUP` limits sign-in (dev instance: `dev-access`). `OIDC_ONLY=true` makes Keycloak the only login: password sign-in is left to staff as break-glass (`oidc.local_login_allowed`), sign-up and password reset redirect to login. Logout also ends the Keycloak
   session. The password login stays as a fallback until all apps are migrated.
+  Signing out of Keycloak anywhere (e.g. the portal) also ends Nexora sessions: Keycloak POSTs a
+  signed `logout_token` to `/accounts/oidc/backchannel-logout/` (`oidc_backchannel_logout`,
+  verified against the realm JWKS by [app/oidc_backchannel.py](app/oidc_backchannel.py)), which
+  deletes the sessions whose `oidc_sid` (stored at sign-in) matches the token's `sid`, or all
+  sessions of the subject's user when there is no `sid`. The Keycloak client needs "Backchannel
+  logout URL" = `https://<host>/accounts/oidc/backchannel-logout/` and "Backchannel logout session
+  required" on.
 - [app/encrypted_fields.py](app/encrypted_fields.py) — `EncryptedTextField` (Fernet, `fernet$`
   prefix) used for all OAuth tokens. The key comes from `NEXORA_OAUTH_TOKEN_ENCRYPTION_KEY`, falls
   back to `SPOTIFY_TOKEN_ENCRYPTION_KEY`, then to a digest of `DJANGO_SECRET_KEY`. Changing the

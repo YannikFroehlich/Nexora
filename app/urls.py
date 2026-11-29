@@ -26,6 +26,11 @@ urlpatterns = [
     path("accounts/oidc/login/", views.oidc_login, name="oidc_login"),
     path("accounts/oidc/callback/", views.oidc_callback, name="oidc_callback"),
     path(
+        "accounts/oidc/backchannel-logout/",
+        views.oidc_backchannel_logout,
+        name="oidc_backchannel_logout",
+    ),
+    path(
         "accounts/password-reset/",
         views.RateLimitedPasswordResetView.as_view(
             template_name="app/registration/password_reset.html",

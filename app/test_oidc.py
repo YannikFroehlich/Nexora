@@ -5,13 +5,18 @@ from unittest.mock import MagicMock, patch
 from urllib import error as urlerror
 from urllib.parse import parse_qs, urlsplit
 
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from django.contrib.auth import get_user_model
 from django.contrib.messages import get_messages
+from django.contrib.sessions.backends.db import SessionStore
+from django.contrib.sessions.models import Session
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from app import oidc_backchannel
 from app.models import OIDCIdentity
-from app.views.oidc import ID_TOKEN_SESSION_KEY, LOGIN_SESSION_KEY
+from app.views.oidc import ID_TOKEN_SESSION_KEY, LOGIN_SESSION_KEY, SID_SESSION_KEY
 
 ISSUER = "https://auth.example.test/realms/yfserver"
 OIDC_SETTINGS = {
@@ -107,11 +112,16 @@ class OIDCLoginTests(TestCase):
         self.assertFalse(user.has_usable_password())
         self.assertEqual(user.oidc_identity.subject, "kc-user-1")
         self.assertIn(ID_TOKEN_SESSION_KEY, self.client.session)
+        self.assertNotIn(SID_SESSION_KEY, self.client.session)
         token_request = urlopen.call_args.args[0]
         sent = parse_qs(token_request.data.decode())
         self.assertEqual(sent["client_secret"], ["client-secret"])
         self.assertIn("code_verifier", sent)
         self.assertTrue(token_request.get_header("User-agent").startswith("Nexora/"))
+
+    def test_callback_stores_keycloak_session_id(self):
+        self.finish_login(fake_id_token(sid="kc-session-1"))
+        self.assertEqual(self.client.session[SID_SESSION_KEY], "kc-session-1")
 
     def test_callback_links_existing_account_by_verified_email(self):
         existing = get_user_model().objects.create_user("local", "Streamer@Example.com", "pw")
@@ -268,3 +278,125 @@ class OIDCOnlyTests(TestCase):
     def test_has_no_effect_without_keycloak(self):
         self.password_login("ada")
         self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+
+def b64url(data):
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
+SIGNING_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+def logout_token(key=SIGNING_KEY, kid="k1", **overrides):
+    claims = {
+        "iss": ISSUER,
+        "aud": "nexora",
+        "iat": time.time(),
+        "sid": "kc-session-1",
+        "sub": "kc-user-1",
+        "events": {oidc_backchannel.BACKCHANNEL_EVENT: {}},
+    }
+    claims.update(overrides)
+    claims = {name: value for name, value in claims.items() if value is not None}
+    header = b64url(json.dumps({"alg": "RS256", "kid": kid, "typ": "JWT"}).encode())
+    body = b64url(json.dumps(claims).encode())
+    signature = key.sign(f"{header}.{body}".encode(), padding.PKCS1v15(), hashes.SHA256())
+    return f"{header}.{body}.{b64url(signature)}"
+
+
+@override_settings(**OIDC_SETTINGS)
+class BackchannelLogoutTests(TestCase):
+    def setUp(self):
+        cache = {ISSUER: (time.time(), {"k1": SIGNING_KEY.public_key()})}
+        patcher = patch.dict(oidc_backchannel._jwks_cache, cache, clear=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.user = get_user_model().objects.create_user("ada")
+        OIDCIdentity.objects.create(user=self.user, subject="kc-user-1")
+        self.other = get_user_model().objects.create_user("bob")
+        self.matching = self.session(self.user, "kc-session-1")
+        self.same_user_other_sid = self.session(self.user, "kc-session-2")
+        self.foreign = self.session(self.other, "kc-session-3")
+
+    def session(self, user, sid):
+        store = SessionStore()
+        store["_auth_user_id"] = str(user.pk)
+        store[SID_SESSION_KEY] = sid
+        store.create()
+        return store.session_key
+
+    def post(self, token):
+        return self.client.post(reverse("oidc_backchannel_logout"), {"logout_token": token})
+
+    def remaining(self):
+        return set(Session.objects.values_list("session_key", flat=True))
+
+    def test_ends_only_the_session_with_matching_sid(self):
+        response = self.post(logout_token())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Cache-Control"], "no-store")
+        self.assertEqual(self.remaining(), {self.same_user_other_sid, self.foreign})
+
+    def test_token_without_sid_ends_all_sessions_of_the_subject(self):
+        self.assertEqual(self.post(logout_token(sid=None)).status_code, 200)
+        self.assertEqual(self.remaining(), {self.foreign})
+
+    def test_unknown_session_or_subject_is_fine(self):
+        for token in (logout_token(sid="gone"), logout_token(sid=None, sub="nobody")):
+            with self.subTest(token=token):
+                self.assertEqual(self.post(token).status_code, 200)
+        self.assertEqual(len(self.remaining()), 3)
+
+    def test_invalid_tokens_are_rejected_and_sessions_stay(self):
+        other_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        for token in (
+            logout_token(key=other_key),
+            logout_token(aud="other-client"),
+            logout_token(nonce="id-token"),
+            logout_token(kid=["k1"]),
+            "",
+        ):
+            with self.subTest(token=token):
+                response = self.post(token)
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response["Cache-Control"], "no-store")
+        self.assertEqual(len(self.remaining()), 3)
+
+    def test_only_post_is_allowed(self):
+        self.assertEqual(self.client.get(reverse("oidc_backchannel_logout")).status_code, 405)
+
+    @override_settings(OIDC_CLIENT_SECRET="")
+    def test_unavailable_without_keycloak(self):
+        self.assertEqual(self.post(logout_token()).status_code, 404)
+        self.assertEqual(len(self.remaining()), 3)
+
+    def test_signing_keys_are_fetched_from_keycloak(self):
+        numbers = SIGNING_KEY.public_key().public_numbers()
+        jwk = {
+            "kid": "k1",
+            "kty": "RSA",
+            "use": "sig",
+            "n": b64url(numbers.n.to_bytes(256, "big")),
+            "e": b64url(numbers.e.to_bytes(3, "big")),
+        }
+        oidc_backchannel._jwks_cache.clear()
+        with patch("app.oidc_backchannel.urlrequest.urlopen") as urlopen:
+            urlopen.return_value = token_response("unused")
+            urlopen.return_value.read.return_value = json.dumps({"keys": [jwk]}).encode()
+            self.assertEqual(self.post(logout_token()).status_code, 200)
+        jwks_request = urlopen.call_args.args[0]
+        self.assertEqual(jwks_request.full_url, f"{ISSUER}/protocol/openid-connect/certs")
+        self.assertTrue(jwks_request.get_header("User-agent").startswith("Nexora/"))
+
+    def test_unreachable_signing_keys_reject_the_token(self):
+        oidc_backchannel._jwks_cache.clear()
+        with patch("app.oidc_backchannel.urlrequest.urlopen", side_effect=urlerror.URLError("x")):
+            self.assertEqual(self.post(logout_token()).status_code, 400)
+        self.assertEqual(len(self.remaining()), 3)
+
+    def test_unknown_key_id_refetches_at_most_once_per_cooldown(self):
+        oidc_backchannel._jwks_cache[ISSUER] = (time.time(), {"k0": SIGNING_KEY.public_key()})
+        with patch("app.oidc_backchannel.urlrequest.urlopen") as urlopen:
+            self.assertEqual(self.post(logout_token()).status_code, 400)
+        urlopen.assert_not_called()
+        self.assertEqual(len(self.remaining()), 3)
