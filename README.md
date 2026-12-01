@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="Version" src="https://img.shields.io/badge/version-1.5.0-7c3aed?style=for-the-badge">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img alt="Django" src="https://img.shields.io/badge/Django-6.0.7-092E20?style=for-the-badge&logo=django&logoColor=white">
+  <img alt="Django" src="https://img.shields.io/badge/Django-6.1.3-092E20?style=for-the-badge&logo=django&logoColor=white">
   <img alt="OBS" src="https://img.shields.io/badge/OBS-Browser_Source-302E31?style=for-the-badge&logo=obsstudio&logoColor=white">
 </p>
 
@@ -134,16 +134,43 @@ Show your Twitch chat on stream, including the emotes your community actually us
 - Colors, opacity, border, corner radius, text and emote size, spacing, text shadow, Twitch or fixed name colors
 - Live editor preview with sample messages and the real chat of the configured channel
 
+### 🔔 Twitch Alert overlay
+
+Play follow, subscription, gift, cheer and raid alerts as they happen on your channel.
+
+- Delivered by Twitch EventSub webhooks with HMAC-verified signatures
+- Uses the same encrypted Twitch connection as the goal overlays
+- Each alert type switchable, with minimum bits and minimum raid viewers
+- Custom alert texts with `{name}` and `{amount}` placeholders, optional user message
+- Minimal, glass and neon designs with pop, slide or fade animation
+- Built-in alert sounds with adjustable volume and alert duration
+- Test alerts in the editor, so the design can be tried without a live event
+
+### 🎬 Stream Scenes overlay
+
+A full-screen 1920 × 1080 scene for the start, breaks, and end of a stream.
+
+- Starting soon, Be right back and Stream ending scenes in one overlay
+- Separate headline and message per scene
+- Optional countdown for the starting and break scenes, restarted on every switch
+- Minimal, glass and neon designs with configurable colors, sizes, border and shadow
+- Switch scenes live from the editor or a remote-control URL
+
 ### 🌍 Platform
 
 - German and English user interface
 - Responsive glass-style design
 - Light and dark themes
 - User accounts with private overlay libraries
+- Optional central sign-in through Keycloak (OpenID Connect), including back-channel logout
 - Owner-based access control for all management pages and actions
 - Public OBS overlay URLs protected by hard-to-guess UUID tokens
 - Regeneratable public OBS URLs for immediate revocation
 - Conditional state requests with overlap prevention and error backoff
+- Remote-control URLs for Score HUD, Stream Timer, Stream Scenes and Win Challenge actions,
+  e.g. for a Stream Deck
+- Duplicate and JSON import/export for every overlay type
+- Template gallery: save an overlay's branding and style as a preset and apply it to any type
 - Automatic version history with the 30 most recent distinct states and one-click restore
 - Built-in font presets including Arial, Verdana, Georgia, Times New Roman, and Courier New
 - Reusable custom fonts, logos, and background images across all overlay types
@@ -178,7 +205,8 @@ Management pages require an authenticated account. Public UUID-based overlay URL
 - `pip`
 - Git when cloning the repository
 - A Spotify Developer app when using the Spotify overlay
-- A Twitch Developer application when using Twitch Goal overlays
+- A Twitch Developer application when using Twitch Goal or Twitch Alert overlays
+- A Keycloak realm only when using central sign-in
 
 ### 1. Prepare the project
 
@@ -342,6 +370,37 @@ The editor also validates actively used connections at least hourly. Revoked or
 invalid credentials are marked for reconnection; public overlays never expose
 tokens, scopes or internal Twitch errors.
 
+Twitch Alert overlays additionally need the `bits:read` scope for cheers and a
+public HTTPS address: Twitch only delivers EventSub webhooks to
+`https://<your-host>/twitch/eventsub/`, derived from the origin of
+`TWITCH_REDIRECT_URI`. Locally, use the test alerts in the editor instead.
+
+## 🔑 Keycloak sign-in (optional)
+
+Nexora can sign users in through a Keycloak realm with the OpenID Connect code
+flow (PKCE). It is enabled as soon as issuer, client ID and client secret are set:
+
+```env
+OIDC_ISSUER=https://keycloak.example/realms/your-realm
+OIDC_CLIENT_ID=nexora
+OIDC_CLIENT_SECRET=your-client-secret
+OIDC_REQUIRED_GROUP=
+OIDC_ONLY=false
+```
+
+1. Create a confidential client in Keycloak with the redirect URI
+   `https://<your-host>/accounts/oidc/callback/`.
+2. Set **Backchannel logout URL** to `https://<your-host>/accounts/oidc/backchannel-logout/`
+   and enable **Backchannel logout session required**, so signing out of Keycloak
+   anywhere also ends the Nexora session.
+3. Add a `groups` claim to the ID token if group rules should apply: members of
+   `admins` become Nexora staff, and `OIDC_REQUIRED_GROUP` limits sign-in to one group.
+
+Users are matched by their Keycloak subject, linked once to an existing account
+by verified email, and created otherwise. With `OIDC_ONLY=true` Keycloak is the
+only login: sign-up and password reset are off, and the password form stays
+available to staff as a break-glass login.
+
 ## 📧 Email setup (password reset)
 
 Nexora sends password reset links by email. For local development, no
@@ -420,19 +479,30 @@ Nexora/
 │   ├── templates/           # Pages, editors, authentication, and overlays
 │   ├── forms.py             # Forms and input validation
 │   ├── models.py            # Overlay, OAuth connection, and runtime models
+│   ├── oidc.py              # Keycloak sign-in (OpenID Connect code flow)
+│   ├── oidc_backchannel.py  # Keycloak back-channel logout token verification
+│   ├── overlay_presets.py   # Template gallery: cross-type style presets
+│   ├── overlay_transfer.py  # JSON export/import and duplication
 │   ├── overlay_versions.py  # Version snapshots, retention, and restore logic
 │   ├── spotify_api.py       # Spotify OAuth and playback API client
-│   ├── twitch_api.py        # Twitch OAuth, Helix cache, and goal state client
+│   ├── twitch_api.py        # Twitch OAuth, Helix cache, goal state, and EventSub
 │   ├── upload_validators.py # Image and font upload validation
 │   ├── urls.py              # Application routes
 │   ├── views/               # Feature-oriented HTTP views
+│   │   ├── account.py       # Account settings and deletion
+│   │   ├── chat.py          # Twitch Chat editor and public overlay views
 │   │   ├── common.py        # Shared OBS, ETag, export, and response helpers
 │   │   ├── dashboard.py     # Shared overlay dashboard and imports
+│   │   ├── oidc.py          # Keycloak login, callback, and logout views
 │   │   ├── pages.py         # Public pages and authentication
+│   │   ├── presets.py       # Template gallery views
+│   │   ├── scene.py         # Stream Scenes editor, control, and public views
 │   │   ├── score.py         # Score HUD management and overlay views
 │   │   ├── spotify.py       # Spotify management and public overlay views
 │   │   ├── timer.py         # Timer management and public overlay views
-│   │   ├── twitch_goal.py   # Twitch Goal editor, OAuth, and public views
+│   │   ├── twitch_alert.py  # Twitch Alert editor, EventSub callback, and public views
+│   │   ├── twitch_goal.py   # Twitch Goal editor and public views
+│   │   ├── twitch_oauth.py  # Shared Twitch OAuth connect and disconnect
 │   │   └── winchallenge.py  # Win Challenge management and overlay views
 │   └── e2e_tests.py         # Playwright editor and OBS browser tests
 ├── locale/                  # German and English translations
@@ -458,6 +528,9 @@ Nexora/
 | About | `/about/` | Public |
 | Sign in | `/accounts/login/` | Public |
 | Create account | `/accounts/signup/` | Public |
+| Keycloak sign-in | `/accounts/oidc/login/` | Public |
+| Overlay dashboard | `/overlays/` | Authenticated |
+| Template gallery | `/presets/` | Authenticated |
 | Spotify overlays | `/spotify/` | Authenticated |
 | New Spotify overlay | `/spotify/new/` | Authenticated |
 | Twitch Goal overlays | `/goals/` | Authenticated |
@@ -470,9 +543,15 @@ Nexora/
 | New Win Challenge | `/winchallenges/new/` | Authenticated |
 | Chat overlays | `/chats/` | Authenticated |
 | New chat overlay | `/chats/new/` | Authenticated |
+| Twitch Alert overlays | `/alerts/` | Authenticated |
+| New Twitch Alert overlay | `/alerts/new/` | Authenticated |
+| Stream Scenes | `/scenes/` | Authenticated |
+| New Stream Scenes overlay | `/scenes/new/` | Authenticated |
+| Twitch EventSub callback | `/twitch/eventsub/` | Twitch (signed) |
 | Django admin | `/admin/` | Staff |
 
-Public OBS routes are generated individually for each overlay and use UUID tokens.
+Public OBS routes and remote-control URLs are generated individually for each
+overlay and use UUID tokens.
 
 ## 🌐 Update translations
 
@@ -989,8 +1068,7 @@ described above. Before exposing Nexora publicly, at minimum:
 
 ## 🗺️ Possible next steps
 
-- Additional overlay types such as counters, lower thirds, and social alerts
-- Template gallery and reusable personal presets
+- Additional overlay types such as counters and lower thirds
 - WebSocket- or Server-Sent Events-based live updates
 - Visual regression snapshots for multiple overlay themes and resolutions
 
