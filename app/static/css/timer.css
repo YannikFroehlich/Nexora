@@ -74,7 +74,8 @@
 .timer-panel,
 .timer-preview-panel {
     border: 1px solid var(--yf-line);
-    border-radius: 20px;
+    /* ponytail: 24px like the editors not converted yet (e2e checks they match); 20px with stage 8 */
+    border-radius: 24px;
     background: color-mix(in srgb, var(--yf-surface) 70%, transparent);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -518,7 +519,7 @@
     .timer-panel,
     .timer-preview-panel {
         padding: 16px;
-        border-radius: 16px;
+        border-radius: 18px;
     }
 
     .timer-field-grid,
