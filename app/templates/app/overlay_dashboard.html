@@ -167,7 +167,7 @@
                 <div class="dashboard-grid">
                     {% for overlay in spotify_overlays %}
                         {% url 'spotify_overlay' overlay.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ overlay.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ overlay.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--spotify" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="spotify-dashboard-preview"
@@ -267,7 +267,7 @@
                 <div class="dashboard-grid">
                     {% for challenge in win_challenges %}
                         {% url 'winchallenge_overlay' challenge.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ challenge.display_title|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ challenge.display_title|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--challenge" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="challenge-dashboard-preview"
@@ -373,7 +373,7 @@
                 <div class="dashboard-grid">
                     {% for overlay in score_overlays %}
                         {% url 'score_overlay' overlay.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ overlay.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ overlay.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--score" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="score-dashboard-preview"
@@ -471,7 +471,7 @@
                 <div class="dashboard-grid">
                     {% for overlay in twitch_goal_overlays %}
                         {% url 'twitch_goal_overlay' overlay.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ overlay.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ overlay.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--goal" aria-label="{% translate 'Preview' %}">
                                 <div class="goal-dashboard-preview" style="--goal-bg:{{ overlay.background_rgba }};--goal-accent:{{ overlay.accent_color }};--goal-track:{{ overlay.track_color }};--goal-radius:{{ overlay.corner_radius }}px;">
                                     <span>{% if overlay.goal_type == "followers" %}♥{% else %}★{% endif %}</span>
@@ -528,7 +528,7 @@
                 <div class="dashboard-grid">
                     {% for timer in timer_overlays %}
                         {% url 'timer_overlay' timer.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ timer.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ timer.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--timer" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="timer-dashboard-preview timer-dashboard-preview--{{ timer.design_template }}"
@@ -628,7 +628,7 @@
                 <div class="dashboard-grid">
                     {% for scene in scene_overlays %}
                         {% url 'scene_overlay' scene.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ scene.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ scene.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--timer" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="timer-dashboard-preview timer-dashboard-preview--{{ scene.design_template }}"
@@ -719,7 +719,7 @@
                 <div class="dashboard-grid">
                     {% for chat in chat_overlays %}
                         {% url 'chat_overlay' chat.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ chat.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ chat.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--timer" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="timer-dashboard-preview timer-dashboard-preview--{{ chat.design_template }}"
@@ -813,7 +813,7 @@
                 <div class="dashboard-grid">
                     {% for alert in twitch_alert_overlays %}
                         {% url 'twitch_alert_overlay' alert.public_token as overlay_path %}
-                        <article class="dashboard-card" data-dashboard-name="{{ alert.display_name|lower }}">
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ alert.display_name|lower }}">
                             <div class="dashboard-card__preview dashboard-card__preview--timer" aria-label="{% translate 'Preview' %}">
                                 <div
                                     class="timer-dashboard-preview timer-dashboard-preview--{{ alert.design_template }}"
