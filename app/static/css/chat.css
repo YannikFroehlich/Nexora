@@ -195,20 +195,20 @@
 .chat-fieldset {
     margin: 16px 0 0;
     padding: 16px 16px 4px;
-    border: 1px solid rgba(148, 163, 184, .24);
+    border: 1px solid var(--yf-line);
     border-radius: 16px;
 }
 
 .chat-fieldset legend {
     padding: 0 7px;
-    font-size: .8rem;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .chat-help {
     display: block;
     margin: -6px 0 14px;
-    opacity: .75;
+    color: var(--yf-muted);
 }
 
 .chat-preview-status {
@@ -223,7 +223,7 @@
     height: 8px;
     margin-right: 6px;
     border-radius: 50%;
-    background: #22c55e;
+    background: var(--yf-ok);
 }
 
 .chat-test-button {
