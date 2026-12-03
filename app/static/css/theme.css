@@ -1,85 +1,46 @@
-/* Theme tokens used by shared layouts, components, and page styles. */
+/* Nexora's theme tokens, mapped onto the yfserver design tokens (static/yfserver/yfserver.css).
+   yfserver.css switches the --yf-* values for dark mode, so these follow without a dark block.
+   New styles use --yf-* directly; these names go once nothing uses them (last step of the yfserver design move). */
 
-:root,
-.theme-light {
+:root {
+    /* App color for the light at the top */
+    --yf-glow: color-mix(in srgb, var(--yf-nexora) 38%, transparent);
+    /* Nexora teal, dark enough for text on the light background and light enough on the dark one */
+    --nexora-accent: color-mix(in srgb, var(--yf-nexora) 65%, var(--yf-text));
+
     /* Page and typography */
-    --color-page-bg: #f4f8fb;
-    --color-background-overlay: linear-gradient(
-        90deg,
-        rgba(248, 250, 252, 0.18) 0%,
-        rgba(248, 250, 252, 0.52) 58%,
-        rgba(248, 250, 252, 0.76) 100%
-    );
-    --color-text: #17212b;
-    --color-text-muted: #475569;
-    --color-heading: #0b2230;
+    --color-page-bg: var(--yf-bg);
+    --color-text: var(--yf-text);
+    --color-text-muted: var(--yf-muted);
+    --color-heading: var(--yf-text);
 
     /* Links */
-    --color-link-text: #1e2933;
-    --color-link-hover: #0b665f;
+    --color-link-text: var(--yf-text);
+    --color-link-hover: var(--nexora-accent);
 
-    /* Glass surfaces */
-    --color-glass-bg: rgba(255, 255, 255, 0.7);
-    --color-glass-bg-strong: rgba(255, 255, 255, 0.88);
-    --color-glass-border: rgba(15, 36, 51, 0.2);
-    --color-glass-shadow: rgba(15, 23, 42, 0.22);
-
-    /* Content boxes */
-    --color-box-bg: rgba(255, 255, 255, 0.72);
-    --color-box-border: rgba(15, 118, 110, 0.18);
-
-    /* Buttons */
-    --color-button-bg: #0f766e;
-    --color-button-bg-hover: #115e59;
-    --color-button-text: #ffffff;
-    --color-button-border: #115e59;
-
-    /* Footer */
-    --color-footer-text: #17212b;
-    --color-footer-link: #0f766e;
-
-    /* Overlay type accents */
-    --color-accent-timer: #7c3aed;
-
-    /* Focus states */
-    --color-focus-ring: #0f766e;
-}
-
-.theme-dark,
-[data-theme="dark"] {
-    /* Page and typography */
-    --color-page-bg: #0d141c;
-    --color-background-overlay: rgba(5, 10, 18, 0.68);
-    --color-text: #e8eef4;
-    --color-text-muted: #c1ccd7;
-    --color-heading: #f8fbff;
-
-    /* Links */
-    --color-link-text: #ecfeff;
-    --color-link-hover: #67e8f9;
-
-    /* Glass surfaces */
-    --color-glass-bg: rgba(15, 23, 42, 0.72);
-    --color-glass-bg-strong: rgba(30, 41, 59, 0.88);
-    --color-glass-border: rgba(148, 163, 184, 0.38);
-    --color-glass-shadow: rgba(0, 0, 0, 0.42);
+    /* Surfaces (formerly glass) */
+    --color-glass-bg: color-mix(in srgb, var(--yf-surface) 70%, transparent);
+    --color-glass-bg-strong: var(--yf-surface);
+    --color-glass-border: var(--yf-line-2);
+    --color-glass-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
 
     /* Content boxes */
-    --color-box-bg: rgba(15, 23, 42, 0.78);
-    --color-box-border: rgba(103, 232, 249, 0.2);
+    --color-box-bg: color-mix(in srgb, var(--yf-surface) 80%, transparent);
+    --color-box-border: var(--yf-line);
 
-    /* Buttons */
-    --color-button-bg: #14b8a6;
-    --color-button-bg-hover: #2dd4bf;
-    --color-button-text: #061316;
+    /* Buttons: primary is the text color, as on the other yfserver sites */
+    --color-button-bg: var(--yf-text);
+    --color-button-bg-hover: color-mix(in srgb, var(--yf-text) 85%, var(--yf-bg));
+    --color-button-text: var(--yf-bg);
+    --color-button-border: var(--yf-text);
 
     /* Footer */
-    --color-footer-text: #e8eef4;
-    --color-footer-link: #a5f3fc;
+    --color-footer-text: var(--yf-faint);
+    --color-footer-link: var(--yf-muted);
 
     /* Overlay type accents */
-    --color-accent-timer: #a78bfa;
+    --color-accent-timer: light-dark(#7c3aed, #a78bfa);
 
     /* Focus states */
-    --color-focus-ring: #67e8f9;
+    --color-focus-ring: color-mix(in srgb, var(--yf-text) 50%, transparent);
 }

@@ -887,23 +887,23 @@ body.score-overlay-source {
     }
 }
 
-body.theme-dark .score-panel,
-body.theme-dark .score-preview-panel {
+html.theme-dark .score-panel,
+html.theme-dark .score-preview-panel {
     --score-panel: rgba(15, 23, 42, 0.8);
     --score-panel-border: rgba(148, 163, 184, 0.25);
 }
 
-body.theme-dark .form-control,
-body.theme-dark .color-control,
-body.theme-dark .score-toggle,
-body.theme-dark .score-participant-row,
-body.theme-dark .score-element-list__item,
-body.theme-dark .score-grid-toggle {
+html.theme-dark .form-control,
+html.theme-dark .color-control,
+html.theme-dark .score-toggle,
+html.theme-dark .score-participant-row,
+html.theme-dark .score-element-list__item,
+html.theme-dark .score-grid-toggle {
     background: rgba(15, 23, 42, 0.76);
     color: var(--color-text);
 }
 
-body.theme-dark .score-background-settings {
+html.theme-dark .score-background-settings {
     background:
         linear-gradient(135deg, rgba(56, 189, 248, 0.12), transparent 55%),
         rgba(15, 23, 42, 0.76);

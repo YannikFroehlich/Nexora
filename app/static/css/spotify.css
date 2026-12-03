@@ -1294,39 +1294,39 @@ body.spotify-overlay-source {
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
 }
 
-body.theme-dark .spotify-panel,
-body.theme-dark .spotify-preview-panel,
-body.theme-dark .spotify-card,
-body.theme-dark .spotify-empty-state {
+html.theme-dark .spotify-panel,
+html.theme-dark .spotify-preview-panel,
+html.theme-dark .spotify-card,
+html.theme-dark .spotify-empty-state {
     --spotify-panel: rgba(15, 23, 42, 0.8);
     --spotify-panel-border: rgba(148, 163, 184, 0.25);
 }
 
-body.theme-dark .form-control,
-body.theme-dark .color-control,
-body.theme-dark .element-list__item,
-body.theme-dark .element-palette button,
-body.theme-dark .connection-status {
+html.theme-dark .form-control,
+html.theme-dark .color-control,
+html.theme-dark .element-list__item,
+html.theme-dark .element-palette button,
+html.theme-dark .connection-status {
     background: rgba(15, 23, 42, 0.76);
     color: var(--color-text);
 }
 
-body.theme-dark .spotify-grid-toggle,
-body.theme-dark .spotify-grid-size {
+html.theme-dark .spotify-grid-toggle,
+html.theme-dark .spotify-grid-size {
     background: rgba(15, 23, 42, 0.76);
 }
 
-body.theme-dark .spotify-background-settings {
+html.theme-dark .spotify-background-settings {
     background:
         linear-gradient(135deg, rgba(30, 215, 96, 0.09), transparent 52%),
         rgba(15, 23, 42, 0.76);
 }
 
-body.theme-dark .spotify-background-color-control code {
+html.theme-dark .spotify-background-color-control code {
     background: rgba(15, 23, 42, 0.76);
 }
 
-body.theme-dark .danger-button {
+html.theme-dark .danger-button {
     background: rgba(127, 29, 29, 0.25);
     color: #fecaca;
 }
