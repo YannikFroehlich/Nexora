@@ -76,11 +76,10 @@ main:focus {
     left: 12px;
     z-index: 1000;
     padding: 12px 18px;
-    border: 2px solid var(--color-focus-ring);
-    border-radius: 12px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
-    font-weight: 800;
+    border-radius: 14px;
+    color: var(--yf-bg);
+    background: var(--yf-text);
+    font-weight: 500;
     text-decoration: none;
     transform: translateY(calc(-100% - 24px));
     transition: transform 160ms ease;
@@ -105,117 +104,84 @@ h3 {
     color: var(--color-text-muted);
 }
 
-/* Shared controls */
+/* Shared controls in the look of yfserver's .yf-btn.is-inline: round, hairline, shadow only on hover.
+   .btn is the shape; .glass-design is the secondary look, .action-button the primary one. */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
 
-    min-height: 44px;
+    min-height: 40px;
     box-sizing: border-box;
-    padding: 10px 20px;
-    border-radius: 25px;
+    padding: 8px 18px;
+    border-radius: 999px;
 
-    color: var(--color-link-text);
+    color: var(--yf-text);
     text-decoration: none;
-    font-family: inherit;
-    font-weight: 600;
+    font: 500 14px/1.2 var(--yf-font);
 
     cursor: pointer;
     transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease,
-        color 0.2s ease;
+        transform 0.4s var(--yf-ease),
+        box-shadow 0.4s var(--yf-ease),
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.btn:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.985);
 }
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
     cursor: not-allowed;
-    opacity: 0.58;
+    opacity: 0.5;
+    box-shadow: none;
 }
 
+/* Primary: the text color as background, with the light sweep of .yf-btn.is-primary */
 .action-button {
-    border: 1px solid var(--color-button-border);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--yf-text);
 
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
-    transition: background 0.20s ease;
+    color: var(--yf-bg);
+    background: var(--yf-text);
 }
 
-.action-button:hover,
-.action-button:active {
-    background: var(--color-button-bg-hover);
+.action-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        color-mix(in srgb, var(--yf-bg) 22%, transparent) 50%,
+        transparent 70%
+    );
+    translate: -100% 0;
+    transition: translate 0.9s var(--yf-ease);
 }
 
-/* Shared glass surface */
+.action-button:hover:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--yf-shadow);
+}
+
+.action-button:hover:not(:disabled, [aria-disabled="true"])::after {
+    translate: 100% 0;
+}
+
+/* Secondary surface (buttons and a few cards): hairline on the page surface, no glass blur any more */
 .glass-design {
-    border: 1px solid var(--color-glass-border);
-
-    background: var(--color-glass-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 4px 20px var(--color-glass-shadow);
+    border: 1px solid var(--yf-line-2);
+    background: var(--yf-surface);
 }
 
-.glass-design:not(.card):hover {
-    border-color: var(--color-focus-ring);
-
-    background: var(--color-glass-bg-strong);
-    box-shadow: 0 10px 28px var(--color-glass-shadow);
-}
-
-.glass-design:not(.card):active {
-    box-shadow: 0 4px 14px var(--color-glass-shadow);
-}
-
-/* Reusable themed content blocks */
-.theme-box {
-    padding: 20px;
-    border: 1px solid var(--color-box-border);
-    border-radius: 12px;
-
-    color: var(--color-text);
-    background: var(--color-box-bg);
-    box-shadow: 0 10px 30px var(--color-glass-shadow);
-}
-
-.theme-button {
-    display: inline-block;
-    padding: 10px 18px;
-    border: 1px solid transparent;
-    border-radius: 25px;
-
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
-    text-decoration: none;
-    font-weight: 700;
-
-    cursor: pointer;
-    box-shadow: 0 6px 18px var(--color-glass-shadow);
-    transition:
-        background-color 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
-}
-
-.theme-button:hover {
-    background: var(--color-button-bg-hover);
-    box-shadow: 0 10px 26px var(--color-glass-shadow);
-    transform: translateY(-2px);
-}
-
-.theme-button:active {
-    box-shadow: 0 4px 14px var(--color-glass-shadow);
-    transform: translateY(0) scale(0.98);
-}
-
-.theme-button:focus-visible,
-.glass-design:focus-visible {
-    outline: 3px solid var(--color-focus-ring);
-    outline-offset: 3px;
+.btn.glass-design:hover:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--yf-shadow);
 }
 
 /* Shared editor history and save status */
@@ -225,14 +191,10 @@ h3 {
     justify-content: space-between;
     gap: 18px;
     margin: 0 0 24px;
-    padding: 12px 14px;
-    border-radius: 20px;
-}
-
-.editor-state-toolbar:hover {
-    border-color: var(--color-glass-border) !important;
-    background: var(--color-glass-bg) !important;
-    box-shadow: 0 4px 20px var(--color-glass-shadow) !important;
+    padding: 10px 12px 10px 14px;
+    border: 1px solid var(--yf-line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--yf-surface) 70%, transparent);
 }
 
 .editor-state-toolbar__actions {
@@ -242,18 +204,17 @@ h3 {
 }
 
 .editor-state-toolbar__actions .btn {
-    gap: 10px;
-    min-height: 42px;
-    padding: 8px 14px;
+    min-height: 36px;
+    padding: 6px 14px;
 }
 
+/* Like .yf-kbd: no monospace */
 .editor-state-toolbar kbd {
-    padding: 2px 6px;
-    border: 1px solid var(--color-glass-border);
+    padding: 1px 6px;
+    border: 1px solid var(--yf-line-2);
     border-radius: 6px;
-    color: var(--color-text-muted);
-    background: var(--color-glass-bg-strong);
-    font: 600 0.72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    color: var(--yf-faint);
+    font: 500 11px/1.4 var(--yf-font);
 }
 
 .editor-state-toolbar__status {
@@ -261,37 +222,35 @@ h3 {
     align-items: center;
     gap: 9px;
     margin: 0;
-    color: var(--color-text-muted);
-    font-size: 0.92rem;
-    font-weight: 700;
+    color: var(--yf-muted);
+    font-size: 13px;
     text-align: right;
 }
 
+/* Status dot: saved green, unsaved/draft yellow, saving teal (pulses), failed red */
 .editor-state-toolbar__status::before {
+    --dot: var(--yf-ok);
     content: "";
     flex: 0 0 auto;
-    width: 9px;
-    height: 9px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+    background: var(--dot);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 18%, transparent);
 }
 
 .editor-state-toolbar__status[data-state="unsaved"]::before,
 .editor-state-toolbar__status[data-state="draft"]::before {
-    background: #f59e0b;
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.17);
+    --dot: var(--yf-warn);
 }
 
 .editor-state-toolbar__status[data-state="saving"]::before {
-    background: #06b6d4;
-    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.17);
+    --dot: var(--yf-nexora);
     animation: editor-status-pulse 1s ease-in-out infinite alternate;
 }
 
 .editor-state-toolbar__status[data-state="failed"]::before {
-    background: #ef4444;
-    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.17);
+    --dot: var(--yf-down);
 }
 
 @keyframes editor-status-pulse {
@@ -548,9 +507,8 @@ h3 {
 .breadcrumbs {
     width: min(1180px, calc(100% - 32px));
     margin: -10px auto 18px;
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-    font-weight: 700;
+    color: var(--yf-muted);
+    font-size: 13px;
 }
 
 .breadcrumbs ol {
@@ -566,12 +524,16 @@ h3 {
 .breadcrumbs li:not(:last-child)::after {
     content: "/";
     margin-left: 7px;
-    color: var(--color-text-muted);
+    color: var(--yf-faint);
 }
 
 .breadcrumbs a {
-    color: var(--color-link-text);
-    text-underline-offset: 3px;
+    color: var(--yf-muted);
+    transition: color 0.3s;
+}
+
+.breadcrumbs a:hover {
+    color: var(--yf-text);
 }
 
 .breadcrumbs [aria-current="page"] {
@@ -604,8 +566,8 @@ h3 {
     }
 
     .skip-link,
-    .glass-design,
-    .theme-button {
+    .btn,
+    .action-button::after {
         transition: none;
     }
 
@@ -615,10 +577,7 @@ h3 {
         transition: none;
     }
 
-    .glass-design:hover,
-    .glass-design:active,
-    .theme-button:hover,
-    .theme-button:active {
+    .btn:active:not(:disabled, [aria-disabled="true"]) {
         transform: none;
     }
 }
@@ -678,14 +637,6 @@ h3 {
     }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-    .glass-design {
-        background: var(--color-page-bg);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-}
-
 @media (forced-colors: active) {
     .btn,
     .glass-design,
@@ -703,7 +654,7 @@ h3 {
     gap: 10px;
     margin-top: 18px;
     padding-top: 16px;
-    border-top: 1px solid var(--color-glass-border);
+    border-top: 1px solid var(--yf-line);
 }
 
 .control-links > .btn {
@@ -712,14 +663,16 @@ h3 {
 
 .control-links__title {
     margin: 0;
-    font-size: 1rem;
-    color: var(--color-heading);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--yf-text);
 }
 
 .control-links__note {
     margin: 0;
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
+    font-size: 13px;
+    color: var(--yf-muted);
 }
 
 .control-links__rows {
