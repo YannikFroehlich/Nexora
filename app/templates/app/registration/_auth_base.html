@@ -1,0 +1,45 @@
+{% load i18n static %}{% get_current_language as CURRENT_LANGUAGE %}<!DOCTYPE html>
+{# Sign-in, sign-up and password reset in the shared yfserver design (static/yfserver/, source: yfserver-infra/design): centered .yf-auth layout without the app header. #}
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}Nexora{% endblock %}{{ TITLE_SUFFIX }}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'imgs/icons/nexora_mark.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'imgs/icons/nexora_icon.png' %}">
+    <link rel="preload" href="{% static 'yfserver/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'yfserver/yfserver.css' %}">
+    <script src="{% static 'yfserver/yfserver.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="yf-page yf-auth">
+    <header class="yf-top yf-rise" style="--i:0">
+        <a class="yf-mark" href="https://my.yfserver.de">yfserver<span>.</span></a>
+        <span class="yf-spacer"></span>
+        <a class="yf-nav" href="{% url 'home' %}">Nexora</a>
+        <button class="yf-icon-btn" type="button" data-yf-theme></button>
+    </header>
+
+    <main class="yf-auth-box" aria-labelledby="auth-title">
+        <div class="yf-auth-icon yf-rise" style="--i:1"><img src="{% static 'imgs/icons/nexora_mark.svg' %}" alt=""></div>
+        <h1 id="auth-title" class="yf-rise" style="--i:2">{% block heading %}{% endblock %}</h1>
+        {% block intro %}{% endblock %}
+
+        {% if messages %}
+            <div class="yf-hint" role="status" aria-live="polite" aria-atomic="true">
+                {% for message in messages %}<div>{{ message }}</div>{% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="yf-auth-foot yf-rise" style="--i:7"><a class="yf-link" href="https://my.yfserver.de">← {% translate "All apps" %}</a><span>Nexora · {% translate "part of" %} yfserver.de</span></footer>
+    <script>
+        // Focus the error summary so screen readers announce it (same as base.js on the other pages).
+        const errorSummary = document.querySelector("[data-error-summary]");
+        if (errorSummary) addEventListener("load", () => errorSummary.focus(), {once: true});
+    </script>
+</body>
+</html>
