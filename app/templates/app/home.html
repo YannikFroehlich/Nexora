@@ -21,12 +21,12 @@
     <div class="home-page">
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero__copy">
-                <p class="section-label"><span>Nexora</span> {% translate "Browser-based overlays for creators" %}</p>
-                <h1 id="hero-title">{% translate "Custom OBS overlays made simple" %}</h1>
-                <p class="hero-description">
+                <p class="section-label yf-rise"><span>Nexora</span> {% translate "Browser-based overlays for creators" %}</p>
+                <h1 id="hero-title" class="yf-rise" style="--i: 1">{% translate "Custom OBS overlays made simple" %}</h1>
+                <p class="hero-description yf-rise" style="--i: 2">
                     {% translate "Create and customize browser-based overlays for Spotify, win challenges and more — then add them directly to OBS as a browser source." %}
                 </p>
-                <div class="hero-actions">
+                <div class="hero-actions yf-rise" style="--i: 3">
                     {% if user.is_authenticated %}
                         <a href="#overlays" class="btn action-button">{% translate "Create your first overlay" %}</a>
                         <a href="{% url 'demo' %}" class="btn glass-design secondary-button">{% translate "Try live demo" %}</a>
@@ -38,13 +38,13 @@
                     {% endif %}
                 </div>
                 {% if not user.is_authenticated %}
-                    <p class="hero-account-note">
+                    <p class="hero-account-note yf-rise" style="--i: 4">
                         {% translate "No account is needed for the demo. Sign up only when you want to save an overlay or use it in OBS." %}
                     </p>
                 {% endif %}
             </div>
 
-            <div class="stream-window" aria-label="{% translate 'Example overlay preview' %}">
+            <div class="stream-window yf-rise" style="--i: 5" aria-label="{% translate 'Example overlay preview' %}">
                 <div class="stream-window__bar">
                     <span class="window-controls" aria-hidden="true">
                         <span></span>
@@ -343,7 +343,7 @@
                 <h2 id="cta-title">{% translate "Ready to upgrade your stream?" %}</h2>
                 <p>{% translate "Create overlays that match your stream and manage them from one place." %}</p>
             </div>
-            <a href="#overlays" class="btn final-cta__button">{% translate "Get started" %}</a>
+            <a href="#overlays" class="btn action-button final-cta__button">{% translate "Get started" %}</a>
         </section>
     </div>
 {% endblock %}
