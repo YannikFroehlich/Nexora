@@ -23,12 +23,12 @@
     <div class="about-page">
         <section class="about-hero" aria-labelledby="about-title">
             <div class="about-hero__copy">
-                <p class="about-label">{% translate "About Nexora" %}</p>
-                <h1 id="about-title">{% translate "Tools for streams that feel like yours" %}</h1>
-                <p class="about-hero__description">
+                <p class="about-label yf-rise">{% translate "About Nexora" %}</p>
+                <h1 id="about-title" class="yf-rise" style="--i: 1">{% translate "Tools for streams that feel like yours" %}</h1>
+                <p class="about-hero__description yf-rise" style="--i: 2">
                     {% translate "Nexora helps creators build, customize and manage browser-based overlays without turning every stream update into a technical project." %}
                 </p>
-                <div class="about-actions">
+                <div class="about-actions yf-rise" style="--i: 3">
                     <a class="btn action-button" href="{% url 'home' %}#overlays">
                         {% translate "Explore overlays" %}
                     </a>
@@ -38,7 +38,7 @@
                 </div>
             </div>
 
-            <aside class="about-hero__panel" aria-label="{% translate 'Nexora at a glance' %}">
+            <aside class="about-hero__panel yf-rise" style="--i: 4" aria-label="{% translate 'Nexora at a glance' %}">
                 <div class="about-brand">
                     <span class="about-brand__icon">
                         <img src="{% static 'imgs/icons/nexora_mark.svg' %}" alt="">
@@ -227,7 +227,7 @@
                 <h2 id="about-cta-title">{% translate "Build an overlay for your next stream" %}</h2>
                 <p>{% translate "Choose a tool, make it yours and bring it into OBS." %}</p>
             </div>
-            <a class="btn about-cta__button" href="{% url 'home' %}#overlays">
+            <a class="btn action-button about-cta__button" href="{% url 'home' %}#overlays">
                 {% translate "View all overlays" %}
             </a>
         </section>

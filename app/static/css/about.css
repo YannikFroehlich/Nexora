@@ -1,29 +1,13 @@
-/* About page layout and product story. */
+/* About page layout and product story, on the yfserver design. */
 
-.theme-light {
-    --about-surface: rgba(250, 253, 255, 0.88);
-    --about-surface-solid: #f8fbfd;
-    --about-surface-muted: #e8f1f3;
-    --about-border: rgba(15, 36, 51, 0.17);
-    --about-rule: rgba(15, 36, 51, 0.2);
-    --about-shadow: rgba(15, 23, 42, 0.2);
-    --about-accent-soft: rgba(15, 118, 110, 0.12);
-    --about-dark: #103e47;
-    --about-dark-text: #f7ffff;
-    --about-dark-muted: #c9e7e8;
-}
-
-.theme-dark {
-    --about-surface: rgba(14, 24, 34, 0.9);
-    --about-surface-solid: #111b25;
-    --about-surface-muted: #172a33;
-    --about-border: rgba(148, 163, 184, 0.24);
-    --about-rule: rgba(148, 163, 184, 0.28);
-    --about-shadow: rgba(0, 0, 0, 0.48);
-    --about-accent-soft: rgba(45, 212, 191, 0.12);
-    --about-dark: #08343b;
-    --about-dark-text: #f2ffff;
-    --about-dark-muted: #b8dcde;
+/* yfserver tokens */
+:root {
+    --about-surface: color-mix(in srgb, var(--yf-surface) 70%, transparent);
+    --about-surface-solid: var(--yf-surface);
+    --about-surface-muted: var(--yf-soft);
+    --about-border: var(--yf-line);
+    --about-rule: var(--yf-line);
+    --about-accent-soft: color-mix(in srgb, var(--yf-nexora) 14%, transparent);
 }
 
 .about-page,
@@ -38,23 +22,23 @@
 
 .about-label {
     margin: 0 0 12px;
-    color: var(--color-link-hover);
-    font-size: 0.78rem;
-    font-weight: 800;
+    color: var(--yf-muted);
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.4;
-    text-transform: uppercase;
-}
-
-.about-page h1,
-.about-page h2,
-.about-page h3 {
-    letter-spacing: 0;
 }
 
 .about-page h2 {
     margin: 0;
-    font-size: 2.25rem;
-    line-height: 1.16;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+}
+
+.about-page h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .about-hero {
@@ -68,15 +52,14 @@
 .about-hero h1 {
     max-width: 760px;
     margin: 0;
-    font-size: 4.25rem;
-    line-height: 1.04;
+    font-size: clamp(2.4rem, 7vw, 4.25rem);
 }
 
 .about-hero__description {
     max-width: 680px;
     margin: 24px 0 0;
-    color: var(--color-text-muted);
-    font-size: 1.18rem;
+    color: var(--yf-muted);
+    font-size: 1.15rem;
     line-height: 1.7;
 }
 
@@ -95,9 +78,10 @@
 .about-hero__panel {
     overflow: hidden;
     border: 1px solid var(--about-border);
-    border-radius: 10px;
+    border-radius: 20px;
     background: var(--about-surface);
-    box-shadow: 0 26px 64px var(--about-shadow);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
 }
 
 .about-brand {
@@ -116,7 +100,7 @@
     place-items: center;
     overflow: hidden;
     border: 1px solid var(--about-border);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--about-surface-solid);
 }
 
@@ -242,9 +226,10 @@
     gap: 24px;
     padding: 30px;
     border: 1px solid var(--about-border);
-    border-radius: 10px;
+    border-radius: 20px;
     background: var(--about-surface);
-    box-shadow: 0 18px 46px var(--about-shadow);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
 }
 
 .about-tool__icon {
@@ -254,7 +239,7 @@
     place-items: center;
     padding: 16px;
     border: 1px solid var(--about-border);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--about-surface-muted);
 }
 
@@ -312,15 +297,14 @@
 
 .about-tool__type {
     margin: 0 0 6px;
-    color: var(--color-link-hover);
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
+    color: var(--yf-muted);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .about-tool h3 {
     margin: 0;
-    font-size: 1.45rem;
+    font-size: 1.3rem;
 }
 
 .about-tool__content > p:not(.about-tool__type) {
@@ -401,9 +385,8 @@
     gap: 72px;
     padding: 48px;
     border: 1px solid var(--about-border);
-    border-radius: 10px;
+    border-radius: 20px;
     background: var(--about-surface);
-    box-shadow: 0 20px 52px var(--about-shadow);
 }
 
 .about-workflow__copy > p:last-child {
@@ -419,7 +402,7 @@
     overflow: hidden;
     margin: 0;
     padding: 1px;
-    border-radius: 8px;
+    border-radius: 14px;
     background: var(--about-rule);
     list-style: none;
 }
@@ -453,39 +436,26 @@
     justify-content: space-between;
     gap: 40px;
     padding: 42px 46px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    color: var(--about-dark-text);
-    background: var(--about-dark);
-    box-shadow: 0 20px 48px var(--about-shadow);
-}
-
-.about-cta .about-label {
-    color: #67e8f9;
-}
-
-.about-cta h2 {
-    color: var(--about-dark-text);
+    border: 1px solid var(--about-border);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            420px circle at 0% 0%,
+            color-mix(in srgb, var(--yf-nexora) 16%, transparent),
+            transparent 70%
+        ),
+        var(--about-surface);
 }
 
 .about-cta p:last-child {
     margin: 10px 0 0;
-    color: var(--about-dark-muted);
+    color: var(--yf-muted);
 }
 
 .about-cta__button {
     min-height: 46px;
     flex: 0 0 auto;
     padding: 0 24px;
-    border: 1px solid #ffffff;
-    color: #103e47;
-    background: #ffffff;
-}
-
-.about-cta__button:hover,
-.about-cta__button:active {
-    color: #103e47;
-    background: #c5f5ef;
 }
 
 @media (max-width: 950px) {
@@ -527,18 +497,9 @@
         width: min(100% - 24px, 520px);
     }
 
-    .about-page h2 {
-        font-size: 1.8rem;
-    }
-
     .about-hero {
         gap: 38px;
         padding-bottom: 72px;
-    }
-
-    .about-hero h1 {
-        font-size: 2.45rem;
-        line-height: 1.08;
     }
 
     .about-hero__description {

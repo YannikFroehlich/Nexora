@@ -18,19 +18,19 @@
 {% endblock %}
 
 {% block content %}
-    <section class="legal-page" aria-labelledby="imprint-title">
-        <div class="legal-header">
+    <section class="legal-page yf-wrap is-narrow" aria-labelledby="imprint-title">
+        <div class="yf-head">
             <h1 id="imprint-title">{% translate "Legal notice" %}</h1>
-            <p>{% translate "Information pursuant to Sec. 5 of the German Digital Services Act (DDG)." %}</p>
+            <p class="yf-sub">{% translate "Information pursuant to Sec. 5 of the German Digital Services Act (DDG)." %}</p>
         </div>
 
-        <div class="legal-notice">
+        <div class="legal-notice yf-notice is-warn" role="note">
             <p>
                 {% translate "This page currently contains placeholder information. Replace every bracketed placeholder below with real details before this site is published." %}
             </p>
         </div>
 
-        <div class="legal-card glass-design card">
+        <div class="yf-prose">
             <div class="legal-section">
                 <h2>{% translate "Information pursuant to Sec. 5 DDG" %}</h2>
                 <p><span class="legal-placeholder">[{% translate "Full name" %}]</span></p>
