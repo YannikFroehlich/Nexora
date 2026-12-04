@@ -1,58 +1,5 @@
 (() => {
-    const storageKey = "nexora-theme";
-    const body = document.body;
-    const toggleButton = document.querySelector("#theme-toggle");
-
-    if (!toggleButton) {
-        return;
-    }
-
-    const readSavedTheme = () => {
-        try {
-            return localStorage.getItem(storageKey);
-        } catch {
-            return null;
-        }
-    };
-
-    const saveTheme = (theme) => {
-        try {
-            localStorage.setItem(storageKey, theme);
-        } catch {
-            // The theme still changes when storage is unavailable.
-        }
-    };
-
-    const applyTheme = (theme) => {
-        const isDark = theme === "dark";
-
-        body.classList.toggle("theme-dark", isDark);
-        body.classList.toggle("theme-light", !isDark);
-        body.dataset.theme = theme;
-
-        toggleButton.setAttribute("aria-pressed", String(isDark));
-        toggleButton.setAttribute(
-            "aria-label",
-            isDark ? toggleButton.dataset.lightLabel : toggleButton.dataset.darkLabel,
-        );
-    };
-
-    const currentTheme = () => body.classList.contains("theme-dark") ? "dark" : "light";
-    const savedTheme = readSavedTheme();
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    applyTheme(savedTheme === "dark" || (savedTheme !== "light" && systemPrefersDark) ? "dark" : "light");
-
-    toggleButton.addEventListener("click", () => {
-        const nextTheme = currentTheme() === "dark" ? "light" : "dark";
-
-        applyTheme(nextTheme);
-        saveTheme(nextTheme);
-    });
-})();
-
-(() => {
-    const header = document.querySelector("header");
+    const header = document.querySelector(".site-header");
     const menuButton = document.querySelector("#mobile-menu-toggle");
     const menu = document.querySelector("#header-menu");
 
@@ -60,7 +7,8 @@
         return;
     }
 
-    const mobileQuery = window.matchMedia("(max-width: 1280px)");
+    // Same breakpoint as the narrow header in base.css
+    const mobileQuery = window.matchMedia("(max-width: 860px)");
     const firstMenuLink = menu.querySelector("a");
 
     const setMenuOpen = (isOpen, moveFocus = false) => {
@@ -113,6 +61,28 @@
     });
 
     setMenuOpen(false);
+})();
+
+(() => {
+    // Account menu in the header is a <details>: close it on a click outside and on Escape.
+    const accountMenu = document.querySelector(".account-menu");
+
+    if (!accountMenu) {
+        return;
+    }
+
+    document.addEventListener("click", (event) => {
+        if (accountMenu.open && !accountMenu.contains(event.target)) {
+            accountMenu.open = false;
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && accountMenu.open) {
+            accountMenu.open = false;
+            accountMenu.querySelector("summary").focus();
+        }
+    });
 })();
 
 (() => {

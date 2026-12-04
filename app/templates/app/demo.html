@@ -28,12 +28,12 @@
 
     <div class="demo-page" data-demo-page>
         <section class="demo-hero" aria-labelledby="demo-title">
-            <p class="demo-label">{% translate "Try Nexora before you sign up" %}</p>
-            <h1 id="demo-title">{% translate "Build a sample overlay in seconds" %}</h1>
-            <p class="demo-hero__description">
+            <p class="demo-label yf-rise">{% translate "Try Nexora before you sign up" %}</p>
+            <h1 id="demo-title" class="yf-rise" style="--i: 1">{% translate "Build a sample overlay in seconds" %}</h1>
+            <p class="demo-hero__description yf-rise" style="--i: 2">
                 {% translate "Change the content, color and style below. Nothing is saved until you create an account." %}
             </p>
-            <div class="demo-hero__actions">
+            <div class="demo-hero__actions yf-rise" style="--i: 3">
                 <a class="btn action-button" href="#demo-studio">{% translate "Try the live demo" %}</a>
                 {% if user.is_authenticated %}
                     <a class="btn glass-design" href="{% url 'home' %}#overlays">{% translate "Create your first overlay" %}</a>
@@ -41,7 +41,7 @@
                     <a class="btn glass-design" href="{% url 'signup' %}">{% translate "Create free account" %}</a>
                 {% endif %}
             </div>
-            <p class="demo-hero__note">
+            <p class="demo-hero__note yf-rise" style="--i: 4">
                 {% translate "An account is only required when you want to save an overlay, connect a service or use its OBS link." %}
             </p>
         </section>

@@ -5,6 +5,31 @@ from app import oidc
 
 PUBLIC_INDEXABLE_URLS = {"home", "demo", "about"}
 
+# Header navigation: which entry the current page belongs to. Every overlay editor sits under
+# "My overlays", so its URL names are matched by prefix instead of being listed one by one.
+OVERLAY_URL_PREFIXES = (
+    "chat_",
+    "scene_",
+    "score_",
+    "spotify_",
+    "timer_",
+    "twitch_alert_",
+    "twitch_goal_",
+    "winchallenge_",
+)
+NAV_SECTIONS = {
+    "overlay_dashboard": "overlays",
+    "preset_list": "presets",
+    "demo": "demo",
+    "about": "about",
+}
+
+
+def nav_section(url_name):
+    if url_name and url_name.startswith(OVERLAY_URL_PREFIXES):
+        return "overlays"
+    return NAV_SECTIONS.get(url_name)
+
 
 def app_metadata(request):
     current_url = getattr(request.resolver_match, "url_name", None)
@@ -13,6 +38,7 @@ def app_metadata(request):
         "APP_VERSION": settings.APP_VERSION,
         "CANONICAL_URL": request.build_absolute_uri(request.path),
         "IS_PUBLIC_INDEXABLE": current_url in PUBLIC_INDEXABLE_URLS,
+        "NAV_SECTION": nav_section(current_url),
         "OIDC_ENABLED": oidc.is_configured(),
         "SHARE_IMAGE_URL": request.build_absolute_uri(static("imgs/og-image.png")),
         "OIDC_ONLY": oidc.oidc_only(),

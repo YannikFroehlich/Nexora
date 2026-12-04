@@ -323,7 +323,7 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
 
                 expect(page.locator(panel_selector).first).to_have_css(
                     "border-radius",
-                    "24px",
+                    "20px",
                 )
                 branding = page.locator("[data-overlay-branding-controls]")
                 expect(branding).to_have_css("border-top-width", "1px")
@@ -507,11 +507,12 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         expect(toggle).to_be_visible()
         expect(control).to_have_css("width", "39px")
         expect(control).to_have_css("height", "22px")
-        expect(control).to_have_css("background-color", "rgb(148, 163, 184)")
+        # --yf-faint in light mode
+        expect(control).to_have_css("background-color", "rgb(114, 114, 112)")
 
         control.click()
         expect(checkbox).to_be_checked()
-        expect(control).to_have_css("background-color", "rgb(92, 22, 197)")
+        expect(control).to_have_css("background-color", "rgb(20, 184, 166)")
         expect(knob).to_have_css("transform", "matrix(1, 0, 0, 1, 17, 0)")
 
     def test_twitch_goal_celebration_replays_once_and_respects_reduced_motion(self):
