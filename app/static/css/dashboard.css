@@ -899,36 +899,36 @@
     font-weight: 800;
 }
 
-body.theme-dark .dashboard-label span {
+html.theme-dark .dashboard-label span {
     color: #5eead4;
 }
 
-body.theme-dark .dashboard-messages p {
+html.theme-dark .dashboard-messages p {
     border-color: rgba(45, 212, 191, 0.34);
     background: rgba(15, 118, 110, 0.24);
 }
 
-body.theme-dark .dashboard-import__errors {
+html.theme-dark .dashboard-import__errors {
     color: #fecaca;
 }
 
-body.theme-dark .status-badge {
+html.theme-dark .status-badge {
     color: #cbd5e1;
     background: #334155;
 }
 
-body.theme-dark .status-badge--connected,
-body.theme-dark .status-badge--live {
+html.theme-dark .status-badge--connected,
+html.theme-dark .status-badge--live {
     color: #99f6e4;
     background: rgba(15, 118, 110, 0.35);
 }
 
-body.theme-dark .status-badge--warning {
+html.theme-dark .status-badge--warning {
     color: #fde68a;
     background: rgba(146, 64, 14, 0.4);
 }
 
-body.theme-dark .dashboard-danger-button {
+html.theme-dark .dashboard-danger-button {
     color: #fecaca;
     background: rgba(127, 29, 29, 0.28);
 }

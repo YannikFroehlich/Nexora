@@ -480,13 +480,13 @@ body.twitch-goal-source { width: 100%; min-width: 100%; min-height: 100%; margin
 .twitch-goal-source .twitch-goal-canvas { position: relative; }
 .twitch-goal-source > .twitch-celebration-canvas { position: fixed; }
 
-body.theme-dark .goal-panel,
-body.theme-dark .goal-preview-panel { --goal-panel: rgba(15,23,42,.82); --goal-panel-border: rgba(167,139,250,.22); }
-body.theme-dark .form-control,
-body.theme-dark .color-control,
-body.theme-dark .goal-element-list button,
-body.theme-dark .goal-connection { color: var(--color-text); background: rgba(15,23,42,.76); }
-body.theme-dark .goal-grid-toggle { background: rgba(15, 23, 42, .76); }
+html.theme-dark .goal-panel,
+html.theme-dark .goal-preview-panel { --goal-panel: rgba(15,23,42,.82); --goal-panel-border: rgba(167,139,250,.22); }
+html.theme-dark .form-control,
+html.theme-dark .color-control,
+html.theme-dark .goal-element-list button,
+html.theme-dark .goal-connection { color: var(--color-text); background: rgba(15,23,42,.76); }
+html.theme-dark .goal-grid-toggle { background: rgba(15, 23, 42, .76); }
 
 @media (max-width: 1120px) {
     .goal-editor-layout { grid-template-columns: 1fr; }
