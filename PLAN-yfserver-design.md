@@ -7,8 +7,7 @@ Quelle des Designs: `yfserver-infra/design/` (`yfserver.css`, `yfserver.js`, `lo
 
 ## Stand (2026-12-04)
 
-Alle PRs gehen nach `develop`, sind gestapelt (jeder baut auf dem vorigen auf), CI grün bzw. läuft, Auto-fix an.
-Noch keiner ist gemergt.
+Abgeschlossen: alle Stufen nach `develop` gemergt (#102–#115) und mit #116 nach `main` live.
 
 - [x] 0. Design-Kopie aktualisieren – #102
 - [x] 1. Fundament: Tokens, Schrift, Hintergrund, Farbmodus – #103
@@ -24,8 +23,8 @@ Noch keiner ist gemergt.
   - [x] Twitch Goal – #112
   - [x] Twitch Alerts – #113
   - [x] Win Challenge – #114
-- [x] 8. Aufräumen – PR folgt (baut auf allen Design-Branches auf)
-- [ ] PRs nacheinander mergen (#102 zuerst), auf nexora-dev prüfen, dann `develop` → `main`
+- [x] 8. Aufräumen – #115
+- [x] PRs nacheinander nach `develop` gemergt, Release `develop` → `main` – #116
 
 ## Leitplanken
 
