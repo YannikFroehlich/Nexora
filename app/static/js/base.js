@@ -1,5 +1,5 @@
 (() => {
-    const header = document.querySelector("header");
+    const header = document.querySelector(".site-header");
     const menuButton = document.querySelector("#mobile-menu-toggle");
     const menu = document.querySelector("#header-menu");
 
@@ -7,7 +7,8 @@
         return;
     }
 
-    const mobileQuery = window.matchMedia("(max-width: 1280px)");
+    // Same breakpoint as the narrow header in base.css
+    const mobileQuery = window.matchMedia("(max-width: 860px)");
     const firstMenuLink = menu.querySelector("a");
 
     const setMenuOpen = (isOpen, moveFocus = false) => {
@@ -60,6 +61,28 @@
     });
 
     setMenuOpen(false);
+})();
+
+(() => {
+    // Account menu in the header is a <details>: close it on a click outside and on Escape.
+    const accountMenu = document.querySelector(".account-menu");
+
+    if (!accountMenu) {
+        return;
+    }
+
+    document.addEventListener("click", (event) => {
+        if (accountMenu.open && !accountMenu.contains(event.target)) {
+            accountMenu.open = false;
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && accountMenu.open) {
+            accountMenu.open = false;
+            accountMenu.querySelector("summary").focus();
+        }
+    });
 })();
 
 (() => {

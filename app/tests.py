@@ -162,6 +162,45 @@ class HomeViewTests(TestCase):
         )
         self.assertNotContains(response, "header-create-button")
 
+    def test_header_marks_every_overlay_editor_and_templates_as_active(self):
+        user = User.objects.create_user(username="header-areas")
+        self.client.force_login(user)
+        cases = {
+            "score_create": "overlay_dashboard",
+            "scene_create": "overlay_dashboard",
+            "chat_create": "overlay_dashboard",
+            "preset_list": "preset_list",
+        }
+
+        for page, active in cases.items():
+            with self.subTest(page=page):
+                content = self.client.get(reverse(page)).content.decode()
+
+                self.assertRegex(content, rf'href="{reverse(active)}"\s+aria-current="page"')
+                self.assertNotRegex(content, rf'href="{reverse("demo")}"\s+aria-current="page"')
+
+    def test_header_shows_account_menu_with_sign_out_for_signed_in_users(self):
+        user = User.objects.create_user(username="menu-user")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, '<details class="account-menu">')
+        self.assertContains(response, f'href="{reverse("account_settings")}"')
+        self.assertContains(response, f'action="{reverse("logout")}" method="post"')
+        self.assertContains(response, "<strong>menu-user</strong>")
+
+    def test_header_language_switch_marks_current_language(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+
+        response = self.client.get(reverse("home"))
+
+        self.assertRegex(
+            response.content.decode(),
+            r'value="en"\s+lang="en"\s+title="English"\s+class="is-on" aria-pressed="true"',
+        )
+        self.assertContains(response, 'value="de"')
+
     def test_home_uses_selected_language_for_content_and_document(self):
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
 
@@ -5283,7 +5322,7 @@ class SignUpTests(TestCase):
     def test_disabled_signup_hides_create_account_links(self):
         # Overlay call-to-action links may still point at signup; the view sends them to login.
         signup_url = reverse("signup")
-        header_link = f'class="btn action-button account-button" href="{signup_url}'
+        header_link = f'class="yf-btn is-inline account-button" href="{signup_url}'
 
         for name in ("login", "home", "demo"):
             response = self.client.get(reverse(name))
@@ -5297,7 +5336,7 @@ class SignUpTests(TestCase):
 
         self.assertContains(
             self.client.get(reverse("home")),
-            f'class="btn action-button account-button" href="{signup_url}',
+            f'class="yf-btn is-inline account-button" href="{signup_url}',
         )
         self.assertContains(self.client.get(reverse("login")), f'href="{signup_url}"')
 
