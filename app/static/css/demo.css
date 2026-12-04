@@ -60,14 +60,14 @@
 
 .demo-hero__note {
     margin: 14px auto 0;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     font-size: 0.88rem;
     line-height: 1.5;
 }
 
 .demo-more {
     margin: 28px 0 0;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     text-align: center;
     line-height: 1.6;
 }
@@ -98,7 +98,7 @@
 
 .demo-section-heading > p:last-child {
     margin: 12px 0 0;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     line-height: 1.6;
 }
 
@@ -345,7 +345,7 @@
 }
 
 .demo-card__icon--timer {
-    color: var(--color-accent-timer);
+    color: var(--nexora-timer);
     background: rgba(139, 92, 246, 0.13);
 }
 
@@ -509,7 +509,7 @@
 
 .demo-field > span,
 .demo-style-picker legend {
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     font-size: 0.78rem;
     font-weight: 800;
 }
@@ -520,14 +520,14 @@
     padding: 9px 12px;
     border: 1px solid var(--demo-border);
     border-radius: 10px;
-    color: var(--color-text);
+    color: var(--yf-text);
     background: var(--demo-surface-solid);
     font: inherit;
 }
 
 .demo-field input:focus-visible,
 .demo-style-picker button:focus-visible {
-    outline: 3px solid var(--color-focus-ring);
+    outline: 3px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: 2px;
 }
 
@@ -556,7 +556,7 @@
     min-height: 42px;
     border: 1px solid var(--demo-border);
     border-radius: 10px;
-    color: var(--color-text);
+    color: var(--yf-text);
     background: var(--demo-surface-solid);
     font: inherit;
     font-weight: 750;
@@ -564,9 +564,9 @@
 }
 
 .demo-style-picker button[aria-pressed="true"] {
-    border-color: var(--color-button-border);
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    border-color: var(--yf-text);
+    color: var(--yf-bg);
+    background: var(--yf-text);
 }
 
 .demo-card__actions {

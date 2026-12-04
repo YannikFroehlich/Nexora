@@ -57,7 +57,7 @@
 .goal-panel,
 .goal-preview-panel {
     border: 1px solid var(--goal-panel-border);
-    border-radius: 24px;
+    border-radius: 20px;
     background: var(--goal-panel);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -126,7 +126,7 @@
     height: 22px;
     flex: 0 0 39px;
     border-radius: 999px;
-    background: #94a3b8;
+    background: var(--yf-faint);
     transition: background 150ms ease;
 }
 
@@ -194,7 +194,7 @@
     cursor: pointer;
 }
 
-.goal-preview-modes button.is-active { border-color: transparent; color: var(--color-button-text); background: var(--color-button-bg); }
+.goal-preview-modes button.is-active { border-color: transparent; color: var(--yf-bg); background: var(--yf-text); }
 .goal-preview-modes span { margin-left: auto; color: var(--yf-muted); font-size: .72rem; }
 
 .goal-field-grid {

@@ -5,9 +5,6 @@
     --wc-overview-surface-solid: var(--yf-surface);
     --wc-overview-border: var(--yf-line-2);
     --wc-overview-rule: var(--yf-line);
-    --wc-overview-shadow: light-dark(rgba(15, 23, 42, 0.12), rgba(0, 0, 0, 0.4));
-    --wc-overview-preview: var(--yf-soft);
-    --wc-overview-stage-scrim: light-dark(rgba(5, 12, 20, 0.4), rgba(0, 0, 0, 0.56));
 }
 
 .winchallenge-page {
@@ -88,138 +85,14 @@
     background: color-mix(in srgb, var(--yf-down) 12%, transparent);
 }
 
-/* Overview menu and saved challenges */
-.winchallenge-page--overview {
-    padding: 58px 0 100px;
-}
-
-.winchallenge-page--overview .overview-hero {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
-    max-width: 980px;
-    margin: 0 0 42px;
-    text-align: left;
-}
-
-.winchallenge-page--overview .overview-hero h1 {
-    max-width: 820px;
-    margin: 8px 0 14px;
-    color: var(--color-heading);
-    font-size: clamp(2.3rem, 5.2vw, 4.8rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
-}
-
-.winchallenge-page--overview .overview-hero p:not(.section-label) {
-    max-width: 720px;
-    margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.75;
-}
-
-.winchallenge-page--overview .section-label {
-    margin: 0;
-    color: var(--color-link-hover);
-    font-size: 0.76rem;
-    letter-spacing: 0.16em;
-}
-
-.winchallenge-page--overview .overview-hero .section-label span {
-    color: var(--color-link);
-}
-
-.challenge-list-section {
-    display: grid;
-    gap: 22px;
-}
-
-.challenge-list-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.challenge-list-header h2 {
-    margin: 6px 0 0;
-    color: var(--color-heading);
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    letter-spacing: 0;
-}
-
-.challenge-list-header .btn {
-    min-height: 44px;
-    flex: 0 0 auto;
-}
-
-.challenge-grid {
-    display: grid;
-    gap: 20px;
-}
-
-.challenge-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--wc-overview-border);
-    border-radius: 8px;
-    background: var(--wc-overview-surface);
-    box-shadow: 0 18px 48px var(--wc-overview-shadow);
-}
-
-.challenge-card h2,
 .editor-panel h2,
-.preview-panel h2,
-.empty-state h2 {
+.preview-panel h2 {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
-.challenge-card__content {
-    display: grid;
-    gap: 22px;
-    min-width: 0;
-    padding: 28px;
-}
-
-.challenge-card__header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-}
-
-.challenge-card__header > div:last-child {
-    min-width: 0;
-}
-
-.challenge-card__header h2 {
-    overflow-wrap: anywhere;
-}
-
-.challenge-card__icon {
-    display: grid;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    flex: 0 0 50px;
-    padding: 8px;
-    border: 1px solid var(--wc-overview-border);
-    border-radius: 8px;
-    background: var(--wc-overview-surface-solid);
-}
-
-.challenge-card__icon img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.challenge-stats,
 .overview-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -227,33 +100,13 @@
     margin: 0;
 }
 
-.overview-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.challenge-stats div,
 .overview-stats div {
     padding: 14px;
-    border: 1px solid var(--color-glass-border);
+    border: 1px solid var(--yf-line-2);
     border-radius: 14px;
-    background: var(--color-glass-bg);
+    background: color-mix(in srgb, var(--yf-surface) 70%, transparent);
 }
 
-.challenge-stats {
-    gap: 1px;
-    overflow: hidden;
-    border: 1px solid var(--wc-overview-rule);
-    border-radius: 8px;
-    background: var(--wc-overview-rule);
-}
-
-.challenge-stats div {
-    border: 0;
-    border-radius: 0;
-    background: var(--wc-overview-surface-solid);
-}
-
-.challenge-stats dt,
 .overview-stats dt {
     margin: 0 0 6px;
     color: var(--yf-muted);
@@ -261,7 +114,6 @@
     font-weight: 500;
 }
 
-.challenge-stats dd,
 .overview-stats dd {
     margin: 0;
     color: var(--yf-text);
@@ -270,236 +122,9 @@
     font-variant-numeric: tabular-nums;
 }
 
-.challenge-progress {
-    height: 10px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: var(--color-glass-bg);
-}
-
-.challenge-progress span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color-button-bg);
-}
-
-.challenge-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: auto;
-}
-
-.challenge-card__actions .btn,
 .editor-actions .btn,
 .obs-copy .btn {
     min-height: 42px;
-}
-
-.inline-form {
-    display: inline-flex;
-    margin: 0;
-}
-
-.challenge-card__preview {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    border-left: 1px solid var(--wc-overview-border);
-    background: var(--wc-overview-preview);
-}
-
-.challenge-card__preview-label {
-    color: var(--color-text-muted);
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-}
-
-.challenge-card__preview-canvas {
-    display: grid;
-    min-height: 250px;
-    flex: 1;
-    place-items: center;
-    padding: 12px;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.18);
-}
-
-.empty-state {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    min-height: 390px;
-    overflow: hidden;
-    margin: 0 auto;
-    border: 1px solid var(--wc-overview-border);
-    border-radius: 8px;
-    background: var(--wc-overview-surface);
-    box-shadow: 0 22px 56px var(--wc-overview-shadow);
-}
-
-.empty-state__preview {
-    display: grid;
-    min-width: 0;
-    place-items: center;
-    padding: 34px;
-    border-right: 1px solid var(--wc-overview-border);
-    background: var(--wc-overview-preview);
-}
-
-.empty-preview-window {
-    width: min(470px, 100%);
-    overflow: hidden;
-    border: 1px solid rgba(148, 163, 184, 0.32);
-    border-radius: 8px;
-    background: #101925;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
-}
-
-.empty-preview-window__bar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    min-height: 42px;
-    padding: 0 13px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
-    color: #cbd5e1;
-    background: #101925;
-    font-size: 0.68rem;
-    font-weight: 700;
-}
-
-.empty-preview-window__bar > span:last-child {
-    justify-self: end;
-}
-
-.empty-preview-window__dots {
-    display: flex;
-    gap: 6px;
-}
-
-.empty-preview-window__dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #f87171;
-}
-
-.empty-preview-window__dots span:nth-child(2) {
-    background: #fbbf24;
-}
-
-.empty-preview-window__dots span:nth-child(3) {
-    background: #34d399;
-}
-
-.empty-preview-window__canvas {
-    position: relative;
-    display: grid;
-    min-height: 255px;
-    overflow: hidden;
-    place-items: center;
-    padding: 26px;
-    isolation: isolate;
-    background-color: #132231;
-    background-image: url("../imgs/background/background1.jpg");
-    background-position: center;
-    background-size: cover;
-}
-
-.empty-preview-window__canvas::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--wc-overview-stage-scrim);
-}
-
-.empty-preview-overlay {
-    width: min(330px, 100%);
-    padding: 18px;
-    border: 1px solid rgba(103, 232, 249, 0.3);
-    border-radius: 8px;
-    color: #f8fafc;
-    background: rgba(7, 15, 25, 0.9);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
-
-.empty-preview-overlay > span:first-child {
-    color: #67e8f9;
-    font-size: 0.64rem;
-    font-weight: 800;
-    text-transform: uppercase;
-}
-
-.empty-preview-overlay strong {
-    display: block;
-    overflow: hidden;
-    margin-top: 4px;
-    font-size: 1rem;
-    line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.empty-preview-overlay__score {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.empty-preview-overlay__score small {
-    color: #d2dbe5;
-}
-
-.empty-preview-overlay__score b {
-    color: #fbbf24;
-    font-size: 0.86rem;
-}
-
-.empty-preview-overlay__progress {
-    display: block;
-    height: 4px;
-    margin-top: 11px;
-    overflow: hidden;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.14);
-}
-
-.empty-preview-overlay__progress span {
-    display: block;
-    width: 70%;
-    height: 100%;
-    background: #f59e0b;
-}
-
-.empty-state__content {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 48px;
-    text-align: left;
-}
-
-.empty-state__content p:not(.section-label) {
-    margin: 16px 0 24px;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-}
-
-.empty-state__content .btn {
-    min-height: 46px;
 }
 
 /* Editor and management pages */
@@ -530,7 +155,7 @@
 .preview-panel {
     min-width: 0;
     padding: 28px;
-    border-radius: 24px;
+    border-radius: 20px;
 }
 
 .editor-panel--intro {
@@ -620,7 +245,7 @@
 }
 
 .preset-card:focus-visible {
-    outline: 3px solid var(--color-focus-ring);
+    outline: 3px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: 3px;
 }
 
@@ -851,7 +476,7 @@
 }
 
 .number-stepper__button:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
+    outline: 2px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: -3px;
 }
 
@@ -983,7 +608,7 @@
 .winchallenge-editor-page--create .preview-panel--surface,
 .winchallenge-editor-page--create .editor-actions {
     border: 1px solid var(--yf-line);
-    border-radius: 24px;
+    border-radius: 20px;
     background: var(--wc-overview-surface);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -1170,7 +795,7 @@
 .winchallenge-editor-page--manage .editor-panel--surface,
 .winchallenge-editor-page--manage .preview-panel--surface {
     border: 1px solid var(--yf-line);
-    border-radius: 24px;
+    border-radius: 20px;
     background: var(--wc-overview-surface);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -1385,8 +1010,8 @@
     flex: 0 0 auto;
     padding: 5px 9px;
     border-radius: 999px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
     font-size: 12px;
     font-weight: 600;
     line-height: 1;
@@ -1490,8 +1115,8 @@
     margin: 0;
     padding: 12px 16px;
     border-radius: 12px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
     box-shadow: var(--yf-shadow);
 }
 
@@ -1717,17 +1342,17 @@
 @keyframes game-row-complete {
     0% {
         transform: scale(0.985);
-        box-shadow: inset 0 0 var(--color-button-bg), 0 0 0 0 var(--color-focus-ring);
+        box-shadow: inset 0 0 var(--yf-nexora), 0 0 0 0 color-mix(in srgb, var(--yf-nexora) 35%, transparent);
     }
 
     42% {
         transform: scale(1.012);
-        box-shadow: inset 3px 0 var(--color-button-bg), 0 0 0 8px transparent;
+        box-shadow: inset 3px 0 var(--yf-nexora), 0 0 0 8px transparent;
     }
 
     100% {
         transform: scale(1);
-        box-shadow: inset 3px 0 var(--color-button-bg), 0 0 0 0 transparent;
+        box-shadow: inset 3px 0 var(--yf-nexora), 0 0 0 0 transparent;
     }
 }
 
@@ -1813,21 +1438,9 @@ body.overlay-source {
 }
 
 @media (max-width: 900px) {
-    .challenge-card,
-    .empty-state,
     .editor-layout,
     .manage-layout {
         grid-template-columns: 1fr;
-    }
-
-    .challenge-card__preview {
-        border-top: 1px solid var(--wc-overview-border);
-        border-left: 0;
-    }
-
-    .empty-state__preview {
-        border-right: 0;
-        border-bottom: 1px solid var(--wc-overview-border);
     }
 
     .preview-panel--sticky {
@@ -1863,22 +1476,8 @@ body.overlay-source {
         max-width: calc(100vw - 24px);
     }
 
-    .winchallenge-page--overview {
-        padding: 34px 0 72px;
-    }
-
     .winchallenge-page__hero {
         max-width: 100%;
-    }
-
-    .winchallenge-page--overview .overview-hero {
-        align-items: flex-start;
-        flex-direction: column;
-        margin: 0 0 38px;
-    }
-
-    .winchallenge-page--overview .overview-hero h1 {
-        font-size: clamp(2.3rem, 12vw, 3.4rem);
     }
 
     .winchallenge-editor-page--create .create-hero {
@@ -1891,21 +1490,10 @@ body.overlay-source {
         margin-bottom: 34px;
     }
 
-    .challenge-list-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .challenge-list-header .btn {
-        width: 100%;
-    }
-
     .editor-layout--create {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .challenge-stats,
     .overview-stats,
     .field-grid--two,
     .field-grid--three,
@@ -1976,39 +1564,6 @@ body.overlay-source {
 
     .winchallenge-editor-page--create .editor-actions .btn {
         width: 100%;
-    }
-
-    .challenge-card__content {
-        padding: 22px;
-    }
-
-    .challenge-card__actions {
-        display: grid;
-        grid-template-columns: 1fr;
-    }
-
-    .challenge-card__actions .btn,
-    .challenge-card__actions .inline-form {
-        width: 100%;
-    }
-
-    .challenge-card__preview {
-        padding: 14px;
-    }
-
-    .empty-state__preview {
-        padding: 22px;
-    }
-
-    .empty-state__content {
-        align-items: stretch;
-        padding: 30px 24px;
-        text-align: center;
-    }
-
-    .empty-preview-window__canvas {
-        min-height: 230px;
-        padding: 20px;
     }
 
     .preview-stage {

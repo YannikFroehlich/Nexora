@@ -11,6 +11,16 @@ html {
     scrollbar-gutter: stable;
 }
 
+/* Nexora tokens on top of the yfserver design system (static/yfserver/yfserver.css). */
+:root {
+    /* App color for the light at the top */
+    --yf-glow: color-mix(in srgb, var(--yf-nexora) 38%, transparent);
+    /* Nexora teal, dark enough for text on the light background and light enough on the dark one */
+    --nexora-accent: color-mix(in srgb, var(--yf-nexora) 65%, var(--yf-text));
+    /* Overlay type color of the timer (dashboard, home, about, demo) */
+    --nexora-timer: light-dark(#7c3aed, #a78bfa);
+}
+
 /* Shared vertical rhythm: space above page heroes and between top-level sections. */
 :root {
     --page-top-space: 72px;
@@ -90,18 +100,18 @@ main:focus {
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 3px solid var(--color-focus-ring) !important;
+    outline: 3px solid color-mix(in srgb, var(--yf-text) 50%, transparent) !important;
     outline-offset: 3px;
 }
 
 h1,
 h2,
 h3 {
-    color: var(--color-heading);
+    color: var(--yf-text);
 }
 
 .text-muted {
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
 }
 
 /* Shared controls in the look of yfserver's .yf-btn.is-inline: round, hairline, shadow only on hover.
@@ -537,7 +547,7 @@ h3 {
 }
 
 .breadcrumbs [aria-current="page"] {
-    color: var(--color-heading);
+    color: var(--yf-text);
 }
 
 /* OBS link actions */

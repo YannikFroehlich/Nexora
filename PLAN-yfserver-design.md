@@ -23,8 +23,8 @@ Noch keiner ist gemergt.
   - [x] Score – #111
   - [x] Twitch Goal – #112
   - [x] Twitch Alerts – #113
-  - [x] Win Challenge – PR folgt
-- [ ] 8. Aufräumen (siehe unten)
+  - [x] Win Challenge – #114
+- [x] 8. Aufräumen – PR folgt (baut auf allen Design-Branches auf)
 - [ ] PRs nacheinander mergen (#102 zuerst), auf nexora-dev prüfen, dann `develop` → `main`
 
 ## Leitplanken
