@@ -1,23 +1,13 @@
 /* Win Challenge page layouts and OBS overlay component. */
 
-.theme-light {
-    --wc-overview-surface: rgba(250, 253, 255, 0.92);
-    --wc-overview-surface-solid: #f8fbfd;
-    --wc-overview-border: rgba(15, 36, 51, 0.16);
-    --wc-overview-rule: rgba(15, 36, 51, 0.18);
-    --wc-overview-shadow: rgba(15, 23, 42, 0.2);
-    --wc-overview-preview: #e2eff0;
-    --wc-overview-stage-scrim: rgba(5, 12, 20, 0.4);
-}
-
-.theme-dark {
-    --wc-overview-surface: rgba(14, 24, 34, 0.92);
-    --wc-overview-surface-solid: #111b25;
-    --wc-overview-border: rgba(148, 163, 184, 0.24);
-    --wc-overview-rule: rgba(148, 163, 184, 0.28);
-    --wc-overview-shadow: rgba(0, 0, 0, 0.48);
-    --wc-overview-preview: #172a33;
-    --wc-overview-stage-scrim: rgba(0, 0, 0, 0.56);
+:root {
+    --wc-overview-surface: color-mix(in srgb, var(--yf-surface) 70%, transparent);
+    --wc-overview-surface-solid: var(--yf-surface);
+    --wc-overview-border: var(--yf-line-2);
+    --wc-overview-rule: var(--yf-line);
+    --wc-overview-shadow: light-dark(rgba(15, 23, 42, 0.12), rgba(0, 0, 0, 0.4));
+    --wc-overview-preview: var(--yf-soft);
+    --wc-overview-stage-scrim: light-dark(rgba(5, 12, 20, 0.4), rgba(0, 0, 0, 0.56));
 }
 
 .winchallenge-page {
@@ -45,7 +35,7 @@
 
 .winchallenge-page__hero h1 {
     margin: 0;
-    font-size: 3rem;
+    font-size: clamp(2rem, 4vw, 3.2rem);
     line-height: 1.1;
     overflow-wrap: anywhere;
 }
@@ -53,18 +43,20 @@
 .winchallenge-page__hero p:not(.section-label) {
     max-width: 680px;
     margin: 18px auto 28px;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     font-size: 1.1rem;
     line-height: 1.65;
 }
 
 .section-label {
     margin: 0 0 10px;
-    color: var(--color-link-hover);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: uppercase;
+    color: var(--yf-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.section-label span {
+    color: var(--nexora-accent);
 }
 
 .message-stack {
@@ -76,22 +68,24 @@
 .message-stack__item {
     margin: 0;
     padding: 12px 16px;
-    border: 1px solid var(--color-box-border);
+    border: 1px solid var(--yf-line);
     border-radius: 14px;
-    background: var(--color-box-bg);
-    font-weight: 700;
+    background: var(--yf-soft);
+    font-size: 14px;
 }
 
 .danger-button,
-.danger-icon {
-    border: 1px solid rgba(220, 38, 38, 0.35);
-    color: #ffffff;
-    background: #b91c1c;
+.icon-button.danger-icon {
+    border: 1px solid color-mix(in srgb, var(--yf-down) 45%, transparent);
+    color: var(--yf-down);
+    background: transparent;
 }
 
 .danger-button:hover,
-.danger-icon:hover {
-    background: #991b1b;
+.icon-button.danger-icon:hover {
+    border-color: color-mix(in srgb, var(--yf-down) 60%, transparent);
+    color: var(--yf-down);
+    background: color-mix(in srgb, var(--yf-down) 12%, transparent);
 }
 
 /* Overview menu and saved challenges */
@@ -262,17 +256,18 @@
 .challenge-stats dt,
 .overview-stats dt {
     margin: 0 0 6px;
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-    font-weight: 700;
+    color: var(--yf-muted);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .challenge-stats dd,
 .overview-stats dd {
     margin: 0;
-    color: var(--color-heading);
+    color: var(--yf-text);
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 .challenge-progress {
@@ -543,8 +538,8 @@
 }
 
 .preview-panel {
-    border: 1px solid var(--color-glass-border);
-    background: rgba(0, 0, 0, 0.14);
+    border: 1px solid var(--yf-line);
+    background: color-mix(in srgb, var(--yf-surface) 70%, transparent);
 }
 
 .preview-panel--sticky {
@@ -563,7 +558,7 @@
 .settings-group {
     margin-top: 24px;
     padding-top: 24px;
-    border-top: 1px solid var(--color-glass-border);
+    border-top: 1px solid var(--yf-line);
 }
 
 .settings-group:first-of-type {
@@ -578,8 +573,9 @@
 
 .settings-group__heading h3 {
     margin: 0;
-    color: var(--color-heading);
+    color: var(--yf-text);
     font-size: 1.05rem;
+    font-weight: 600;
     line-height: 1.25;
 }
 
@@ -598,10 +594,10 @@
     min-width: 0;
     min-height: 78px;
     padding: 12px;
-    border: 1px solid var(--color-glass-border);
+    border: 1px solid var(--yf-line);
     border-radius: 16px;
-    color: var(--color-text);
-    background: var(--color-glass-bg);
+    color: var(--yf-text);
+    background: var(--yf-surface);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -614,9 +610,9 @@
 
 .preset-card:hover,
 .preset-card.is-active {
-    border-color: var(--color-focus-ring);
-    background: var(--color-glass-bg-strong);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    border-color: color-mix(in srgb, var(--yf-nexora) 60%, transparent);
+    background: color-mix(in srgb, var(--yf-nexora) 8%, var(--yf-surface));
+    box-shadow: none;
 }
 
 .preset-card:active {
@@ -688,12 +684,12 @@
 }
 
 .preset-card__body strong {
-    color: var(--color-heading);
+    color: var(--yf-text);
     font-size: 0.98rem;
 }
 
 .preset-card__body span {
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     font-size: 0.84rem;
     line-height: 1.3;
 }
@@ -745,8 +741,9 @@
 .form-field label,
 .toggle-row,
 .game-add-form label {
-    color: var(--color-heading);
-    font-weight: 800;
+    color: var(--yf-text);
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .label-with-note {
@@ -757,9 +754,9 @@
 }
 
 .label-with-note small {
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .form-control,
@@ -767,11 +764,11 @@
     width: 100%;
     min-width: 0;
     min-height: 42px;
-    border: 1px solid var(--color-glass-border);
-    border-radius: 14px;
+    border: 1px solid var(--yf-line-2);
+    border-radius: 12px;
     box-sizing: border-box;
-    color: var(--color-text);
-    background: var(--color-box-bg);
+    color: var(--yf-text);
+    background: var(--yf-surface);
     font: inherit;
 }
 
@@ -804,9 +801,8 @@
 }
 
 .number-stepper:focus-within {
-    border-color: var(--color-focus-ring);
-    outline: 3px solid var(--color-focus-ring);
-    outline-offset: 2px;
+    border-color: var(--yf-nexora);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
 }
 
 .number-stepper > .form-control[type="number"] {
@@ -837,7 +833,7 @@
     padding: 0;
     place-items: center;
     border: 0;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     background: transparent;
     cursor: pointer;
     touch-action: manipulation;
@@ -850,8 +846,8 @@
 
 .number-stepper__button:hover,
 .number-stepper__button:focus-visible {
-    color: var(--color-link-hover);
-    background: var(--color-glass-bg);
+    color: var(--yf-text);
+    background: var(--yf-soft);
 }
 
 .number-stepper__button:focus-visible {
@@ -860,7 +856,7 @@
 }
 
 .number-stepper__button:disabled {
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     background: transparent;
     cursor: not-allowed;
     opacity: 0.38;
@@ -878,13 +874,13 @@
 
 .form-control:focus,
 .color-control:focus {
-    border-color: var(--color-focus-ring);
-    outline: 3px solid var(--color-focus-ring);
-    outline-offset: 2px;
+    border-color: var(--yf-nexora);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
 }
 
 .form-field small {
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     line-height: 1.4;
 }
 
@@ -892,9 +888,9 @@
 .form-errors .errorlist {
     margin: 0;
     padding: 0;
-    color: #b91c1c;
+    color: var(--yf-down);
     list-style: none;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .toggle-grid {
@@ -910,15 +906,15 @@
     gap: 10px;
     min-height: 46px;
     padding: 12px;
-    border: 1px solid var(--color-glass-border);
+    border: 1px solid var(--yf-line);
     border-radius: 14px;
-    background: var(--color-glass-bg);
+    background: var(--yf-surface);
 }
 
 .toggle-control {
     width: 18px;
     height: 18px;
-    accent-color: var(--color-button-bg);
+    accent-color: var(--yf-nexora);
 }
 
 .editor-actions {
@@ -938,25 +934,13 @@
     place-items: center;
     min-height: 360px;
     padding: 34px 18px;
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    border-radius: 18px;
+    border: 1px solid var(--yf-line);
+    border-radius: 14px;
     background:
-        linear-gradient(135deg, rgba(8, 13, 24, 0.94), rgba(13, 34, 45, 0.86)),
-        repeating-linear-gradient(
-            0deg,
-            rgba(255, 255, 255, 0.06) 0,
-            rgba(255, 255, 255, 0.06) 1px,
-            transparent 1px,
-            transparent 28px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.05) 0,
-            rgba(255, 255, 255, 0.05) 1px,
-            transparent 1px,
-            transparent 28px
-        );
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #111113;
+    background-size: 24px 24px, 24px 24px, auto;
 }
 
 .preview-stage .winchallenge-overlay {
@@ -973,15 +957,11 @@
     margin: 50px auto 46px;
 }
 
-.winchallenge-editor-page--create .create-hero h1 {
-    font-size: 3.4rem;
-}
-
 .winchallenge-editor-page--create .create-hero .section-label span {
     display: inline-block;
     margin-right: 9px;
     padding-right: 10px;
-    border-right: 1px solid currentColor;
+    border-right: 1px solid var(--yf-line-2);
 }
 
 .create-editor-layout {
@@ -1002,10 +982,11 @@
 .winchallenge-editor-page--create .editor-panel--surface,
 .winchallenge-editor-page--create .preview-panel--surface,
 .winchallenge-editor-page--create .editor-actions {
-    border: 1px solid var(--wc-overview-border);
+    border: 1px solid var(--yf-line);
     border-radius: 24px;
     background: var(--wc-overview-surface);
-    box-shadow: 0 16px 42px var(--wc-overview-shadow);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
 }
 
 .winchallenge-editor-page--create .editor-panel {
@@ -1040,12 +1021,12 @@
     width: 42px;
     height: 42px;
     flex: 0 0 42px;
-    border: 1px solid var(--wc-overview-border);
-    border-radius: 14px;
-    color: var(--color-link-hover);
-    background: var(--wc-overview-surface-solid);
-    font-size: 0.78rem;
-    font-weight: 900;
+    border: 1px solid var(--yf-line-2);
+    border-radius: 12px;
+    color: var(--yf-text);
+    background: var(--yf-soft);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .winchallenge-editor-page--create .panel-heading--numbered {
@@ -1080,9 +1061,9 @@
 
 .winchallenge-editor-page--create .preset-card:hover,
 .winchallenge-editor-page--create .preset-card.is-active {
-    border-color: var(--color-focus-ring);
-    background: var(--wc-overview-preview);
-    box-shadow: 0 10px 24px var(--wc-overview-shadow);
+    border-color: color-mix(in srgb, var(--yf-nexora) 60%, transparent);
+    background: color-mix(in srgb, var(--yf-nexora) 8%, var(--yf-surface));
+    box-shadow: none;
 }
 
 .winchallenge-editor-page--create .preset-card__preview {
@@ -1125,7 +1106,7 @@
 .winchallenge-editor-page--create .preview-panel .panel-heading {
     margin: 0;
     padding: 24px;
-    border-bottom: 1px solid var(--wc-overview-border);
+    border-bottom: 1px solid var(--yf-line);
     background: var(--wc-overview-surface-solid);
 }
 
@@ -1136,19 +1117,11 @@
     padding: 34px 18px;
     border: 0;
     border-radius: 0;
-    background-color: #132231;
-    background-image: url("../imgs/background/background1.jpg");
-    background-position: center;
-    background-size: cover;
-    box-shadow: none;
-}
-
-.winchallenge-editor-page--create .preview-stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--wc-overview-stage-scrim);
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #111113;
+    background-size: 24px 24px, 24px 24px, auto;
 }
 
 .winchallenge-editor-page--create .preview-stage .winchallenge-overlay {
@@ -1174,26 +1147,15 @@
     margin: 50px auto 40px;
 }
 
-.winchallenge-editor-page--manage .manage-hero h1 {
-    font-size: 3.4rem;
-}
-
 .winchallenge-editor-page--manage .manage-hero .section-label span {
     display: inline-block;
     margin-right: 9px;
     padding-right: 10px;
-    border-right: 1px solid currentColor;
+    border-right: 1px solid var(--yf-line-2);
 }
 
 .winchallenge-editor-page--manage .message-stack {
     margin-bottom: 18px;
-}
-
-.winchallenge-editor-page--manage .message-stack__item {
-    border-color: var(--wc-overview-border);
-    border-radius: 14px;
-    background: var(--wc-overview-surface-solid);
-    box-shadow: 0 10px 28px var(--wc-overview-shadow);
 }
 
 .winchallenge-editor-page--manage .manage-layout {
@@ -1207,10 +1169,11 @@
 
 .winchallenge-editor-page--manage .editor-panel--surface,
 .winchallenge-editor-page--manage .preview-panel--surface {
-    border: 1px solid var(--wc-overview-border);
+    border: 1px solid var(--yf-line);
     border-radius: 24px;
     background: var(--wc-overview-surface);
-    box-shadow: 0 16px 42px var(--wc-overview-shadow);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
 }
 
 .winchallenge-editor-page--manage .editor-panel {
@@ -1241,7 +1204,7 @@
 .winchallenge-editor-page--manage .color-control,
 .winchallenge-editor-page--manage .toggle-row,
 .winchallenge-editor-page--manage .game-row,
-.winchallenge-editor-page--manage .icon-button,
+.winchallenge-editor-page--manage .icon-button:not(.danger-icon),
 .winchallenge-editor-page--manage .empty-inline {
     border-color: var(--wc-overview-border);
     background: var(--wc-overview-surface-solid);
@@ -1280,7 +1243,7 @@
 .winchallenge-editor-page--manage .preview-panel .panel-heading {
     margin: 0;
     padding: 24px;
-    border-bottom: 1px solid var(--wc-overview-border);
+    border-bottom: 1px solid var(--yf-line);
     background: var(--wc-overview-surface-solid);
 }
 
@@ -1291,19 +1254,11 @@
     padding: 34px 18px;
     border: 0;
     border-radius: 0;
-    background-color: #132231;
-    background-image: url("../imgs/background/background1.jpg");
-    background-position: center;
-    background-size: cover;
-    box-shadow: none;
-}
-
-.winchallenge-editor-page--manage .preview-stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--wc-overview-stage-scrim);
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #111113;
+    background-size: 24px 24px, 24px 24px, auto;
 }
 
 .winchallenge-editor-page--manage .preview-stage .winchallenge-overlay {
@@ -1324,10 +1279,11 @@
     max-width: 100%;
     margin: 0 auto 22px;
     padding: 6px;
-    border: 1px solid var(--wc-overview-border);
+    border: 1px solid var(--yf-line);
     border-radius: 18px;
     background: var(--wc-overview-surface);
-    box-shadow: 0 12px 32px var(--wc-overview-shadow);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
 }
 
 .winchallenge-editor-page--manage .manage-tabs .btn {
@@ -1341,8 +1297,8 @@
 
 .winchallenge-editor-page--manage .manage-tabs .btn:hover,
 .winchallenge-editor-page--manage .manage-tabs .btn:focus-visible {
-    color: var(--color-link-hover);
-    background: var(--wc-overview-surface-solid);
+    color: var(--yf-text);
+    background: var(--yf-soft);
     box-shadow: none;
 }
 
@@ -1391,17 +1347,17 @@
     gap: 14px;
     align-items: center;
     padding: 14px;
-    border: 1px solid var(--color-glass-border);
+    border: 1px solid var(--yf-line);
     border-radius: 16px;
-    background: var(--color-glass-bg);
+    background: var(--yf-surface);
 }
 
 .game-row.is-complete {
-    border-color: color-mix(in srgb, var(--color-button-bg), transparent 28%);
+    border-color: color-mix(in srgb, var(--yf-nexora) 60%, transparent);
     background:
-        linear-gradient(90deg, color-mix(in srgb, var(--color-button-bg), transparent 86%), transparent 52%),
+        linear-gradient(90deg, color-mix(in srgb, var(--yf-nexora) 10%, transparent), transparent 52%),
         var(--wc-overview-surface-solid);
-    box-shadow: inset 3px 0 var(--color-button-bg);
+    box-shadow: inset 3px 0 var(--yf-nexora);
 }
 
 .game-row.is-completing {
@@ -1418,7 +1374,7 @@
 
 .game-row__title {
     min-width: min(240px, 100%);
-    color: var(--color-heading);
+    color: var(--yf-text);
     overflow-wrap: anywhere;
 }
 
@@ -1431,10 +1387,9 @@
     border-radius: 999px;
     color: var(--color-button-text);
     background: var(--color-button-bg);
-    font-size: 0.76rem;
-    font-weight: 900;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 1;
-    text-transform: uppercase;
 }
 
 .game-row.is-complete .game-row__complete-badge {
@@ -1461,18 +1416,19 @@
     gap: 4px;
     flex: 0 0 auto;
     padding: 5px 9px;
-    border: 1px solid var(--color-glass-border);
+    border: 1px solid var(--yf-line);
     border-radius: 999px;
-    color: var(--color-text-muted);
-    background: var(--color-box-bg);
+    color: var(--yf-muted);
+    background: var(--yf-surface);
     font-size: 0.88rem;
-    font-weight: 800;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
     white-space: nowrap;
 }
 
 .game-row__score [data-game-wins] {
-    color: var(--color-heading);
+    color: var(--yf-text);
 }
 
 .game-row__actions {
@@ -1486,17 +1442,17 @@
     place-items: center;
     width: 36px;
     height: 36px;
-    border: 1px solid var(--color-glass-border);
+    border: 1px solid var(--yf-line);
     border-radius: 50%;
-    color: var(--color-link-text);
-    background: var(--color-box-bg);
+    color: var(--yf-text);
+    background: var(--yf-surface);
     font: inherit;
-    font-weight: 900;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .icon-button:hover {
-    border-color: var(--color-focus-ring);
+    border-color: color-mix(in srgb, var(--yf-text) 35%, transparent);
 }
 
 .icon-button:disabled {
@@ -1507,9 +1463,9 @@
 .empty-inline {
     margin: 0;
     padding: 16px;
-    border: 1px dashed var(--color-glass-border);
+    border: 1px dashed var(--yf-line-2);
     border-radius: 16px;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     text-align: center;
 }
 
@@ -1522,7 +1478,7 @@
 .obs-steps {
     margin: 22px 0 0;
     padding-left: 22px;
-    color: var(--color-text-muted);
+    color: var(--yf-muted);
     line-height: 1.7;
 }
 
@@ -1533,11 +1489,10 @@
     z-index: 5;
     margin: 0;
     padding: 12px 16px;
-    border: 1px solid var(--color-glass-border);
-    border-radius: 14px;
+    border-radius: 12px;
     color: var(--color-button-text);
     background: var(--color-button-bg);
-    box-shadow: 0 12px 28px var(--color-glass-shadow);
+    box-shadow: var(--yf-shadow);
 }
 
 /* Shared overlay component used by previews and OBS. */
@@ -1912,10 +1867,6 @@ body.overlay-source {
         padding: 34px 0 72px;
     }
 
-    .winchallenge-page__hero h1 {
-        font-size: 2rem;
-    }
-
     .winchallenge-page__hero {
         max-width: 100%;
     }
@@ -1935,17 +1886,9 @@ body.overlay-source {
         margin-bottom: 38px;
     }
 
-    .winchallenge-editor-page--create .create-hero h1 {
-        font-size: 2.35rem;
-    }
-
     .winchallenge-editor-page--manage .manage-hero {
         margin-top: 34px;
         margin-bottom: 34px;
-    }
-
-    .winchallenge-editor-page--manage .manage-hero h1 {
-        font-size: 2.35rem;
     }
 
     .challenge-list-header {
