@@ -5,7 +5,7 @@ Quelle des Designs: `yfserver-infra/design/` (`yfserver.css`, `yfserver.js`, `lo
 `design/README.md`, Prototyp `design/mockup.html`). Die Login-Seite nutzt es schon
 ([login.html](app/templates/app/registration/login.html)), sie ist die Vorlage für alles Weitere.
 
-## Stand (2026-12-03)
+## Stand (2026-12-04)
 
 Alle PRs gehen nach `develop`, sind gestapelt (jeder baut auf dem vorigen auf), CI grün bzw. läuft, Auto-fix an.
 Noch keiner ist gemergt.
@@ -17,13 +17,13 @@ Noch keiner ist gemergt.
 - [x] 4. Konto-Seiten – #106
 - [x] 5. Öffentliche Seiten – #107
 - [x] 6. Dashboard und Listen – #108
-- [ ] 7. Editoren
+- [x] 7. Editoren
   - [x] Timer, Scene, Chat (`timer.css`, `overlay-shared.css`) – #109
   - [x] Spotify – #110
   - [x] Score – #111
   - [x] Twitch Goal – #112
   - [x] Twitch Alerts – #113
-  - [ ] Win Challenge (`winchallenge.css`, `winchallenge/manage.html`)
+  - [x] Win Challenge – PR folgt
 - [ ] 8. Aufräumen (siehe unten)
 - [ ] PRs nacheinander mergen (#102 zuerst), auf nexora-dev prüfen, dann `develop` → `main`
 
@@ -128,6 +128,9 @@ dann Spotify, Score, Twitch Goal, Twitch Alerts, Win Challenge (`winchallenge.cs
   Overlay-Klassen).
 - Ungenutzte Bilder (`imgs/background/`) und Klassen entfernen, u. a. die Styles der in Stufe 6 gelöschten
   Listen-Templates (`.spotify-list-*`, `.spotify-card*` in `spotify.css`, Listen-Klassen in `winchallenge.css`).
+  Achtung: `.overview-stats` im Listen-Block von `winchallenge.css` nutzt auch die Manage-Seite, die bleibt.
+  `imgs/background/background1.jpg` nutzt danach nur noch der tote Listen-Block, die `--wc-overview-*`-Variablen
+  (`:root` oben in `winchallenge.css`) lassen sich dann auf das Nötige kürzen.
 - Editor-Panels einheitlich auf 20px Radius (Timer/`overlay-shared-panel` stehen bewusst noch auf 24px) und
   `test_editor_surfaces_empty_assets_and_responsive_actions_are_consistent` in `e2e_tests.py` mitziehen.
 - Raster-Schalter: Aus-Farbe überall gleich (Twitch Goal nutzt `#94a3b8`, den das e2e prüft; Spotify/Score
