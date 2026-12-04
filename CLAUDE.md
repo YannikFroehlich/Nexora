@@ -166,6 +166,11 @@ publish globals:
 
 Static assets are cache-busted by `CompressedManifestStaticFilesStorage` (content hash in the file name, production only); link them with plain `{% static %}`, no `?v=`.
 
+`app/static/yfserver/` is an unmodified copy of the shared yfserver design system (`yfserver.css`,
+`yfserver.js`, `logo.svg`, `fonts/`) from `yfserver-infra/design/` (docs: `design/README.md` there).
+Its `design/sync.sh` does not cover Nexora, so copy the files by hand after a design change and
+never edit them here; Nexora-specific styles go into Nexora's own CSS.
+
 ### Config
 
 [nexora/settings.py](nexora/settings.py) parses `.env` itself (`_load_local_environment`, using
