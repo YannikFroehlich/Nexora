@@ -135,22 +135,22 @@
 }
 
 .scene-controls .btn[aria-pressed="true"] {
-    border-color: #8b5cf6;
-    color: #fff;
-    background: #7c3aed;
+    border-color: transparent;
+    color: var(--color-button-text);
+    background: var(--color-button-bg);
 }
 
 .scene-fieldset {
     margin: 0 0 16px;
     padding: 16px 16px 0;
-    border: 1px solid rgba(148, 163, 184, .24);
+    border: 1px solid var(--yf-line);
     border-radius: 16px;
 }
 
 .scene-fieldset legend {
     padding: 0 7px;
-    font-size: .8rem;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 @media (max-width: 680px) {
