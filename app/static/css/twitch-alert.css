@@ -176,17 +176,24 @@
 
 /* Editor ----------------------------------------------------------------- */
 
+/* Preview stage like the other editors; the OBS page keeps its transparent frame. */
+.timer-preview-panel .alert-frame {
+    border: 1px solid var(--yf-line);
+    border-radius: 14px;
+    background-color: #111113;
+}
+
 .alert-fieldset {
     margin: 16px 0;
     padding: 16px 16px 4px;
-    border: 1px solid rgba(148, 163, 184, .24);
+    border: 1px solid var(--yf-line);
     border-radius: 16px;
 }
 
 .alert-fieldset legend {
     padding: 0 7px;
-    font-size: .8rem;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .alert-connection p {
@@ -194,7 +201,7 @@
 }
 
 .alert-connection__status {
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .alert-connection__status::before {
@@ -204,15 +211,15 @@
     height: 8px;
     margin-right: 8px;
     border-radius: 50%;
-    background: #94a3b8;
+    background: var(--yf-faint);
 }
 
 .alert-connection__status[data-state="live"]::before {
-    background: #22c55e;
+    background: var(--yf-ok);
 }
 
 .alert-connection__error {
-    color: #ef4444;
+    color: var(--yf-down);
 }
 
 .alert-connection__actions {
@@ -232,8 +239,8 @@
 
 .alert-test__title {
     margin: 0 0 8px;
-    font-size: .85rem;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .alert-test__buttons {
