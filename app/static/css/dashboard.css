@@ -9,7 +9,7 @@
 [data-dashboard-section="spotify"] { --type: #1ed760; }
 [data-dashboard-section="winchallenge"] { --type: #f59e0b; }
 [data-dashboard-section="score"] { --type: #38bdf8; }
-[data-dashboard-section="timer"] { --type: var(--color-accent-timer); }
+[data-dashboard-section="timer"] { --type: var(--nexora-timer); }
 [data-dashboard-section="scene"] { --type: var(--yf-nexora); }
 [data-dashboard-section="chat"],
 [data-dashboard-section="twitch-alert"],
@@ -73,13 +73,13 @@
 
 .dashboard-jumps a.is-active {
     border-color: transparent;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
 }
 
 .dashboard-jumps a.is-active span {
-    color: var(--color-button-bg);
-    background: var(--color-button-text);
+    color: var(--yf-text);
+    background: var(--yf-bg);
 }
 
 .dashboard-jumps span {
@@ -88,8 +88,8 @@
     min-width: 24px;
     height: 24px;
     border-radius: 999px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
     font-size: 0.76rem;
 }
 
@@ -119,7 +119,7 @@
 }
 
 .dashboard-search input:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
+    outline: 2px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: 2px;
 }
 
@@ -144,18 +144,18 @@
 }
 
 .dashboard-filter-chip:hover {
-    border-color: var(--color-focus-ring);
+    border-color: color-mix(in srgb, var(--yf-text) 50%, transparent);
 }
 
 .dashboard-filter-chip:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
+    outline: 2px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: 2px;
 }
 
 .dashboard-filter-chip.is-active {
-    color: var(--color-button-text);
+    color: var(--yf-bg);
     border-color: transparent;
-    background: var(--color-button-bg);
+    background: var(--yf-text);
 }
 
 .dashboard-toolbar__count {
@@ -209,8 +209,8 @@
     width: 52px;
     height: 52px;
     border-radius: 14px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
     font-size: 1.45rem;
     font-weight: 850;
     place-items: center;
@@ -261,8 +261,8 @@
     padding: 5px 10px;
     border: 0;
     border-radius: 999px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
     font: inherit;
     font-weight: 750;
     cursor: pointer;
@@ -331,7 +331,7 @@
 }
 
 .dashboard-collection__icon--timer {
-    color: var(--color-accent-timer);
+    color: var(--nexora-timer);
     background: rgba(139, 92, 246, 0.15);
     font-size: 1.9rem;
     font-weight: 800;
@@ -907,9 +907,9 @@
     margin: 0;
     padding: 12px 18px;
     border-radius: 14px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
-    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.32);
+    color: var(--yf-bg);
+    background: var(--yf-text);
+    box-shadow: var(--yf-shadow);
     font-weight: 800;
 }
 
@@ -964,7 +964,7 @@
 }
 
 .dashboard-starter__tile:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
+    outline: 2px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: 2px;
 }
 

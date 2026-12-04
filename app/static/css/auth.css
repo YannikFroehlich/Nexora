@@ -2,7 +2,7 @@
    app/registration/_auth_base.html (.yf-auth layout from yfserver.css); account settings sits in base.html.
    Fields are .yf-field (app/registration/_auth_field.html). */
 
-/* App color for the light at the top; base.html pages get it from theme.css */
+/* App color for the light at the top; base.html pages get it from base.css */
 :root {
     --yf-glow: color-mix(in srgb, var(--yf-nexora) 38%, transparent);
 }

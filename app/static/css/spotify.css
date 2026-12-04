@@ -94,9 +94,7 @@
 }
 
 .spotify-panel,
-.spotify-preview-panel,
-.spotify-card,
-.spotify-empty-state {
+.spotify-preview-panel {
     border: 1px solid var(--spotify-panel-border);
     background: var(--spotify-panel);
     -webkit-backdrop-filter: blur(20px);
@@ -105,7 +103,7 @@
 
 .spotify-panel,
 .spotify-preview-panel {
-    border-radius: 24px;
+    border-radius: 20px;
 }
 
 .spotify-panel {
@@ -326,8 +324,8 @@
     min-width: 44px;
     padding: 3px 7px;
     border-radius: 999px;
-    color: var(--color-button-text);
-    background: var(--color-button-bg);
+    color: var(--yf-bg);
+    background: var(--yf-text);
     font-size: 0.7rem;
     font-weight: 900;
     text-align: center;
@@ -570,7 +568,7 @@
     height: 22px;
     flex: 0 0 39px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--yf-text) 25%, transparent);
+    background: var(--yf-faint);
     transition: background 150ms ease;
 }
 
@@ -636,8 +634,7 @@
     opacity: 0.48;
 }
 
-.spotify-preview-stage,
-.spotify-card__preview {
+.spotify-preview-stage {
     position: relative;
     min-width: 0;
     overflow: hidden;
@@ -1037,8 +1034,7 @@
     font-weight: 900;
 }
 
-.spotify-save-row,
-.spotify-card__actions {
+.spotify-save-row {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
@@ -1052,206 +1048,11 @@
     margin: 0;
     padding: 12px 16px;
     border-radius: 12px;
-    background: var(--color-button-bg);
-    color: var(--color-button-text);
+    background: var(--yf-text);
+    color: var(--yf-bg);
     box-shadow: var(--yf-shadow);
     font-size: 0.8rem;
     font-weight: 800;
-}
-
-/* Overview */
-.spotify-saved-section {
-    display: grid;
-    gap: 22px;
-}
-
-.spotify-list-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.spotify-list-header h2 {
-    margin: 6px 0 0;
-    color: var(--yf-text);
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-}
-
-.spotify-card-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.spotify-card {
-    min-width: 0;
-    overflow: hidden;
-    border-radius: 26px;
-}
-
-.spotify-card__preview {
-    min-height: 240px;
-    border: 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.spotify-card__content {
-    padding: 24px;
-}
-
-.spotify-card__title {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.spotify-card__title > img {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    object-fit: cover;
-}
-
-.spotify-card__title h2 {
-    margin: 4px 0 0;
-    overflow: hidden;
-    color: var(--yf-text);
-    font-size: 1.2rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.spotify-card__stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin: 21px 0;
-}
-
-.spotify-card__stats div {
-    min-width: 0;
-    padding: 11px;
-    border-radius: 12px;
-    background: rgba(15, 118, 110, 0.07);
-}
-
-.spotify-card__stats dt {
-    color: var(--yf-muted);
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.spotify-card__stats dd {
-    margin: 5px 0 0;
-    overflow: hidden;
-    color: var(--yf-text);
-    font-size: 0.8rem;
-    font-weight: 850;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.inline-form {
-    display: inline-flex;
-}
-
-.spotify-empty-state {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
-    align-items: center;
-    gap: 42px;
-    padding: 42px;
-    border-radius: 30px;
-}
-
-.spotify-empty-state h2 {
-    margin: 8px 0 13px;
-    color: var(--yf-text);
-    font-size: clamp(1.8rem, 4vw, 3.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-}
-
-.spotify-empty-state > div:last-child > p:not(.section-label) {
-    margin: 0 0 22px;
-    color: var(--yf-muted);
-    line-height: 1.7;
-}
-
-.spotify-empty-preview {
-    display: grid;
-    min-height: 330px;
-    padding: 30px;
-    place-items: center;
-    border-radius: 23px;
-    background:
-        radial-gradient(circle at 35% 24%, rgba(30, 215, 96, 0.2), transparent 38%),
-        linear-gradient(145deg, #09131c, #111827);
-}
-
-.spotify-empty-widget {
-    display: flex;
-    width: min(100%, 470px);
-    align-items: center;
-    gap: 18px;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 22px;
-    background: rgba(18, 18, 18, 0.94);
-    color: #fff;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-
-.spotify-empty-widget img {
-    width: 92px;
-    height: 92px;
-    border-radius: 15px;
-    object-fit: cover;
-}
-
-.spotify-empty-widget > div {
-    display: grid;
-    min-width: 0;
-    flex: 1;
-    gap: 5px;
-}
-
-.spotify-empty-widget span {
-    color: var(--spotify-green);
-    font-size: 0.64rem;
-    font-weight: 850;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.spotify-empty-widget strong {
-    overflow: hidden;
-    font-size: 1.24rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.spotify-empty-widget small {
-    color: #b3b3b3;
-}
-
-.spotify-empty-widget i {
-    height: 6px;
-    margin-top: 10px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #535353;
-}
-
-.spotify-empty-widget b {
-    display: block;
-    width: 46%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--spotify-green);
 }
 
 /* Transparent public OBS document */
@@ -1291,10 +1092,6 @@ body.spotify-overlay-source {
         top: auto;
         grid-row: 1;
     }
-
-    .spotify-card-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 760px) {
@@ -1303,15 +1100,13 @@ body.spotify-overlay-source {
         padding: 34px 0 72px;
     }
 
-    .spotify-hero,
-    .spotify-list-header {
+    .spotify-hero {
         align-items: flex-start;
         flex-direction: column;
     }
 
     .spotify-panel,
-    .spotify-preview-panel,
-    .spotify-card__content {
+    .spotify-preview-panel {
         padding: 19px;
     }
 
@@ -1320,21 +1115,6 @@ body.spotify-overlay-source {
     }
 
     .spotify-background-settings__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .spotify-empty-state {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 20px;
-    }
-
-    .spotify-empty-preview {
-        min-height: 250px;
-        padding: 18px;
-    }
-
-    .spotify-card__stats {
         grid-template-columns: 1fr;
     }
 

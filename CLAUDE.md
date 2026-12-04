@@ -140,7 +140,7 @@ trigger at most one upstream call. On upstream failure they serve the last known
 
 ### Frontend
 
-No bundler. Each page loads `theme.css` + `base.css` + a page CSS file, plus plain IIFE scripts that
+No bundler. Each page loads `yfserver/yfserver.css` + `base.css` + a page CSS file, plus plain IIFE scripts that
 publish globals:
 
 - [polling.js](app/static/js/polling.js) → `window.NexoraPolling.start({url, interval, onData})` —
@@ -170,6 +170,23 @@ Static assets are cache-busted by `CompressedManifestStaticFilesStorage` (conten
 `yfserver.js`, `logo.svg`, `fonts/`) from `yfserver-infra/design/` (docs: `design/README.md` there).
 Its `design/sync.sh` does not cover Nexora, so copy the files by hand after a design change and
 never edit them here; Nexora-specific styles go into Nexora's own CSS.
+
+Styling rules for the app UI (everything that extends `base.html`):
+
+- Colors only through the `--yf-*` tokens (`--yf-bg`, `--yf-surface`, `--yf-soft`, `--yf-line`/`-2`,
+  `--yf-text`, `--yf-muted`, `--yf-faint`, `--yf-ok`/`warn`/`down`, `--yf-nexora`, `--yf-shadow`).
+  They switch for dark mode themselves (`yfserver.js`, `data-theme` on `<html>`), so there are no
+  dark-mode blocks. Nexora's own tokens sit at the top of `base.css` (`--yf-glow`, `--nexora-accent`
+  for teal text, `--nexora-timer`). Fixed colors are left only for brand colors (Spotify, Twitch), the
+  per-type overlay colors and the demo mock-ups.
+- Primary/filled elements use `--yf-text` on `--yf-bg`; selection, focus rings, canvas handles and
+  switches that are on use `--yf-nexora`; errors and delete actions are a `--yf-down` outline.
+- Editor panels: hairline `--yf-line`, 70 % `--yf-surface` with a 20px blur, no shadow, 20px radius
+  (an e2e test checks it). Preview stages stay a dark grid (`#111113`) so light overlay text stays
+  readable in light mode.
+- OBS overlay styles are the users' designs: the `public_overlay.html` pages load the editor CSS
+  files too, but neither `yfserver.css` nor `base.css`, so overlay classes keep their own colors and
+  must not depend on `--yf-*`.
 
 ### Config
 

@@ -94,7 +94,7 @@
 .score-panel,
 .score-preview-panel {
     border: 1px solid var(--score-panel-border);
-    border-radius: 24px;
+    border-radius: 20px;
     background: var(--score-panel);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -440,7 +440,7 @@
     height: 22px;
     flex: 0 0 39px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--yf-text) 25%, transparent);
+    background: var(--yf-faint);
     transition: background 150ms ease;
 }
 
@@ -837,8 +837,8 @@
     margin: 0;
     padding: 12px 16px;
     border-radius: 12px;
-    background: var(--color-button-bg);
-    color: var(--color-button-text);
+    background: var(--yf-text);
+    color: var(--yf-bg);
     box-shadow: var(--yf-shadow);
     font-size: 0.8rem;
     font-weight: 800;
