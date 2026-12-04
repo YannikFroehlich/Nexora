@@ -364,6 +364,24 @@ class AuthenticationAccessibilityTests(TestCase):
         self.assertContains(response, 'aria-describedby="id_username_error"')
         self.assertContains(response, "data-error-summary")
 
+    def test_auth_pages_share_the_yfserver_sign_in_layout(self):
+        pages = (
+            "login",
+            "signup",
+            "password_reset",
+            "password_reset_done",
+            "password_reset_complete",
+        )
+
+        for name in pages:
+            with self.subTest(page=name):
+                response = self.client.get(reverse(name))
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, '<body class="yf-page yf-auth">')
+                self.assertContains(response, '<h1 id="auth-title"')
+                self.assertNotContains(response, 'class="site-header"')
+
 
 class AboutViewTests(TestCase):
     def test_about_page_describes_products_and_links_to_tools(self):
