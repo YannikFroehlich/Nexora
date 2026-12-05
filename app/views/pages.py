@@ -1,3 +1,4 @@
+from pathlib import Path
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -6,7 +7,6 @@ from django.contrib.auth import views as auth_views
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
-from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
@@ -36,9 +36,21 @@ def privacy_policy(request):
     return render(request, "app/privacy.html")
 
 
+_SITE_ICONS = {
+    "/favicon.ico": ("favicon.ico", "image/x-icon"),
+    "/apple-touch-icon.png": ("nexora_icon.png", "image/png"),
+    "/favicon.svg": ("nexora_mark.svg", "image/svg+xml"),
+}
+
+
 def site_icon(request):
-    # Browsers and start pages probe /favicon.ico and /apple-touch-icon.png without reading <link>.
-    return redirect(static("imgs/icons/nexora_icon.png"))
+    # Browsers and start pages probe root icon paths directly; serve bytes with 200 OK instead of a 302 redirect.
+    filename, content_type = _SITE_ICONS.get(request.path, ("nexora_icon.png", "image/png"))
+    icon_path = Path(settings.BASE_DIR) / "app" / "static" / "imgs" / "icons" / filename
+    response = HttpResponse(icon_path.read_bytes(), content_type=content_type)
+    response["Cache-Control"] = "public, max-age=86400"
+    response["Access-Control-Allow-Origin"] = "*"
+    return response
 
 
 def robots_txt(request):
