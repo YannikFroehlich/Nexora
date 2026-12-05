@@ -9,6 +9,7 @@ urlpatterns = [
     path("robots.txt", views.robots_txt, name="robots_txt"),
     path("sitemap.xml", views.sitemap, name="sitemap"),
     path("favicon.ico", views.site_icon),
+    path("favicon.svg", views.site_icon),
     path("apple-touch-icon.png", views.site_icon),
     path("demo/", views.demo, name="demo"),
     path("about/", views.about, name="about"),

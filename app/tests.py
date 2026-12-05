@@ -321,13 +321,20 @@ class DiscoverabilityTests(TestCase):
         self.assertIn("Disallow: /winchallenges/", content)
         self.assertIn("Sitemap: http://testserver/sitemap.xml", content)
 
-    def test_root_icon_paths_redirect_to_app_icon(self):
-        for path in ("/favicon.ico", "/apple-touch-icon.png"):
+    def test_root_icon_paths_serve_app_icons(self):
+        expected = (
+            ("/favicon.ico", "image/x-icon"),
+            ("/favicon.svg", "image/svg+xml"),
+            ("/apple-touch-icon.png", "image/png"),
+        )
+        for path, content_type in expected:
             with self.subTest(path=path):
                 response = self.client.get(path)
 
-                self.assertEqual(response.status_code, 302)
-                self.assertTrue(response["Location"].endswith("imgs/icons/nexora_icon.png"))
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response["Content-Type"], content_type)
+                self.assertEqual(response["Access-Control-Allow-Origin"], "*")
+                self.assertGreater(len(response.content), 0)
 
     def test_sitemap_contains_only_public_marketing_pages(self):
         response = self.client.get(reverse("sitemap"))
