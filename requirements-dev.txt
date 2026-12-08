@@ -2,5 +2,5 @@
 
 coverage==7.17.5
 pip-audit==2.10.1
-playwright==1.65.2
+playwright==1.65.3
 ruff==0.17.6
