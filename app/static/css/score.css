@@ -200,7 +200,7 @@
     color: var(--yf-text);
     font: inherit;
     outline: none;
-    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    transition: border-color var(--motion-fast) var(--yf-ease), box-shadow var(--motion-fast) var(--yf-ease), background var(--motion-fast) var(--yf-ease);
 }
 
 .form-control {
@@ -319,10 +319,10 @@
     font-weight: 600;
     cursor: pointer;
     transition:
-        border-color 160ms ease,
-        background 160ms ease,
-        color 160ms ease,
-        transform 160ms ease;
+        border-color var(--motion-fast) var(--yf-ease),
+        background var(--motion-fast) var(--yf-ease),
+        color var(--motion-fast) var(--yf-ease),
+        transform var(--motion-fast) var(--yf-ease);
 }
 
 .score-icon-button:hover,
@@ -441,7 +441,7 @@
     flex: 0 0 39px;
     border-radius: 999px;
     background: var(--yf-faint);
-    transition: background 150ms ease;
+    transition: background var(--motion-fast) var(--yf-ease);
 }
 
 .score-grid-toggle__control i {
@@ -453,7 +453,7 @@
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
-    transition: transform 150ms ease;
+    transition: transform var(--motion-fast) var(--yf-ease);
 }
 
 .score-grid-toggle > input:checked + .score-grid-toggle__control {

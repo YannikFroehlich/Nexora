@@ -600,3 +600,22 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
             )
         )
         reduced_context.close()
+
+    def test_app_motion_plays_and_switches_off_for_reduced_motion(self):
+        dashboard_url = self.live_server_url + reverse("overlay_dashboard")
+        animation_of = "node => getComputedStyle(node).animationName"
+
+        page = self.context.new_page()
+        page.goto(dashboard_url)
+        self.assertEqual(page.locator(".dashboard-hero").evaluate(animation_of), "yf-rise")
+        page.locator(".account-menu summary").click()
+        self.assertEqual(page.locator(".account-menu__panel").evaluate(animation_of), "pop-in")
+
+        reduced_context = self.browser.new_context(reduced_motion="reduce")
+        reduced_context.add_cookies(self.context.cookies())
+        reduced = reduced_context.new_page()
+        reduced.goto(dashboard_url)
+        self.assertEqual(reduced.locator(".dashboard-hero").evaluate(animation_of), "none")
+        reduced.locator(".account-menu summary").click()
+        self.assertEqual(reduced.locator(".account-menu__panel").evaluate(animation_of), "none")
+        reduced_context.close()

@@ -358,7 +358,7 @@
     color: var(--yf-text);
     font: inherit;
     outline: none;
-    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    transition: border-color var(--motion-fast) var(--yf-ease), box-shadow var(--motion-fast) var(--yf-ease), background var(--motion-fast) var(--yf-ease);
 }
 
 .form-control {
@@ -411,7 +411,7 @@
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    transition: transform var(--motion-fast) var(--yf-ease), border-color var(--motion-fast) var(--yf-ease), background var(--motion-fast) var(--yf-ease);
 }
 
 .element-palette button:hover,
@@ -569,7 +569,7 @@
     flex: 0 0 39px;
     border-radius: 999px;
     background: var(--yf-faint);
-    transition: background 150ms ease;
+    transition: background var(--motion-fast) var(--yf-ease);
 }
 
 .spotify-grid-toggle__control i {
@@ -581,7 +581,7 @@
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
-    transition: transform 150ms ease;
+    transition: transform var(--motion-fast) var(--yf-ease);
 }
 
 .spotify-grid-toggle > input:checked + .spotify-grid-toggle__control {

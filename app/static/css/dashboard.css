@@ -66,7 +66,10 @@
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
-    transition: border-color 0.3s, background 0.3s, color 0.3s;
+    transition:
+        border-color var(--motion-base) var(--yf-ease),
+        background var(--motion-base) var(--yf-ease),
+        color var(--motion-base) var(--yf-ease);
 }
 
 .dashboard-jumps a:hover,
@@ -140,7 +143,10 @@
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: border-color 0.3s, background 0.3s, color 0.3s;
+    transition:
+        border-color var(--motion-base) var(--yf-ease),
+        background var(--motion-base) var(--yf-ease),
+        color var(--motion-base) var(--yf-ease);
 }
 
 .dashboard-filter-chip:hover {
@@ -361,6 +367,15 @@
     min-width: 0;
     overflow: hidden;
     flex-direction: column;
+    /* Also replays when the search or a type filter shows the card again ([hidden] → visible). */
+    animation: dashboard-card-in var(--motion-slow) var(--yf-ease) backwards;
+}
+
+@keyframes dashboard-card-in {
+    from {
+        opacity: 0;
+        scale: 0.98;
+    }
 }
 
 /* .yf-app brings border, translucent surface, hover lift, mouse spotlight and the glow at the
@@ -825,11 +840,15 @@
     border-width: 5px 4px 0;
     border-style: solid;
     border-color: currentColor transparent transparent;
-    transition: transform 0.15s ease;
+    transition: transform var(--motion-fast) var(--yf-ease);
 }
 
 .dashboard-card__menu[open] > summary::after {
     transform: rotate(180deg);
+}
+
+.dashboard-card__menu[open] .dashboard-card__menu-panel {
+    animation: pop-in var(--motion-fast) var(--yf-ease);
 }
 
 .dashboard-card__menu-panel {
@@ -952,9 +971,9 @@
     background: color-mix(in srgb, var(--yf-surface) 70%, transparent);
     text-decoration: none;
     transition:
-        transform 0.6s var(--yf-ease),
-        box-shadow 0.6s var(--yf-ease),
-        border-color 0.6s var(--yf-ease);
+        transform var(--motion-slow) var(--yf-ease),
+        box-shadow var(--motion-slow) var(--yf-ease),
+        border-color var(--motion-slow) var(--yf-ease);
 }
 
 .dashboard-starter__tile:hover {
@@ -989,16 +1008,6 @@
     color: var(--yf-muted);
     font-size: 0.9rem;
     line-height: 1.45;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .dashboard-starter__tile {
-        transition: none;
-    }
-
-    .dashboard-starter__tile:hover {
-        transform: none;
-    }
 }
 
 @media (max-width: 980px) {
@@ -1144,10 +1153,3 @@
 .goal-dashboard-preview i { height: 9px; overflow: hidden; border-radius: 999px; background: var(--goal-track); }
 .goal-dashboard-preview i b { display: block; height: 100%; border-radius: inherit; background: var(--goal-accent); }
 .goal-dashboard-preview small { color: #ddd6fe; font-size: .68rem; }
-
-@media (prefers-reduced-motion: reduce) {
-    .dashboard-page * {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-    }
-}
