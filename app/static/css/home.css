@@ -1129,13 +1129,3 @@
         gap: 6px;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .overlay-card {
-        transition: none;
-    }
-
-    .overlay-card:hover {
-        transform: none;
-    }
-}

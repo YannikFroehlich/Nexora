@@ -127,7 +127,7 @@
     flex: 0 0 39px;
     border-radius: 999px;
     background: var(--yf-faint);
-    transition: background 150ms ease;
+    transition: background var(--motion-fast) var(--yf-ease);
 }
 
 .goal-grid-toggle__control i {
@@ -139,7 +139,7 @@
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 2px 6px rgba(15, 23, 42, .28);
-    transition: transform 150ms ease;
+    transition: transform var(--motion-fast) var(--yf-ease);
 }
 
 .goal-grid-toggle > input:checked + .goal-grid-toggle__control {

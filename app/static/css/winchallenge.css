@@ -227,10 +227,10 @@
     text-align: left;
     cursor: pointer;
     transition:
-        border-color 0.2s ease,
-        background-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+        border-color var(--motion-fast) var(--yf-ease),
+        background-color var(--motion-fast) var(--yf-ease),
+        box-shadow var(--motion-fast) var(--yf-ease),
+        transform var(--motion-fast) var(--yf-ease);
 }
 
 .preset-card:hover,
@@ -422,7 +422,7 @@
     border: 1px solid var(--wc-overview-border);
     border-radius: 12px;
     background: var(--wc-overview-surface-solid);
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition: border-color var(--motion-fast) var(--yf-ease), box-shadow var(--motion-fast) var(--yf-ease);
 }
 
 .number-stepper:focus-within {
@@ -462,7 +462,7 @@
     background: transparent;
     cursor: pointer;
     touch-action: manipulation;
-    transition: color 140ms ease, background-color 140ms ease;
+    transition: color var(--motion-fast) var(--yf-ease), background-color var(--motion-fast) var(--yf-ease);
 }
 
 .number-stepper__button:first-child {
