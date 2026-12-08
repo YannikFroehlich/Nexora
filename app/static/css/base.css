@@ -7,8 +7,31 @@ body {
 }
 
 html {
-    scroll-behavior: smooth;
     scrollbar-gutter: stable;
+}
+
+/* yfserver.css switches off animations and transitions below .yf-page for reduced motion; only
+   smooth scrolling and page transitions sit outside it. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Same-origin page loads cross-fade instead of flashing; the header stays in place. */
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+.site-header {
+    view-transition-name: site-header;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: var(--motion-base);
+    animation-timing-function: var(--yf-ease);
 }
 
 /* Nexora tokens on top of the yfserver design system (static/yfserver/yfserver.css). */
@@ -19,6 +42,48 @@ html {
     --nexora-accent: color-mix(in srgb, var(--yf-nexora) 65%, var(--yf-text));
     /* Overlay type color of the timer (dashboard, home, about, demo) */
     --nexora-timer: light-dark(#7c3aed, #a78bfa);
+    /* Motion: always with --yf-ease. fast = menus, toasts and small controls; base = color,
+       background and border; slow = lift, shadow and other card movement. */
+    --motion-fast: 0.2s;
+    --motion-base: 0.3s;
+    --motion-slow: 0.6s;
+}
+
+/* Page entrance for app pages that have no .yf-rise of their own (dashboard, editors, templates,
+   legal pages): the direct children of .page-enter rise one after another. Fill mode backwards,
+   unlike .yf-rise, so no transform or filter stays on large containers afterwards (that would
+   make them the containing block of fixed toasts and trap menus in a stacking context). */
+.page-enter > * {
+    animation: yf-rise 0.8s var(--yf-ease) backwards;
+}
+
+.page-enter > :nth-child(2) {
+    animation-delay: 70ms;
+}
+
+.page-enter > :nth-child(n + 3) {
+    animation-delay: 140ms;
+}
+
+/* Menus, panels and toasts that appear (display or [open] change) start this animation again. */
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        scale: 0.97;
+        translate: 0 -6px;
+    }
+}
+
+/* Every "OBS link copied" toast (dashboard and editors) slides in when it is unhidden. */
+[data-copy-toast] {
+    animation: toast-in var(--motion-fast) var(--yf-ease);
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
 }
 
 /* Shared vertical rhythm: space above page heroes and between top-level sections. */
@@ -92,7 +157,7 @@ main:focus {
     font-weight: 500;
     text-decoration: none;
     transform: translateY(calc(-100% - 24px));
-    transition: transform 160ms ease;
+    transition: transform var(--motion-fast) var(--yf-ease);
 }
 
 .skip-link:focus {
@@ -135,9 +200,9 @@ h3 {
     transition:
         transform 0.4s var(--yf-ease),
         box-shadow 0.4s var(--yf-ease),
-        border-color 0.3s ease,
-        background-color 0.3s ease,
-        color 0.3s ease;
+        border-color var(--motion-base) var(--yf-ease),
+        background-color var(--motion-base) var(--yf-ease),
+        color var(--motion-base) var(--yf-ease);
 }
 
 .btn:active:not(:disabled, [aria-disabled="true"]) {
@@ -353,7 +418,7 @@ h3 {
     background: currentColor;
     transition:
         transform 0.4s var(--yf-ease),
-        opacity 0.2s ease;
+        opacity var(--motion-fast) var(--yf-ease);
 }
 
 .mobile-menu-toggle__icon {
@@ -395,7 +460,7 @@ h3 {
 .account-menu summary {
     list-style: none;
     cursor: pointer;
-    transition: border-color 0.3s;
+    transition: border-color var(--motion-base) var(--yf-ease);
 }
 
 .account-menu summary::-webkit-details-marker {
@@ -419,6 +484,11 @@ h3 {
     border-radius: 14px;
     background: var(--yf-surface);
     box-shadow: var(--yf-shadow);
+    transform-origin: top right;
+}
+
+.account-menu[open] .account-menu__panel {
+    animation: pop-in var(--motion-fast) var(--yf-ease);
 }
 
 .account-menu__user {
@@ -452,7 +522,7 @@ h3 {
     font-size: 14px;
     text-align: left;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: background var(--motion-base) var(--yf-ease);
 }
 
 .account-menu__item:hover {
@@ -493,6 +563,8 @@ h3 {
 
     .site-header.has-mobile-menu.is-menu-open .header-menu {
         display: grid;
+        transform-origin: top center;
+        animation: pop-in var(--motion-fast) var(--yf-ease);
     }
 
     .site-header__nav {
@@ -539,7 +611,7 @@ h3 {
 
 .breadcrumbs a {
     color: var(--yf-muted);
-    transition: color 0.3s;
+    transition: color var(--motion-base) var(--yf-ease);
 }
 
 .breadcrumbs a:hover {
@@ -559,37 +631,6 @@ h3 {
 
 .obs-link-renew-form .btn {
     min-height: 42px;
-}
-
-/* Motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-    }
-
-    .skip-link,
-    .btn,
-    .action-button::after {
-        transition: none;
-    }
-
-    .mobile-menu-toggle__icon,
-    .mobile-menu-toggle__icon::before,
-    .mobile-menu-toggle__icon::after {
-        transition: none;
-    }
-
-    .btn:active:not(:disabled, [aria-disabled="true"]) {
-        transform: none;
-    }
 }
 
 /* Footer: .yf-foot (hairline on top, quiet links), widened to the page content */
@@ -638,12 +679,6 @@ h3 {
         justify-content: center;
         min-height: 32px;
         text-align: center;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .editor-state-toolbar__status[data-state="saving"]::before {
-        animation: none;
     }
 }
 
