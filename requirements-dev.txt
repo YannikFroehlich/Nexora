@@ -1,6 +1,6 @@
 -r requirements.txt
 
-coverage==7.17.5
+coverage==7.18.0
 pip-audit==2.10.1
 playwright==1.65.3
 ruff==0.17.6
