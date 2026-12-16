@@ -384,97 +384,6 @@
     font-weight: 500;
 }
 
-.number-stepper > .yf-input[type="number"] {
-    appearance: textfield;
-    -moz-appearance: textfield;
-}
-
-.number-stepper > .yf-input[type="number"]::-webkit-inner-spin-button,
-.number-stepper > .yf-input[type="number"]::-webkit-outer-spin-button {
-    margin: 0;
-    appearance: none;
-    -webkit-appearance: none;
-}
-
-.number-stepper {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 40px;
-    min-width: 0;
-    min-height: 44px;
-    overflow: hidden;
-    border: 1px solid var(--wc-overview-border);
-    border-radius: 12px;
-    background: var(--wc-overview-surface-solid);
-    transition: border-color var(--motion-fast) var(--yf-ease), box-shadow var(--motion-fast) var(--yf-ease);
-}
-
-.number-stepper:focus-within {
-    border-color: var(--yf-nexora);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
-}
-
-.number-stepper > .yf-input[type="number"] {
-    min-height: 100%;
-    border: 0;
-    border-radius: 0;
-    outline: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-.number-stepper > .yf-input[type="number"]:focus {
-    border: 0;
-    outline: 0;
-    box-shadow: none;
-}
-
-.number-stepper__controls {
-    display: grid;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    border-left: 1px solid var(--wc-overview-border);
-}
-
-.number-stepper__button {
-    display: grid;
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    place-items: center;
-    border: 0;
-    color: var(--yf-muted);
-    background: transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: color var(--motion-fast) var(--yf-ease), background-color var(--motion-fast) var(--yf-ease);
-}
-
-.number-stepper__button:first-child {
-    border-bottom: 1px solid var(--wc-overview-border);
-}
-
-.number-stepper__button:hover,
-.number-stepper__button:focus-visible {
-    color: var(--yf-text);
-    background: var(--yf-soft);
-}
-
-.number-stepper__button:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
-    outline-offset: -3px;
-}
-
-.number-stepper__button:disabled {
-    color: var(--yf-muted);
-    background: transparent;
-    cursor: not-allowed;
-    opacity: 0.38;
-}
-
-.number-stepper__icon {
-    width: 15px;
-    height: 15px;
-}
-
 .form-field small {
     color: var(--yf-muted);
     line-height: 1.4;
@@ -505,12 +414,6 @@
     border: 1px solid var(--yf-line);
     border-radius: 14px;
     background: var(--yf-surface);
-}
-
-.toggle-control {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--yf-nexora);
 }
 
 .editor-actions {

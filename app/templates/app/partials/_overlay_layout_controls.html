@@ -16,7 +16,7 @@
     </p>
     <ul class="layout-controls__blocks" data-layout-custom-only>
         {% for block_id, label in layout_overlay.LAYOUT_BLOCKS %}
-            <li><label><input type="checkbox" data-layout-visibility="{{ block_id }}"> {{ label }}</label></li>
+            <li><label class="yf-switch"><input type="checkbox" data-layout-visibility="{{ block_id }}"> {{ label }}</label></li>
         {% endfor %}
     </ul>
     <button class="btn glass-design" type="button" data-layout-reset data-layout-custom-only>

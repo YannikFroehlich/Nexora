@@ -130,7 +130,7 @@
                                 <label for="{{ form.background_opacity.id_for_label }}">{{ form.background_opacity.label }}</label>
                                 <div class="spotify-opacity-control">
                                     <input
-                                        class="spotify-opacity-range"
+                                        class="yf-range"
                                         type="range"
                                         min="0"
                                         max="100"
@@ -370,9 +370,8 @@
                     <span>{% translate "Drag the dashed border around the whole preview to resize the overlay itself." %}</span>
                 </p>
                 <div class="spotify-preview-tools" aria-label="{% translate 'Alignment tools' %}">
-                    <label class="spotify-grid-toggle">
+                    <label class="spotify-grid-toggle yf-switch">
                         <input type="checkbox" data-grid-toggle>
-                        <span class="spotify-grid-toggle__control" aria-hidden="true"><i></i></span>
                         <span>
                             <strong>{% translate "Snap to grid" %}</strong>
                             <small>{% translate "Show a grid and align movements to it." %}</small>

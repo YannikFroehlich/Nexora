@@ -434,10 +434,6 @@
             syncElements();
             if (opacityRange) {
                 opacityRange.value = String(currentDesign.background_opacity);
-                opacityRange.style.setProperty(
-                    "--spotify-opacity-value",
-                    `${currentDesign.background_opacity}%`,
-                );
             }
             if (opacityValue) {
                 opacityValue.textContent = `${currentDesign.background_opacity}%`;

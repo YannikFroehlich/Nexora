@@ -585,10 +585,7 @@ class WinChallengeBaseForm(OverlayLayoutFormMixin, forms.ModelForm):
             "item_spacing": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 4, "max": 28, "step": 1}
             ),
-            "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "show_games_list": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "secondary_color": ColorInput(),
-            "use_gradient": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "track_color": ColorInput(),
             "track_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
@@ -596,11 +593,9 @@ class WinChallengeBaseForm(OverlayLayoutFormMixin, forms.ModelForm):
             "label_text": forms.TextInput(
                 attrs={"class": BASE_INPUT_CLASS, "placeholder": WinChallenge.DEFAULT_LABEL_TEXT}
             ),
-            "show_label": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "wins_text": forms.TextInput(
                 attrs={"class": BASE_INPUT_CLASS, "placeholder": WinChallenge.DEFAULT_WINS_TEXT}
             ),
-            "show_wins_text": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "games_per_page": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 1, "max": 6, "step": 1}
             ),
@@ -1016,7 +1011,6 @@ class ScoreOverlayForm(forms.ModelForm):
             "corner_radius": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 80, "step": 1}
             ),
-            "allow_negative_scores": forms.CheckboxInput(attrs={"class": "toggle-control"}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -1343,8 +1337,6 @@ class TwitchGoalOverlayForm(forms.ModelForm):
             "corner_radius": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100}
             ),
-            "use_gradient": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "number_prefix": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
             "number_suffix": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
             "animation_type": forms.Select(
@@ -1598,8 +1590,6 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
             "timer_text_size": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 36, "max": 160, "step": 1}
             ),
-            "show_progress": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -1780,7 +1770,6 @@ class SceneOverlayForm(forms.ModelForm):
             "message_text_size": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 14, "max": 72, "step": 1}
             ),
-            "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
         }
 
     TEXT_FIELDS = (
@@ -1927,15 +1916,9 @@ class ChatOverlayForm(forms.ModelForm):
             "message_lifetime_seconds": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 600, "step": 1}
             ),
-            "show_badges": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "show_events": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "hide_commands": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "hidden_users": forms.TextInput(
                 attrs={"class": BASE_INPUT_CLASS, "spellcheck": "false"}
             ),
-            "enable_7tv": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "enable_bttv": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "enable_ffz": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
             "message_layout": forms.Select(attrs={"class": SELECT_CLASS}),
             "message_direction": forms.Select(attrs={"class": SELECT_CLASS}),
@@ -1946,7 +1929,6 @@ class ChatOverlayForm(forms.ModelForm):
             ),
             "text_color": ColorInput(),
             "accent_color": ColorInput(),
-            "use_twitch_name_colors": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "name_color": ColorInput(),
             "border_color": ColorInput(),
             "border_width": forms.NumberInput(
@@ -1964,7 +1946,6 @@ class ChatOverlayForm(forms.ModelForm):
             "message_gap": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 32, "step": 1}
             ),
-            "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -2086,18 +2067,12 @@ class TwitchAlertOverlayForm(forms.ModelForm):
             "name": forms.TextInput(
                 attrs={"class": BASE_INPUT_CLASS, "placeholder": _("Twitch Alerts")}
             ),
-            "show_follows": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "show_subscriptions": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "show_gifts": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "show_cheers": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "show_raids": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "minimum_bits": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 1, "max": 1000000, "step": 1}
             ),
             "minimum_raid_viewers": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 1, "max": 1000000, "step": 1}
             ),
-            "show_user_message": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "alert_duration_seconds": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 2, "max": 30, "step": 1}
             ),
@@ -2123,7 +2098,6 @@ class TwitchAlertOverlayForm(forms.ModelForm):
             "font_size": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 16, "max": 72, "step": 1}
             ),
-            "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
         }
 
     def __init__(self, *args, **kwargs):

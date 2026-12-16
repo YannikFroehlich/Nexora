@@ -91,7 +91,7 @@
                         <div class="timer-toggles">
                             {% for field in form %}
                                 {% if field.name == "show_badges" or field.name == "show_events" or field.name == "hide_commands" %}
-                                    <label for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
+                                    <label class="yf-switch" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
                                 {% endif %}
                             {% endfor %}
                         </div>
@@ -101,7 +101,7 @@
                             <div class="timer-toggles">
                                 {% for field in form %}
                                     {% if field.name == "enable_7tv" or field.name == "enable_bttv" or field.name == "enable_ffz" %}
-                                        <label for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
+                                        <label class="yf-switch" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
                                     {% endif %}
                                 {% endfor %}
                             </div>
@@ -153,8 +153,8 @@
                         </div>
 
                         <div class="timer-toggles">
-                            <label for="{{ form.use_twitch_name_colors.id_for_label }}">{{ form.use_twitch_name_colors }}<span>{{ form.use_twitch_name_colors.label }}</span></label>
-                            <label for="{{ form.shadow_enabled.id_for_label }}">{{ form.shadow_enabled }}<span>{{ form.shadow_enabled.label }}</span></label>
+                            <label class="yf-switch" for="{{ form.use_twitch_name_colors.id_for_label }}">{{ form.use_twitch_name_colors }}<span>{{ form.use_twitch_name_colors.label }}</span></label>
+                            <label class="yf-switch" for="{{ form.shadow_enabled.id_for_label }}">{{ form.shadow_enabled }}<span>{{ form.shadow_enabled.label }}</span></label>
                         </div>
 
                         {% include "app/partials/_overlay_branding_controls.html" with branding_form=form overlay=chat overlay_type="chat" %}
