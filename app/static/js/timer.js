@@ -140,7 +140,8 @@
         };
 
         const fieldValue = (form, name, fallback = "") => {
-            const field = form.elements.namedItem(name);
+            // Not form.elements: the hidden layout input is named "elements" and shadows it.
+            const field = form.querySelector(`[name="${name}"]`);
             return field ? field.value : fallback;
         };
 
@@ -176,8 +177,8 @@
                 overlay_height: fieldValue(form, "overlay_height", 230),
                 label_text_size: fieldValue(form, "label_text_size", 16),
                 timer_text_size: fieldValue(form, "timer_text_size", 76),
-                show_progress: Boolean(form.elements.namedItem("show_progress")?.checked),
-                shadow_enabled: Boolean(form.elements.namedItem("shadow_enabled")?.checked),
+                show_progress: Boolean(form.querySelector('[name="show_progress"]')?.checked),
+                shadow_enabled: Boolean(form.querySelector('[name="shadow_enabled"]')?.checked),
             };
 
             applyDesign({label: fieldValue(form, "label", ""), design});
