@@ -633,6 +633,39 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         self.assertEqual(reduced.locator(".account-menu__panel").evaluate(animation_of), "none")
         reduced_context.close()
 
+    def test_score_name_survives_autosave_undo_and_participants(self):
+        page = self.context.new_page()
+        url = self.live_server_url + reverse("score_manage", args=[self.score.pk])
+        page.goto(url)
+        name = page.locator("[data-score-form] #id_name")
+        status = page.locator("[data-editor-save-status]")
+        radius = page.locator("#id_corner_radius")
+
+        # Participant fields sit inside the HUD form and are called "name" as well.
+        add_form = page.locator("[data-participant-add-form]")
+        add_form.locator("[name=name]").fill("Nova")
+        page.locator("[data-add-participant]").click()
+        row = page.locator("[data-participant-row]").last
+        expect(row.locator("[name=name]")).to_have_value("Nova")
+
+        old_radius = radius.input_value()
+        radius.fill("7")
+        expect(status).to_have_attribute("data-state", "unsaved")
+        expect(status).to_have_attribute("data-state", "saved", timeout=5_000)
+        page.locator("[data-editor-undo]").click()
+        expect(radius).to_have_value(old_radius)
+        expect(name).to_have_value("Browser score")
+        expect(status).to_have_attribute("data-state", "saved", timeout=5_000)
+
+        page.goto(url)
+        expect(name).to_have_value("Browser score")
+        page.locator("[data-score-form] button[type=submit]:not([form])").click()
+        page.wait_for_load_state()
+        page.goto(url)
+        expect(name).to_have_value("Browser score")
+        expect(row.locator("[name=name]")).to_have_value("Nova")
+        page.close()
+
     def test_yf_components_follow_editor_state(self):
         page = self.context.new_page()
         page_errors = []

@@ -1210,6 +1210,10 @@ class ScoreParticipantForm(forms.ModelForm):
             attrs={"class": SELECT_CLASS},
             choices=self.fields["image_asset"].choices,
         )
+        # The fields sit inside the HUD form, which has a "name" too. An empty form attribute
+        # detaches them, so saving the HUD does not send them. score.js posts them itself.
+        for field in self.fields.values():
+            field.widget.attrs["form"] = ""
 
     def clean_name(self):
         return self.cleaned_data["name"].strip()
