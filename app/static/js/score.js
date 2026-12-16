@@ -505,16 +505,17 @@
 
                 const formWrap = document.createElement("div");
                 formWrap.className = "score-participant-row__fields";
+                // form="" keeps these fields out of the HUD form around them, see ScoreParticipantForm.
                 formWrap.innerHTML = `
-                    <input class="yf-input is-sm" name="name" value="">
-                    <span class="yf-color"><input name="accent_color" type="color" value=""></span>
-                    <select class="yf-select is-sm" name="image_asset"></select>
+                    <input class="yf-input is-sm" name="name" value="" form="">
+                    <span class="yf-color"><input name="accent_color" type="color" value="" form=""></span>
+                    <select class="yf-select is-sm" name="image_asset" form=""></select>
                 `;
                 formWrap.querySelector("[name=name]").value = participant.name;
                 formWrap.querySelector("[name=accent_color]").value = participant.accent_color || "#38bdf8";
 
                 const imageSelect = formWrap.querySelector("[name=image_asset]");
-                const sourceSelect = editor.querySelector("#id_image_asset");
+                const sourceSelect = editor.querySelector("#id_participant_image_asset");
                 if (sourceSelect) {
                     sourceSelect.querySelectorAll("option").forEach((option) => {
                         imageSelect.append(option.cloneNode(true));
