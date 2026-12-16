@@ -173,20 +173,11 @@
 
 .timer-toggles label {
     display: flex;
-    align-items: center;
-    gap: 10px;
     padding: 12px;
     border: 1px solid var(--yf-line);
     border-radius: 12px;
     font-size: 13px;
     font-weight: 500;
-    cursor: pointer;
-}
-
-.timer-toggles input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--yf-nexora);
 }
 
 .timer-save {

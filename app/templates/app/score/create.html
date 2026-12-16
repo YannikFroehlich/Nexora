@@ -163,7 +163,7 @@
                                 {{ form.corner_radius }}
                                 {{ form.corner_radius.errors }}
                             </div>
-                            <label class="score-toggle">
+                            <label class="score-toggle yf-switch">
                                 {{ form.allow_negative_scores }}
                                 <span>
                                     <strong>{{ form.allow_negative_scores.label }}</strong>
@@ -332,9 +332,8 @@
                 <div class="score-preview-tools" aria-label="{% translate 'Layout tools' %}">
                     <button class="btn glass-design" type="button" data-layout-template="broadcast_duel">{% translate "Broadcast Duel" %}</button>
                     <button class="btn glass-design" type="button" data-layout-template="broadcast_list">{% translate "Broadcast List" %}</button>
-                    <label class="score-grid-toggle">
+                    <label class="score-grid-toggle yf-switch">
                         <input type="checkbox" data-grid-toggle>
-                        <span class="score-grid-toggle__control" aria-hidden="true"><i></i></span>
                         <span>{% translate "Grid" %}</span>
                     </label>
                     <select class="yf-select is-sm" data-grid-size disabled aria-label="{% translate 'Grid size' %}">

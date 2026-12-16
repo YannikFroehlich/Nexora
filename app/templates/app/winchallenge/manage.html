@@ -33,8 +33,6 @@
         data-status-failed="{% translate 'Autosave failed. Use the save button to try again.' %}"
         data-status-draft-saved="{% translate 'Draft saved locally' %}"
         data-status-draft-restored="{% translate 'Local draft restored' %}"
-        data-number-increase-label="{% translate 'Increase value' %}"
-        data-number-decrease-label="{% translate 'Decrease value' %}"
     >
         <section class="winchallenge-page__hero winchallenge-page__hero--editor manage-hero" aria-labelledby="manage-title">
             <p class="section-label"><span>Nexora</span> {% translate "Win Challenge" %}</p>
@@ -424,23 +422,23 @@
                         </div>
 
                         <div class="toggle-grid">
-                            <label class="toggle-row" for="{{ design_form.shadow_enabled.id_for_label }}">
+                            <label class="toggle-row yf-switch" for="{{ design_form.shadow_enabled.id_for_label }}">
                                 {{ design_form.shadow_enabled }}
                                 <span>{{ design_form.shadow_enabled.label }}</span>
                             </label>
-                            <label class="toggle-row" for="{{ design_form.show_games_list.id_for_label }}">
+                            <label class="toggle-row yf-switch" for="{{ design_form.show_games_list.id_for_label }}">
                                 {{ design_form.show_games_list }}
                                 <span>{{ design_form.show_games_list.label }}</span>
                             </label>
-                            <label class="toggle-row" for="{{ design_form.use_gradient.id_for_label }}">
+                            <label class="toggle-row yf-switch" for="{{ design_form.use_gradient.id_for_label }}">
                                 {{ design_form.use_gradient }}
                                 <span>{{ design_form.use_gradient.label }}</span>
                             </label>
-                            <label class="toggle-row" for="{{ design_form.show_label.id_for_label }}">
+                            <label class="toggle-row yf-switch" for="{{ design_form.show_label.id_for_label }}">
                                 {{ design_form.show_label }}
                                 <span>{{ design_form.show_label.label }}</span>
                             </label>
-                            <label class="toggle-row" for="{{ design_form.show_wins_text.id_for_label }}">
+                            <label class="toggle-row yf-switch" for="{{ design_form.show_wins_text.id_for_label }}">
                                 {{ design_form.show_wins_text }}
                                 <span>{{ design_form.show_wins_text.label }}</span>
                             </label>

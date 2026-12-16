@@ -199,7 +199,7 @@
                         </div>
 
                         <div class="timer-toggles">
-                            <label for="{{ form.shadow_enabled.id_for_label }}">{{ form.shadow_enabled }}<span>{{ form.shadow_enabled.label }}</span></label>
+                            <label class="yf-switch" for="{{ form.shadow_enabled.id_for_label }}">{{ form.shadow_enabled }}<span>{{ form.shadow_enabled.label }}</span></label>
                         </div>
 
                         {% include "app/partials/_overlay_branding_controls.html" with branding_form=form overlay=scene overlay_type="scene" %}
