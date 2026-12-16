@@ -135,37 +135,6 @@
     font-size: .78rem;
 }
 
-.timer-field .form-control,
-.timer-duration .form-control,
-.timer-obs-copy .form-control {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 11px 12px;
-    border: 1px solid var(--yf-line-2);
-    border-radius: 12px;
-    color: inherit;
-    background: var(--yf-surface);
-}
-
-.timer-field .form-control:focus,
-.timer-duration .form-control:focus,
-.timer-obs-copy .form-control:focus {
-    border-color: var(--yf-nexora);
-    outline: 3px solid color-mix(in srgb, var(--yf-nexora) 18%, transparent);
-    outline-offset: 0;
-}
-
-.timer-field .color-control {
-    width: 100%;
-    height: 44px;
-    padding: 4px;
-    border: 1px solid var(--yf-line-2);
-    border-radius: 12px;
-    background: transparent;
-    cursor: pointer;
-}
-
 .timer-duration {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -204,20 +173,11 @@
 
 .timer-toggles label {
     display: flex;
-    align-items: center;
-    gap: 10px;
     padding: 12px;
     border: 1px solid var(--yf-line);
     border-radius: 12px;
     font-size: 13px;
     font-weight: 500;
-    cursor: pointer;
-}
-
-.timer-toggles input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--yf-nexora);
 }
 
 .timer-save {

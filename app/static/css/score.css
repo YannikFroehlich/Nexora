@@ -190,36 +190,6 @@
     line-height: 1.5;
 }
 
-.form-control,
-.color-control {
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid var(--yf-line-2);
-    border-radius: 12px;
-    background: var(--yf-surface);
-    color: var(--yf-text);
-    font: inherit;
-    outline: none;
-    transition: border-color var(--motion-fast) var(--yf-ease), box-shadow var(--motion-fast) var(--yf-ease), background var(--motion-fast) var(--yf-ease);
-}
-
-.form-control {
-    min-height: 44px;
-    padding: 10px 12px;
-}
-
-.color-control {
-    min-height: 44px;
-    padding: 5px;
-    cursor: pointer;
-}
-
-.form-control:focus,
-.color-control:focus {
-    border-color: var(--yf-nexora);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
-}
-
 .score-toggle {
     display: flex;
     align-items: center;
@@ -282,11 +252,10 @@
     gap: 7px;
 }
 
-.score-participant-row__fields .form-control,
-.score-participant-row__fields .color-control {
-    min-height: 36px;
-    padding-block: 6px;
-    font-size: 0.78rem;
+.score-participant-row__fields .yf-color {
+    height: 36px;
+    justify-content: center;
+    padding: 0;
 }
 
 .score-participant-row__score {
@@ -426,47 +395,8 @@
     cursor: pointer;
 }
 
-.score-grid-toggle > input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-}
-
-.score-grid-toggle__control {
-    position: relative;
-    width: 39px;
-    height: 22px;
-    flex: 0 0 39px;
-    border-radius: 999px;
-    background: var(--yf-faint);
-    transition: background var(--motion-fast) var(--yf-ease);
-}
-
-.score-grid-toggle__control i {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
-    transition: transform var(--motion-fast) var(--yf-ease);
-}
-
-.score-grid-toggle > input:checked + .score-grid-toggle__control {
-    background: var(--yf-nexora);
-}
-
-.score-grid-toggle > input:checked + .score-grid-toggle__control i {
-    transform: translateX(17px);
-}
-
-.score-preview-tools > .form-control {
+.score-preview-tools > .yf-select-wrap {
     width: 104px;
-    min-height: 40px;
 }
 
 .score-preview-stage {

@@ -9,6 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 from app.models import (
     ChatOverlay,
     SceneOverlay,
+    ScoreOverlay,
     SpotifyOverlay,
     TimerOverlay,
     TwitchAlertOverlay,
@@ -34,6 +35,7 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
             owner=self.user,
             name="Browser Timer",
         )
+        self.score = ScoreOverlay.objects.create(owner=self.user, name="Browser score")
         self.goal = TwitchGoalOverlay.objects.create(
             owner=self.user,
             name="Browser Twitch Goal",
@@ -496,24 +498,35 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         self.assertEqual(after["x"], before["x"] + 3)
         expect(page.locator(f'[data-element-id="{selected_id}"]')).to_be_focused()
 
-    def test_twitch_goal_grid_toggle_matches_the_editor_switch_pattern(self):
+    def test_grid_toggles_are_yf_components_switches(self):
         page = self.context.new_page()
-        page.goto(self.live_server_url + reverse("twitch_goal_manage", args=[self.goal.pk]))
+        for url_name, overlay in (
+            ("twitch_goal_manage", self.goal),
+            ("spotify_manage", self.spotify),
+            ("score_manage", self.score),
+        ):
+            with self.subTest(editor=url_name):
+                page.goto(self.live_server_url + reverse(url_name, args=[overlay.pk]))
+                toggle = page.locator(".yf-switch", has=page.locator("[data-grid-toggle]"))
+                checkbox = toggle.locator("[data-grid-toggle]")
+                expect(checkbox).to_have_css("width", "40px")
+                # --yf-soft and --yf-text in light mode
+                expect(checkbox).to_have_css("background-color", "rgba(17, 17, 17, 0.035)")
+                toggle.locator("span").first.click()
+                expect(checkbox).to_be_checked()
+                expect(checkbox).to_have_css("background-color", "rgb(17, 17, 17)")
 
-        toggle = page.locator(".goal-grid-toggle")
-        checkbox = toggle.locator("[data-grid-toggle]")
-        control = toggle.locator(".goal-grid-toggle__control")
-        knob = control.locator("i")
-        expect(toggle).to_be_visible()
-        expect(control).to_have_css("width", "39px")
-        expect(control).to_have_css("height", "22px")
-        # --yf-faint in light mode
-        expect(control).to_have_css("background-color", "rgb(114, 114, 112)")
+    def test_spotify_opacity_range_and_number_stay_in_sync(self):
+        page = self.context.new_page()
+        page.goto(self.live_server_url + reverse("spotify_manage", args=[self.spotify.pk]))
+        slider = page.locator("[data-background-opacity-range]")
+        number = page.locator("#id_background_opacity")
 
-        control.click()
-        expect(checkbox).to_be_checked()
-        expect(control).to_have_css("background-color", "rgb(20, 184, 166)")
-        expect(knob).to_have_css("transform", "matrix(1, 0, 0, 1, 17, 0)")
+        number.fill("40")
+        expect(slider).to_have_value("40")
+        self.assertEqual(slider.evaluate("e => e.style.getPropertyValue('--yf-range-pct')"), "40%")
+        slider.fill("70")
+        expect(number).to_have_value("70")
 
     def test_twitch_goal_celebration_replays_once_and_respects_reduced_motion(self):
         editor = self.context.new_page()
@@ -619,3 +632,70 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         reduced.locator(".account-menu summary").click()
         self.assertEqual(reduced.locator(".account-menu__panel").evaluate(animation_of), "none")
         reduced_context.close()
+
+    def test_score_name_survives_autosave_undo_and_participants(self):
+        page = self.context.new_page()
+        url = self.live_server_url + reverse("score_manage", args=[self.score.pk])
+        page.goto(url)
+        name = page.locator("[data-score-form] #id_name")
+        status = page.locator("[data-editor-save-status]")
+        radius = page.locator("#id_corner_radius")
+
+        # Participant fields sit inside the HUD form and are called "name" as well.
+        add_form = page.locator("[data-participant-add-form]")
+        add_form.locator("[name=name]").fill("Nova")
+        page.locator("[data-add-participant]").click()
+        row = page.locator("[data-participant-row]").last
+        expect(row.locator("[name=name]")).to_have_value("Nova")
+
+        old_radius = radius.input_value()
+        radius.fill("7")
+        expect(status).to_have_attribute("data-state", "unsaved")
+        expect(status).to_have_attribute("data-state", "saved", timeout=5_000)
+        page.locator("[data-editor-undo]").click()
+        expect(radius).to_have_value(old_radius)
+        expect(name).to_have_value("Browser score")
+        expect(status).to_have_attribute("data-state", "saved", timeout=5_000)
+
+        page.goto(url)
+        expect(name).to_have_value("Browser score")
+        page.locator("[data-score-form] button[type=submit]:not([form])").click()
+        page.wait_for_load_state()
+        page.goto(url)
+        expect(name).to_have_value("Browser score")
+        expect(row.locator("[name=name]")).to_have_value("Nova")
+        page.close()
+
+    def test_yf_components_follow_editor_state(self):
+        page = self.context.new_page()
+        page_errors = []
+        page.on("pageerror", lambda error: page_errors.append(error))
+        page.goto(self.live_server_url + reverse("timer_manage", args=[self.timer.pk]))
+
+        # The select is a YFComponents dropdown and undo reaches its trigger.
+        trigger = page.locator("#id_design_template-control")
+        before = trigger.inner_text()
+        trigger.click()
+        page.locator('.yf-select-option[aria-selected="false"]').first.click()
+        expect(trigger).not_to_have_text(before)
+        expect(page.locator("[data-editor-undo]")).to_be_enabled(timeout=2_000)
+        page.locator("[data-editor-undo]").click()
+        expect(trigger).to_have_text(before)
+
+        # The color picker updates field, hex label and live preview; undo brings the label back.
+        color = page.locator("#id_text_color")
+        label = page.locator(".yf-color", has=color).locator(".yf-color-value")
+        old_hex = color.input_value()
+        color.click()
+        page.locator(".yf-colorpicker .yf-cp-hex").fill("#ff0000")
+        expect(color).to_have_value("#ff0000")
+        expect(label).to_have_text("#ff0000")
+        expect(page.locator("[data-timer-editor] [data-timer-overlay]")).to_have_css(
+            "color", "rgb(255, 0, 0)"
+        )
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(300)
+        page.locator("[data-editor-undo]").click()
+        expect(label).to_have_text(old_hex)
+        self.assertEqual(page_errors, [])
+        page.close()

@@ -112,48 +112,6 @@
     cursor: pointer;
 }
 
-.goal-grid-toggle > input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-}
-
-.goal-grid-toggle__control {
-    position: relative;
-    width: 39px;
-    height: 22px;
-    flex: 0 0 39px;
-    border-radius: 999px;
-    background: var(--yf-faint);
-    transition: background var(--motion-fast) var(--yf-ease);
-}
-
-.goal-grid-toggle__control i {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, .28);
-    transition: transform var(--motion-fast) var(--yf-ease);
-}
-
-.goal-grid-toggle > input:checked + .goal-grid-toggle__control {
-    background: var(--yf-nexora);
-}
-
-.goal-grid-toggle > input:checked + .goal-grid-toggle__control i {
-    transform: translateX(17px);
-}
-
-.goal-grid-toggle > input:focus-visible + .goal-grid-toggle__control {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
-}
-
 .goal-grid-toggle > span:last-child {
     display: grid;
     min-width: 0;
@@ -208,22 +166,6 @@
 .form-field label,
 .goal-geometry-grid > label { color: var(--yf-text); font-size: 13px; font-weight: 600; }
 
-.form-control,
-.color-control {
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid var(--yf-line-2);
-    border-radius: 12px;
-    color: var(--yf-text);
-    background: var(--yf-surface);
-    font: inherit;
-}
-
-.form-control { min-height: 44px; padding: 9px 11px; }
-.color-control { min-height: 44px; padding: 5px; cursor: pointer; }
-.form-control:focus,
-.color-control:focus { outline: none; border-color: var(--yf-nexora); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent); }
-
 .goal-preset-row,
 .goal-element-palette {
     display: grid;
@@ -264,7 +206,7 @@
     margin-top: 17px;
 }
 
-.goal-toggle-row label { display: flex; align-items: center; gap: 8px; color: var(--yf-text); font-size: 13px; font-weight: 500; }
+.goal-toggle-row label { font-size: 13px; font-weight: 500; }
 
 .goal-connection {
     display: flex;
@@ -317,7 +259,7 @@
 }
 .goal-selected-controls { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--yf-line); }
 .goal-geometry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.goal-geometry-grid > label { display: grid; gap: 5px; }
+.goal-geometry-grid > label:not(.yf-switch) { display: grid; gap: 5px; }
 
 .goal-obs-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
 .goal-panel > p { color: var(--yf-muted); line-height: 1.55; }

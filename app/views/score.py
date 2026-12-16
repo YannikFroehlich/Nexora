@@ -152,7 +152,7 @@ def score_editor_context(request, form, overlay, is_create):
         "form": form,
         "overlay": overlay,
         "is_create": is_create,
-        "participant_form": ScoreParticipantForm(owner=request.user),
+        "participant_form": ScoreParticipantForm(owner=request.user, auto_id="id_participant_%s"),
         "asset_upload_form": OverlayAssetUploadForm(prefix="asset"),
         "obs_url": "" if is_create else score_obs_url(request, overlay),
         "control_rows": [] if is_create else score_control_rows(request, overlay),

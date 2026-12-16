@@ -7,6 +7,7 @@
         form.querySelectorAll("input, select, textarea"),
     ).filter((control) => (
         control.name
+        && control.form === form
         && control.name !== "csrfmiddlewaretoken"
         && !["button", "submit", "reset", "file"].includes(control.type)
         && !control.matches("[data-editor-state-ignore]")

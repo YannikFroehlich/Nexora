@@ -171,6 +171,15 @@ Static assets are cache-busted by `CompressedManifestStaticFilesStorage` (conten
 Its `design/sync.sh` does not cover Nexora, so copy the files by hand after a design change and
 never edit them here; Nexora-specific styles go into Nexora's own CSS.
 
+`yf-components.css`/`yf-components.js` in the same folder are unmodified copies of YFComponents (own repo, docs:
+`docs/API.md` there; update with `./sync.sh <nexora>/app/static/yfserver` from a release). Form controls use its
+classes and have no styles of their own here: `yf-input`, `yf-select`, `yf-file` (constants in `forms.py`),
+`.yf-color` around color inputs (`ColorInput` renders it), `yf-range`, and
+`yf-switch` on the `<label>` around every checkbox. `YfComponentWidgetTests` checks the form widgets. Selects
+become a custom dropdown; the `<select>` stays the form field. Call `window.YFComponents?.init(container)` after
+inserting controls with JS. `yf-components.css` loads before `yfserver.css` because both define some of the same
+classes. Only `base.html` loads it, never the `public_overlay.html` pages or the auth pages.
+
 Styling rules for the app UI (everything that extends `base.html`):
 
 - Colors only through the `--yf-*` tokens (`--yf-bg`, `--yf-surface`, `--yf-soft`, `--yf-line`/`-2`,
@@ -179,8 +188,8 @@ Styling rules for the app UI (everything that extends `base.html`):
   dark-mode blocks. Nexora's own tokens sit at the top of `base.css` (`--yf-glow`, `--nexora-accent`
   for teal text, `--nexora-timer`). Fixed colors are left only for brand colors (Spotify, Twitch), the
   per-type overlay colors and the demo mock-ups.
-- Primary/filled elements use `--yf-text` on `--yf-bg`; selection, focus rings, canvas handles and
-  switches that are on use `--yf-nexora`; errors and delete actions are a `--yf-down` outline.
+- Primary/filled elements use `--yf-text` on `--yf-bg`; selection and canvas
+  handles use `--yf-nexora`; form controls keep YFComponents' neutral colors, also when checked or focused; errors and delete actions are a `--yf-down` outline.
 - Editor panels: hairline `--yf-line`, 70 % `--yf-surface` with a 20px blur, no shadow, 20px radius
   (an e2e test checks it). Preview stages stay a dark grid (`#111113`) so light overlay text stays
   readable in light mode.

@@ -163,7 +163,7 @@
                                 {{ form.corner_radius }}
                                 {{ form.corner_radius.errors }}
                             </div>
-                            <label class="score-toggle">
+                            <label class="score-toggle yf-switch">
                                 {{ form.allow_negative_scores }}
                                 <span>
                                     <strong>{{ form.allow_negative_scores.label }}</strong>
@@ -227,7 +227,7 @@
                             <h2 id="score-obs-title">{% translate "OBS link" %}</h2>
                         </div>
                         <div class="obs-copy">
-                            <input class="form-control" type="text" value="{{ obs_url }}" readonly data-obs-url>
+                            <input class="yf-input" type="text" value="{{ obs_url }}" readonly data-obs-url>
                             <button class="btn action-button" type="button" data-copy-url="{{ obs_url }}">
                                 {% translate "Copy link" %}
                             </button>
@@ -260,42 +260,42 @@
                         <div class="score-field-grid score-field-grid--four">
                             <div class="form-field">
                                 <label for="score-element-x">X</label>
-                                <input class="form-control" id="score-element-x" type="number" min="0" max="1920" data-element-property="x">
+                                <input class="yf-input" id="score-element-x" type="number" min="0" max="1920" data-element-property="x">
                             </div>
                             <div class="form-field">
                                 <label for="score-element-y">Y</label>
-                                <input class="form-control" id="score-element-y" type="number" min="0" max="1080" data-element-property="y">
+                                <input class="yf-input" id="score-element-y" type="number" min="0" max="1080" data-element-property="y">
                             </div>
                             <div class="form-field">
                                 <label for="score-element-width">{% translate "Width" %}</label>
-                                <input class="form-control" id="score-element-width" type="number" min="24" max="1920" data-element-property="width">
+                                <input class="yf-input" id="score-element-width" type="number" min="24" max="1920" data-element-property="width">
                             </div>
                             <div class="form-field">
                                 <label for="score-element-height">{% translate "Height" %}</label>
-                                <input class="form-control" id="score-element-height" type="number" min="8" max="1080" data-element-property="height">
+                                <input class="yf-input" id="score-element-height" type="number" min="8" max="1080" data-element-property="height">
                             </div>
                         </div>
 
                         <div class="score-field-grid">
                             <div class="form-field">
                                 <label for="score-element-font-size">{% translate "Text size" %}</label>
-                                <input class="form-control" id="score-element-font-size" type="number" min="8" max="160" data-element-property="font_size">
+                                <input class="yf-input" id="score-element-font-size" type="number" min="8" max="160" data-element-property="font_size">
                             </div>
                             <div class="form-field">
                                 <label for="score-element-color">{% translate "Text color" %}</label>
-                                <input class="color-control" id="score-element-color" type="color" data-element-property="color">
+                                <label class="yf-color"><input id="score-element-color" type="color" data-element-property="color"><span class="yf-color-value"></span></label>
                             </div>
                             <div class="form-field">
                                 <label for="score-element-background">{% translate "Background" %}</label>
-                                <input class="color-control" id="score-element-background" type="color" data-element-property="background_color">
+                                <label class="yf-color"><input id="score-element-background" type="color" data-element-property="background_color"><span class="yf-color-value"></span></label>
                             </div>
                             <div class="form-field">
                                 <label for="score-element-radius">{% translate "Corner radius" %}</label>
-                                <input class="form-control" id="score-element-radius" type="number" min="0" max="200" data-element-property="border_radius">
+                                <input class="yf-input" id="score-element-radius" type="number" min="0" max="200" data-element-property="border_radius">
                             </div>
                             <div class="form-field">
                                 <label for="score-element-align">{% translate "Alignment" %}</label>
-                                <select class="form-control" id="score-element-align" data-element-property="text_align">
+                                <select class="yf-select" id="score-element-align" data-element-property="text_align">
                                     <option value="left">{% translate "Left" %}</option>
                                     <option value="center">{% translate "Center" %}</option>
                                     <option value="right">{% translate "Right" %}</option>
@@ -332,12 +332,11 @@
                 <div class="score-preview-tools" aria-label="{% translate 'Layout tools' %}">
                     <button class="btn glass-design" type="button" data-layout-template="broadcast_duel">{% translate "Broadcast Duel" %}</button>
                     <button class="btn glass-design" type="button" data-layout-template="broadcast_list">{% translate "Broadcast List" %}</button>
-                    <label class="score-grid-toggle">
+                    <label class="score-grid-toggle yf-switch">
                         <input type="checkbox" data-grid-toggle>
-                        <span class="score-grid-toggle__control" aria-hidden="true"><i></i></span>
                         <span>{% translate "Grid" %}</span>
                     </label>
-                    <select class="form-control" data-grid-size disabled aria-label="{% translate 'Grid size' %}">
+                    <select class="yf-select is-sm" data-grid-size disabled aria-label="{% translate 'Grid size' %}">
                         <option value="5">5 px</option>
                         <option value="10" selected>10 px</option>
                         <option value="20">20 px</option>
