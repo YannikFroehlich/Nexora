@@ -37,8 +37,11 @@
 
     {# Shared yfserver design system (static/yfserver/, source: yfserver-infra/design). In <head> without defer: no flash in the wrong color mode. #}
     <link rel="preload" href="{% static 'yfserver/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    {# YFComponents (form controls) before yfserver.css: both define .yf-btn, .yf-seg, .yf-icon-btn and .yf-field, the design system wins. #}
+    <link rel="stylesheet" href="{% static 'yfserver/yf-components.css' %}">
     <link rel="stylesheet" href="{% static 'yfserver/yfserver.css' %}">
     <script src="{% static 'yfserver/yfserver.js' %}"></script>
+    <script src="{% static 'yfserver/yf-components.js' %}" defer></script>
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
     <title>{% block title %}Nexora{% endblock %}{{ TITLE_SUFFIX }}</title>

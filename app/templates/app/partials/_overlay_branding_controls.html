@@ -58,7 +58,7 @@
             <strong>{% translate "Save current style as a template" %}</strong>
             <div class="overlay-preset-save-form">
                 <input
-                    class="form-control"
+                    class="yf-input"
                     type="text"
                     name="name"
                     maxlength="80"
@@ -77,7 +77,7 @@
         <div class="overlay-preset-apply">
             <strong>{% translate "Apply a saved template" %}</strong>
             <div class="overlay-preset-apply-form">
-                <select class="form-control" name="preset_id" required form="overlay-preset-apply-form" data-editor-state-ignore>
+                <select class="yf-select" name="preset_id" required form="overlay-preset-apply-form" data-editor-state-ignore>
                     {% for style_preset in style_presets %}
                         <option value="{{ style_preset.pk }}">{{ style_preset.name }}</option>
                     {% endfor %}

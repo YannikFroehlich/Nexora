@@ -147,18 +147,18 @@
                 <div class="goal-selected-controls" data-selected-controls hidden>
                     <h3 data-selected-title>{% translate "Selected element" %}</h3>
                     <div class="goal-field-grid goal-geometry-grid">
-                        <label>X<input class="form-control" type="number" data-element-property="x"></label>
-                        <label>Y<input class="form-control" type="number" data-element-property="y"></label>
-                        <label>W<input class="form-control" type="number" data-element-property="width"></label>
-                        <label>H<input class="form-control" type="number" data-element-property="height"></label>
-                        <label>{% translate "Text" %}<input class="form-control" type="number" data-element-property="font_size"></label>
-                        <label>{% translate "Weight" %}<input class="form-control" type="number" min="100" max="900" step="100" data-element-property="font_weight"></label>
-                        <label>{% translate "Color" %}<input class="color-control" type="color" data-element-property="color"></label>
-                        <label>{% translate "Track" %}<input class="color-control" type="color" data-element-property="background_color"></label>
-                        <label>{% translate "Radius" %}<input class="form-control" type="number" data-element-property="border_radius"></label>
-                        <label>{% translate "Layer" %}<input class="form-control" type="number" min="0" max="100" data-element-property="z_index"></label>
-                        <label>{% translate "Ring width" %}<input class="form-control" type="number" min="2" max="30" data-element-property="stroke_width"></label>
-                        <label>{% translate "Align" %}<select class="form-control" data-element-property="text_align"><option value="left">{% translate "Left" %}</option><option value="center">{% translate "Center" %}</option><option value="right">{% translate "Right" %}</option></select></label>
+                        <label>X<input class="yf-input" type="number" data-element-property="x"></label>
+                        <label>Y<input class="yf-input" type="number" data-element-property="y"></label>
+                        <label>W<input class="yf-input" type="number" data-element-property="width"></label>
+                        <label>H<input class="yf-input" type="number" data-element-property="height"></label>
+                        <label>{% translate "Text" %}<input class="yf-input" type="number" data-element-property="font_size"></label>
+                        <label>{% translate "Weight" %}<input class="yf-input" type="number" min="100" max="900" step="100" data-element-property="font_weight"></label>
+                        <label>{% translate "Color" %}<span class="yf-color"><input type="color" data-element-property="color"></span></label>
+                        <label>{% translate "Track" %}<span class="yf-color"><input type="color" data-element-property="background_color"></span></label>
+                        <label>{% translate "Radius" %}<input class="yf-input" type="number" data-element-property="border_radius"></label>
+                        <label>{% translate "Layer" %}<input class="yf-input" type="number" min="0" max="100" data-element-property="z_index"></label>
+                        <label>{% translate "Ring width" %}<input class="yf-input" type="number" min="2" max="30" data-element-property="stroke_width"></label>
+                        <label>{% translate "Align" %}<select class="yf-select" data-element-property="text_align"><option value="left">{% translate "Left" %}</option><option value="center">{% translate "Center" %}</option><option value="right">{% translate "Right" %}</option></select></label>
                         <label class="goal-visible-control"><input type="checkbox" data-element-property="visible"> {% translate "Visible" %}</label>
                     </div>
                     <div class="goal-selected-actions"><button class="btn glass-design" type="button" data-layer-up>{% translate "Bring forward" %}</button><button class="btn glass-design" type="button" data-layer-down>{% translate "Send backward" %}</button><button class="btn danger-button" type="button" data-delete-element>{% translate "Remove" %}</button></div>
@@ -182,7 +182,7 @@
             {% if not is_create %}
             <section class="goal-panel">
                 <div class="goal-panel__heading"><span>07</span><div><small>OBS</small><h2>{% translate "Browser source" %}</h2></div></div>
-                <div class="goal-obs-copy"><input class="form-control" value="{{ obs_url }}" readonly><button class="btn action-button" type="button" data-copy-url="{{ obs_url }}">{% translate "Copy link" %}</button></div>
+                <div class="goal-obs-copy"><input class="yf-input" value="{{ obs_url }}" readonly><button class="btn action-button" type="button" data-copy-url="{{ obs_url }}">{% translate "Copy link" %}</button></div>
                 <p>{% translate "Recommended source size" %}: <strong><span data-source-width>{{ overlay.browser_source_width }}</span> × <span data-source-height>{{ overlay.browser_source_height }}</span> px</strong></p>
                 <button class="btn glass-design" type="submit" form="goal-renew-form">{% translate "Renew OBS link" %}</button>
             </section>

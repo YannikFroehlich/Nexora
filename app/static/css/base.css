@@ -401,8 +401,15 @@ h3 {
     margin-left: auto;
 }
 
+/* Keep yfserver.css's size: the YFComponents version is more specific and larger */
 .site-header__controls .yf-seg {
     margin: 0;
+    border: 0;
+}
+
+.site-header__controls .yf-seg > button {
+    padding: 4px 10px;
+    font-size: 12px;
 }
 
 .mobile-menu-toggle {
@@ -750,4 +757,10 @@ h3 {
 .control-links__actions .btn {
     min-height: 36px;
     padding: 6px 12px;
+}
+
+/* YFComponents color fields fill their grid cell like the other controls */
+.yf-color {
+    width: 100%;
+    min-width: 0;
 }
