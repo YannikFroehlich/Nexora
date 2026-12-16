@@ -122,10 +122,7 @@
                         <div class="spotify-background-settings__grid">
                             <div class="form-field">
                                 <label for="{{ form.background_color.id_for_label }}">{{ form.background_color.label }}</label>
-                                <div class="spotify-background-color-control">
-                                    {{ form.background_color }}
-                                    <code data-background-color-value>{{ form.background_color.value|default:"#121212"|upper }}</code>
-                                </div>
+                                {{ form.background_color }}
                                 {{ form.background_color.errors }}
                             </div>
 
@@ -238,38 +235,38 @@
                         <div class="spotify-field-grid spotify-field-grid--four">
                             <div class="form-field">
                                 <label for="spotify-element-x">X</label>
-                                <input class="form-control" id="spotify-element-x" type="number" min="0" max="1920" data-element-property="x">
+                                <input class="yf-input" id="spotify-element-x" type="number" min="0" max="1920" data-element-property="x">
                             </div>
                             <div class="form-field">
                                 <label for="spotify-element-y">Y</label>
-                                <input class="form-control" id="spotify-element-y" type="number" min="0" max="1080" data-element-property="y">
+                                <input class="yf-input" id="spotify-element-y" type="number" min="0" max="1080" data-element-property="y">
                             </div>
                             <div class="form-field">
                                 <label for="spotify-element-width">{% translate "Width" %}</label>
-                                <input class="form-control" id="spotify-element-width" type="number" min="24" max="1920" data-element-property="width">
+                                <input class="yf-input" id="spotify-element-width" type="number" min="24" max="1920" data-element-property="width">
                             </div>
                             <div class="form-field">
                                 <label for="spotify-element-height">{% translate "Height" %}</label>
-                                <input class="form-control" id="spotify-element-height" type="number" min="8" max="1080" data-element-property="height">
+                                <input class="yf-input" id="spotify-element-height" type="number" min="8" max="1080" data-element-property="height">
                             </div>
                         </div>
 
                         <div class="spotify-field-grid">
                             <div class="form-field" data-text-setting>
                                 <label for="spotify-element-font-size">{% translate "Text size" %}</label>
-                                <input class="form-control" id="spotify-element-font-size" type="number" min="8" max="120" data-element-property="font_size">
+                                <input class="yf-input" id="spotify-element-font-size" type="number" min="8" max="120" data-element-property="font_size">
                             </div>
                             <div class="form-field">
                                 <label for="spotify-element-color" data-color-label>{% translate "Color" %}</label>
-                                <input class="color-control" id="spotify-element-color" type="color" data-element-property="color">
+                                <label class="yf-color"><input id="spotify-element-color" type="color" data-element-property="color"><span class="yf-color-value"></span></label>
                             </div>
                             <div class="form-field" data-progress-setting hidden>
                                 <label for="spotify-element-background">{% translate "Track color" %}</label>
-                                <input class="color-control" id="spotify-element-background" type="color" data-element-property="background_color">
+                                <label class="yf-color"><input id="spotify-element-background" type="color" data-element-property="background_color"><span class="yf-color-value"></span></label>
                             </div>
                             <div class="form-field">
                                 <label for="spotify-element-radius">{% translate "Corner radius" %}</label>
-                                <input class="form-control" id="spotify-element-radius" type="number" min="0" max="200" data-element-property="border_radius">
+                                <input class="yf-input" id="spotify-element-radius" type="number" min="0" max="200" data-element-property="border_radius">
                             </div>
                         </div>
 
@@ -329,7 +326,7 @@
                             <h2 id="spotify-obs-title">{% translate "OBS link" %}</h2>
                         </div>
                         <div class="obs-copy">
-                            <input class="form-control" type="text" value="{{ obs_url }}" readonly data-obs-url>
+                            <input class="yf-input" type="text" value="{{ obs_url }}" readonly data-obs-url>
                             <button class="btn action-button" type="button" data-copy-url="{{ obs_url }}">
                                 {% translate "Copy link" %}
                             </button>
@@ -383,7 +380,7 @@
                     </label>
                     <label class="spotify-grid-size">
                         <span>{% translate "Grid size" %}</span>
-                        <select class="form-control" data-grid-size disabled>
+                        <select class="yf-select is-sm" data-grid-size disabled>
                             <option value="5">5 px</option>
                             <option value="10" selected>10 px</option>
                             <option value="20">20 px</option>

@@ -11,6 +11,7 @@ from django.contrib.auth.forms import (
     SetPasswordForm,
     UserCreationForm,
 )
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from app.models import (
@@ -29,7 +30,10 @@ from app.models import (
 )
 from app.rate_limit import register_attempt
 
-BASE_INPUT_CLASS = "form-control"
+# YFComponents classes (static/yfserver/yf-components.css)
+BASE_INPUT_CLASS = "yf-input"
+SELECT_CLASS = "yf-select"
+FILE_CLASS = "yf-file"
 MAX_OVERLAY_IMPORT_SIZE = 256 * 1024
 
 
@@ -49,7 +53,7 @@ def _configure_branding_fields(form, asset_owner):
         font_family.required = False
         font_family.widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
+                "class": SELECT_CLASS,
                 "data-branding-font-family": "",
             }
         )
@@ -74,7 +78,7 @@ def _configure_branding_fields(form, asset_owner):
         field.required = False
         field.empty_label = _("None")
         widget_attrs = {
-            "class": BASE_INPUT_CLASS,
+            "class": SELECT_CLASS,
             "data-branding-field": field_name,
         }
         if not field.queryset.exists():
@@ -97,7 +101,7 @@ class OverlayLayoutFormMixin:
         layout_mode = self.fields["layout_mode"]
         layout_mode.label = _("Layout")
         layout_mode.required = False
-        layout_mode.widget.attrs.update({"class": BASE_INPUT_CLASS, "data-layout-mode-field": ""})
+        layout_mode.widget.attrs.update({"class": SELECT_CLASS, "data-layout-mode-field": ""})
         self.fields["elements"].widget = forms.HiddenInput(attrs={"data-layout-elements": ""})
 
     def _layout_value(self, field_name):
@@ -148,7 +152,6 @@ class LoginForm(AuthenticationForm):
         label=_("Username"),
         widget=forms.TextInput(
             attrs={
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "username",
                 "autofocus": True,
             }
@@ -159,7 +162,6 @@ class LoginForm(AuthenticationForm):
         strip=False,
         widget=forms.PasswordInput(
             attrs={
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "current-password",
             }
         ),
@@ -204,20 +206,17 @@ class SignUpForm(UserCreationForm):
         super().__init__(*args, **kwargs)
         self.fields["username"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "username",
                 "autofocus": True,
             }
         )
         self.fields["password1"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "new-password",
             }
         )
         self.fields["password2"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "new-password",
             }
         )
@@ -245,7 +244,6 @@ class NexoraPasswordResetForm(PasswordResetForm):
         max_length=254,
         widget=forms.EmailInput(
             attrs={
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "email",
                 "autofocus": True,
             }
@@ -264,14 +262,12 @@ class NexoraSetPasswordForm(SetPasswordForm):
         super().__init__(*args, **kwargs)
         self.fields["new_password1"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "new-password",
                 "autofocus": True,
             }
         )
         self.fields["new_password2"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "new-password",
             }
         )
@@ -290,7 +286,6 @@ class AccountEmailForm(forms.ModelForm):
         self.fields["email"].required = False
         self.fields["email"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "email",
             }
         )
@@ -318,19 +313,16 @@ class AccountPasswordChangeForm(PasswordChangeForm):
         super().__init__(*args, **kwargs)
         self.fields["old_password"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "current-password",
             }
         )
         self.fields["new_password1"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "new-password",
             }
         )
         self.fields["new_password2"].widget.attrs.update(
             {
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "new-password",
             }
         )
@@ -345,7 +337,6 @@ class AccountDeleteForm(forms.Form):
         strip=False,
         widget=forms.PasswordInput(
             attrs={
-                "class": BASE_INPUT_CLASS,
                 "autocomplete": "current-password",
             }
         ),
@@ -369,7 +360,7 @@ class OverlayImportForm(forms.Form):
         help_text=_("Select a JSON file previously exported from Nexora."),
         widget=forms.FileInput(
             attrs={
-                "class": "dashboard-import__input",
+                "class": FILE_CLASS,
                 "accept": ".json,application/json",
             }
         ),
@@ -416,13 +407,13 @@ class OverlayAssetUploadForm(forms.ModelForm):
             ),
             "kind": forms.Select(
                 attrs={
-                    "class": BASE_INPUT_CLASS,
+                    "class": SELECT_CLASS,
                     "form": "overlay-asset-upload-form",
                 }
             ),
             "file": forms.FileInput(
                 attrs={
-                    "class": BASE_INPUT_CLASS,
+                    "class": FILE_CLASS,
                     "accept": ".png,.jpg,.jpeg,.webp,.woff,.woff2,.ttf,.otf",
                     "form": "overlay-asset-upload-form",
                 }
@@ -445,7 +436,15 @@ class OverlayAssetUploadForm(forms.ModelForm):
 
 
 class ColorInput(forms.TextInput):
+    """Color field in its YFComponents shell; yf-components.js fills in the hex value."""
+
     input_type = "color"
+
+    def render(self, name, value, attrs=None, renderer=None):
+        return format_html(
+            '<label class="yf-color">{}<span class="yf-color-value"></span></label>',
+            super().render(name, value, attrs, renderer),
+        )
 
 
 class WinChallengeBaseForm(OverlayLayoutFormMixin, forms.ModelForm):
@@ -539,14 +538,14 @@ class WinChallengeBaseForm(OverlayLayoutFormMixin, forms.ModelForm):
             "title": forms.TextInput(
                 attrs={"class": BASE_INPUT_CLASS, "placeholder": _("Road to Diamond")}
             ),
-            "design_template": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "text_color": ColorInput(attrs={"class": "color-control"}),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 12, "step": 1}
             ),
@@ -588,9 +587,9 @@ class WinChallengeBaseForm(OverlayLayoutFormMixin, forms.ModelForm):
             ),
             "shadow_enabled": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "show_games_list": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "secondary_color": ColorInput(attrs={"class": "color-control"}),
+            "secondary_color": ColorInput(),
             "use_gradient": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "track_color": ColorInput(attrs={"class": "color-control"}),
+            "track_color": ColorInput(),
             "track_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
@@ -605,7 +604,7 @@ class WinChallengeBaseForm(OverlayLayoutFormMixin, forms.ModelForm):
             "games_per_page": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 1, "max": 6, "step": 1}
             ),
-            "win_animation": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
+            "win_animation": forms.Select(attrs={"class": SELECT_CLASS}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -834,11 +833,11 @@ class SpotifyOverlayForm(forms.ModelForm):
             "canvas_height": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 120, "max": 1080, "step": 1}
             ),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 24, "step": 1}
             ),
@@ -1006,11 +1005,11 @@ class ScoreOverlayForm(forms.ModelForm):
             "canvas_height": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 140, "max": 1080, "step": 1}
             ),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 24, "step": 1}
             ),
@@ -1199,7 +1198,7 @@ class ScoreParticipantForm(forms.ModelForm):
                     "autocomplete": "off",
                 }
             ),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
+            "accent_color": ColorInput(),
         }
 
     def __init__(self, *args, owner=None, **kwargs):
@@ -1214,7 +1213,7 @@ class ScoreParticipantForm(forms.ModelForm):
         self.fields["image_asset"].required = False
         self.fields["image_asset"].empty_label = _("No image")
         self.fields["image_asset"].widget = OverlayAssetSelect(
-            attrs={"class": BASE_INPUT_CLASS},
+            attrs={"class": SELECT_CLASS},
             choices=self.fields["image_asset"].choices,
         )
 
@@ -1314,32 +1313,30 @@ class TwitchGoalOverlayForm(forms.ModelForm):
         widgets = {
             "name": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
             "title": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
-            "goal_type": forms.Select(attrs={"class": BASE_INPUT_CLASS, "data-goal-type": ""}),
+            "goal_type": forms.Select(attrs={"class": SELECT_CLASS, "data-goal-type": ""}),
             "subscription_metric": forms.Select(
-                attrs={"class": BASE_INPUT_CLASS, "data-subscription-metric": ""}
+                attrs={"class": SELECT_CLASS, "data-subscription-metric": ""}
             ),
-            "progress_mode": forms.Select(
-                attrs={"class": BASE_INPUT_CLASS, "data-progress-mode": ""}
-            ),
+            "progress_mode": forms.Select(attrs={"class": SELECT_CLASS, "data-progress-mode": ""}),
             "target_value": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 1, "max": 999999999999}
             ),
-            "layout_mode": forms.Select(attrs={"class": BASE_INPUT_CLASS, "data-layout-mode": ""}),
+            "layout_mode": forms.Select(attrs={"class": SELECT_CLASS, "data-layout-mode": ""}),
             "canvas_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 240, "max": 1920}
             ),
             "canvas_height": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 100, "max": 1080}
             ),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100}
             ),
-            "text_color": ColorInput(attrs={"class": "color-control"}),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
-            "secondary_color": ColorInput(attrs={"class": "color-control"}),
-            "track_color": ColorInput(attrs={"class": "color-control"}),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "secondary_color": ColorInput(),
+            "track_color": ColorInput(),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 24}
             ),
@@ -1351,15 +1348,15 @@ class TwitchGoalOverlayForm(forms.ModelForm):
             "number_prefix": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
             "number_suffix": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
             "animation_type": forms.Select(
-                attrs={"class": BASE_INPUT_CLASS, "data-animation-type": ""}
+                attrs={"class": SELECT_CLASS, "data-animation-type": ""}
             ),
             "animation_duration": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 1, "max": 10}
             ),
-            "animation_intensity": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "animation_primary_color": ColorInput(attrs={"class": "color-control"}),
-            "animation_secondary_color": ColorInput(attrs={"class": "color-control"}),
-            "sound_type": forms.Select(attrs={"class": BASE_INPUT_CLASS, "data-sound-type": ""}),
+            "animation_intensity": forms.Select(attrs={"class": SELECT_CLASS}),
+            "animation_primary_color": ColorInput(),
+            "animation_secondary_color": ColorInput(),
+            "sound_type": forms.Select(attrs={"class": SELECT_CLASS, "data-sound-type": ""}),
             "sound_volume": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100}
             ),
@@ -1574,15 +1571,15 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
             "label": forms.TextInput(
                 attrs={"class": BASE_INPUT_CLASS, "placeholder": _("Starting soon")}
             ),
-            "mode": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "design_template": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "mode": forms.Select(attrs={"class": SELECT_CLASS}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "text_color": ColorInput(attrs={"class": "color-control"}),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 12, "step": 1}
             ),
@@ -1763,14 +1760,14 @@ class SceneOverlayForm(forms.ModelForm):
             ),
             "ending_headline": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
             "ending_message": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
-            "design_template": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "text_color": ColorInput(attrs={"class": "color-control"}),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 12, "step": 1}
             ),
@@ -1939,19 +1936,19 @@ class ChatOverlayForm(forms.ModelForm):
             "enable_7tv": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "enable_bttv": forms.CheckboxInput(attrs={"class": "toggle-control"}),
             "enable_ffz": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "design_template": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "message_layout": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "message_direction": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "animation": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "message_layout": forms.Select(attrs={"class": SELECT_CLASS}),
+            "message_direction": forms.Select(attrs={"class": SELECT_CLASS}),
+            "animation": forms.Select(attrs={"class": SELECT_CLASS}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "text_color": ColorInput(attrs={"class": "color-control"}),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
             "use_twitch_name_colors": forms.CheckboxInput(attrs={"class": "toggle-control"}),
-            "name_color": ColorInput(attrs={"class": "color-control"}),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "name_color": ColorInput(),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 8, "step": 1}
             ),
@@ -2104,19 +2101,19 @@ class TwitchAlertOverlayForm(forms.ModelForm):
             "alert_duration_seconds": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 2, "max": 30, "step": 1}
             ),
-            "design_template": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "animation": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
-            "sound_type": forms.Select(attrs={"class": BASE_INPUT_CLASS}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "animation": forms.Select(attrs={"class": SELECT_CLASS}),
+            "sound_type": forms.Select(attrs={"class": SELECT_CLASS}),
             "sound_volume": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "background_color": ColorInput(attrs={"class": "color-control"}),
+            "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
             ),
-            "text_color": ColorInput(attrs={"class": "color-control"}),
-            "accent_color": ColorInput(attrs={"class": "color-control"}),
-            "border_color": ColorInput(attrs={"class": "color-control"}),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "border_color": ColorInput(),
             "border_width": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 8, "step": 1}
             ),

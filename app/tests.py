@@ -12,6 +12,7 @@ from unittest.mock import MagicMock, patch
 from urllib import error as urlerror
 
 from cryptography.fernet import Fernet
+from django import forms as django_forms
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
@@ -28,6 +29,7 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from PIL import Image
 
+from app import forms as app_forms
 from app import (
     overlay_presets,
     overlay_transfer,
@@ -1899,6 +1901,47 @@ class WinChallengeModelTests(TestCase):
         game.wins = game.target_wins
 
         self.assertTrue(game.is_complete)
+
+
+class YfComponentWidgetTests(TestCase):
+    """Every editor control carries its YFComponents class, so no page needs its own field styles."""
+
+    def test_widgets_use_matching_component_class(self):
+        auth_forms = {
+            "LoginForm",
+            "SignUpForm",
+            "NexoraPasswordResetForm",
+            "NexoraSetPasswordForm",
+            "AccountEmailForm",
+            "AccountPasswordChangeForm",
+            "AccountDeleteForm",
+        }  # rendered as .yf-field, which styles the bare input
+        checked = 0
+        for name, form_class in vars(app_forms).items():
+            if (
+                not isinstance(form_class, type)
+                or not issubclass(form_class, django_forms.BaseForm)
+                or form_class.__module__ != app_forms.__name__
+                or name in auth_forms
+            ):
+                continue
+            for field_name, field in form_class().fields.items():
+                widget = field.widget
+                if widget.is_hidden or isinstance(widget, django_forms.CheckboxInput):
+                    continue
+                with self.subTest(form=name, field=field_name):
+                    if isinstance(widget, app_forms.ColorInput):
+                        self.assertIn('class="yf-color"', widget.render(field_name, "#123456"))
+                        self.assertIn('value="#123456"', widget.render(field_name, "#123456"))
+                    else:
+                        expected = "yf-input"
+                        if isinstance(widget, django_forms.Select):
+                            expected = "yf-select"
+                        elif isinstance(widget, django_forms.FileInput):
+                            expected = "yf-file"
+                        self.assertEqual(widget.attrs.get("class"), expected)
+                    checked += 1
+        self.assertGreater(checked, 100)
 
 
 class WinChallengeCreateFormTests(TestCase):

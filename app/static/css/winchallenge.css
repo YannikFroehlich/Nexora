@@ -384,30 +384,13 @@
     font-weight: 500;
 }
 
-.form-control,
-.color-control {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    border: 1px solid var(--yf-line-2);
-    border-radius: 12px;
-    box-sizing: border-box;
-    color: var(--yf-text);
-    background: var(--yf-surface);
-    font: inherit;
-}
-
-.form-control {
-    padding: 10px 12px;
-}
-
-.form-control[type="number"] {
+.number-stepper > .yf-input[type="number"] {
     appearance: textfield;
     -moz-appearance: textfield;
 }
 
-.form-control[type="number"]::-webkit-inner-spin-button,
-.form-control[type="number"]::-webkit-outer-spin-button {
+.number-stepper > .yf-input[type="number"]::-webkit-inner-spin-button,
+.number-stepper > .yf-input[type="number"]::-webkit-outer-spin-button {
     margin: 0;
     appearance: none;
     -webkit-appearance: none;
@@ -430,7 +413,7 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
 }
 
-.number-stepper > .form-control[type="number"] {
+.number-stepper > .yf-input[type="number"] {
     min-height: 100%;
     border: 0;
     border-radius: 0;
@@ -439,7 +422,7 @@
     box-shadow: none;
 }
 
-.number-stepper > .form-control[type="number"]:focus {
+.number-stepper > .yf-input[type="number"]:focus {
     border: 0;
     outline: 0;
     box-shadow: none;
@@ -490,18 +473,6 @@
 .number-stepper__icon {
     width: 15px;
     height: 15px;
-}
-
-.color-control {
-    height: 48px;
-    padding: 5px;
-}
-
-.form-control:focus,
-.color-control:focus {
-    border-color: var(--yf-nexora);
-    outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent);
 }
 
 .form-field small {
@@ -699,8 +670,6 @@
     background: #172a33;
 }
 
-.winchallenge-editor-page--create .form-control,
-.winchallenge-editor-page--create .color-control,
 .winchallenge-editor-page--create .toggle-row {
     border-color: var(--wc-overview-border);
     border-radius: 12px;
@@ -709,10 +678,6 @@
 
 .winchallenge-editor-page--create .toggle-row {
     border-radius: 14px;
-}
-
-.winchallenge-editor-page--create .form-control {
-    min-height: 44px;
 }
 
 .winchallenge-editor-page--create .toggle-row {
@@ -825,8 +790,6 @@
     background: var(--wc-overview-surface-solid);
 }
 
-.winchallenge-editor-page--manage .form-control,
-.winchallenge-editor-page--manage .color-control,
 .winchallenge-editor-page--manage .toggle-row,
 .winchallenge-editor-page--manage .game-row,
 .winchallenge-editor-page--manage .icon-button:not(.danger-icon),
@@ -835,8 +798,6 @@
     background: var(--wc-overview-surface-solid);
 }
 
-.winchallenge-editor-page--manage .form-control,
-.winchallenge-editor-page--manage .color-control,
 .winchallenge-editor-page--manage .toggle-row,
 .winchallenge-editor-page--manage .game-row,
 .winchallenge-editor-page--manage .empty-inline {
@@ -850,10 +811,6 @@
 .winchallenge-editor-page--manage .game-row,
 .winchallenge-editor-page--manage .empty-inline {
     border-radius: 16px;
-}
-
-.winchallenge-editor-page--manage .form-control {
-    min-height: 44px;
 }
 
 .winchallenge-editor-page--manage .preview-panel--surface {
@@ -938,7 +895,7 @@
     min-width: 0;
 }
 
-.game-add-form__number .form-control {
+.game-add-form__number .yf-input {
     text-align: center;
 }
 

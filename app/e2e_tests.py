@@ -619,3 +619,37 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         reduced.locator(".account-menu summary").click()
         self.assertEqual(reduced.locator(".account-menu__panel").evaluate(animation_of), "none")
         reduced_context.close()
+
+    def test_yf_components_follow_editor_state(self):
+        page = self.context.new_page()
+        page_errors = []
+        page.on("pageerror", lambda error: page_errors.append(error))
+        page.goto(self.live_server_url + reverse("timer_manage", args=[self.timer.pk]))
+
+        # The select is a YFComponents dropdown and undo reaches its trigger.
+        trigger = page.locator("#id_design_template-control")
+        before = trigger.inner_text()
+        trigger.click()
+        page.locator('.yf-select-option[aria-selected="false"]').first.click()
+        expect(trigger).not_to_have_text(before)
+        expect(page.locator("[data-editor-undo]")).to_be_enabled(timeout=2_000)
+        page.locator("[data-editor-undo]").click()
+        expect(trigger).to_have_text(before)
+
+        # The color picker updates field, hex label and live preview; undo brings the label back.
+        color = page.locator("#id_text_color")
+        label = page.locator(".yf-color", has=color).locator(".yf-color-value")
+        old_hex = color.input_value()
+        color.click()
+        page.locator(".yf-colorpicker .yf-cp-hex").fill("#ff0000")
+        expect(color).to_have_value("#ff0000")
+        expect(label).to_have_text("#ff0000")
+        expect(page.locator("[data-timer-editor] [data-timer-overlay]")).to_have_css(
+            "color", "rgb(255, 0, 0)"
+        )
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(300)
+        page.locator("[data-editor-undo]").click()
+        expect(label).to_have_text(old_hex)
+        self.assertEqual(page_errors, [])
+        page.close()

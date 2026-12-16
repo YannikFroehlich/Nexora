@@ -507,33 +507,16 @@
     min-width: 0;
 }
 
-.demo-field > span,
+.demo-field > span:first-child,
 .demo-style-picker legend {
     color: var(--yf-muted);
     font-size: 0.78rem;
     font-weight: 800;
 }
 
-.demo-field input {
-    width: 100%;
-    min-height: 44px;
-    padding: 9px 12px;
-    border: 1px solid var(--demo-border);
-    border-radius: 10px;
-    color: var(--yf-text);
-    background: var(--demo-surface-solid);
-    font: inherit;
-}
-
-.demo-field input:focus-visible,
 .demo-style-picker button:focus-visible {
     outline: 3px solid color-mix(in srgb, var(--yf-text) 50%, transparent);
     outline-offset: 2px;
-}
-
-.demo-field--color input {
-    padding: 4px;
-    cursor: pointer;
 }
 
 .demo-style-picker {

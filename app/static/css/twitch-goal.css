@@ -208,22 +208,6 @@
 .form-field label,
 .goal-geometry-grid > label { color: var(--yf-text); font-size: 13px; font-weight: 600; }
 
-.form-control,
-.color-control {
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid var(--yf-line-2);
-    border-radius: 12px;
-    color: var(--yf-text);
-    background: var(--yf-surface);
-    font: inherit;
-}
-
-.form-control { min-height: 44px; padding: 9px 11px; }
-.color-control { min-height: 44px; padding: 5px; cursor: pointer; }
-.form-control:focus,
-.color-control:focus { outline: none; border-color: var(--yf-nexora); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yf-nexora) 18%, transparent); }
-
 .goal-preset-row,
 .goal-element-palette {
     display: grid;

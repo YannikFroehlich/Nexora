@@ -253,7 +253,6 @@
         const heightInput = editor.querySelector("#id_canvas_height");
         const backgroundInput = editor.querySelector("#id_background_color");
         const opacityInput = editor.querySelector("#id_background_opacity");
-        const backgroundColorValue = editor.querySelector("[data-background-color-value]");
         const opacityRange = editor.querySelector("[data-background-opacity-range]");
         const opacityValue = editor.querySelector("[data-background-opacity-value]");
         const borderColorInput = editor.querySelector("#id_border_color");
@@ -433,9 +432,6 @@
             renderList();
             updateSelectedControls();
             syncElements();
-            if (backgroundColorValue) {
-                backgroundColorValue.textContent = currentDesign.background_color.toUpperCase();
-            }
             if (opacityRange) {
                 opacityRange.value = String(currentDesign.background_opacity);
                 opacityRange.style.setProperty(

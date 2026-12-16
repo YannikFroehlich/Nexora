@@ -506,9 +506,9 @@
                 const formWrap = document.createElement("div");
                 formWrap.className = "score-participant-row__fields";
                 formWrap.innerHTML = `
-                    <input class="form-control" name="name" value="">
-                    <input class="color-control" name="accent_color" type="color" value="">
-                    <select class="form-control" name="image_asset"></select>
+                    <input class="yf-input is-sm" name="name" value="">
+                    <span class="yf-color"><input name="accent_color" type="color" value=""></span>
+                    <select class="yf-select is-sm" name="image_asset"></select>
                 `;
                 formWrap.querySelector("[name=name]").value = participant.name;
                 formWrap.querySelector("[name=accent_color]").value = participant.accent_color || "#38bdf8";
@@ -552,6 +552,8 @@
                 row.append(badge, formWrap, score, actions);
                 participantList.append(row);
             });
+            // Not there yet on the first render: yf-components.js is deferred and sets up the whole page itself.
+            window.YFComponents?.init(participantList);
         };
 
         const applyReturnedState = (nextState) => {
