@@ -748,12 +748,14 @@ per Bind-Mount gespeicherte Datenbank und Branding-Dateien im lokalen
 
 `~/services/nexora/update.sh` holt `origin/main` (oder den Branch aus
 `NEXORA_BRANCH`) und baut den Container nur neu, wenn sich der Branch seit dem
-letzten Lauf bewegt hat. Die Sperrdatei `.deploy.lock` teilt es mit dem nächtlichen
+letzten erfolgreichen Deploy bewegt hat. Dessen Commit steht in `.deployed`. Scheitert
+ein Build, versucht es der nächste Lauf erneut. Die Sperrdatei `.deploy.lock` teilt es mit dem nächtlichen
 Datenabgleich der Dev-Instanz:
 
 ```sh
 #!/bin/sh
-# Pull origin/$NEXORA_BRANCH (default main) and rebuild only when it moved.
+# Pull origin/$NEXORA_BRANCH (default main) and rebuild only when it moved since the last
+# successful deploy (.deployed). A failed build is retried by the next run.
 # Run by nexora-update.timer (prod) and nexora-dev-update.timer (dev, NEXORA_BRANCH=develop).
 set -e
 cd "$(dirname "$0")"
@@ -761,10 +763,12 @@ BRANCH="${NEXORA_BRANCH:-main}"
 exec 9>.deploy.lock
 flock 9
 git -C src fetch -q origin "$BRANCH"
-[ "$(git -C src rev-parse HEAD)" = "$(git -C src rev-parse "origin/$BRANCH")" ] && exit 0
+COMMIT="$(git -C src rev-parse "origin/$BRANCH")"
+[ "$(cat .deployed 2>/dev/null)" = "$COMMIT" ] && exit 0
 git -C src merge --ff-only -q "origin/$BRANCH"
 echo "Updating to $(git -C src log -1 --format="%h %s")"
 docker compose up -d --build
+echo "$COMMIT" > .deployed
 docker image prune -f
 ```
 
