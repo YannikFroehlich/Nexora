@@ -3567,22 +3567,6 @@ msgstr ""
 "cf_clearance – von Cloudflare gesetzt, zum Schutz vor automatisierten "
 "Zugriffen."
 
-#: .\app\templates\app\privacy.html:57
-msgid "4. Registration and user account"
-msgstr "4. Registrierung und Nutzerkonto"
-
-#: .\app\templates\app\privacy.html:59
-msgid ""
-"If you create an account, we store your username and a securely hashed "
-"password to let you sign in and manage your own overlays (Art. 6(1)(b) "
-"GDPR). An email address is only stored if you choose to add one in your "
-"account settings."
-msgstr ""
-"Wenn du ein Konto erstellst, speichern wir deinen Benutzernamen und ein "
-"sicher gehashtes Passwort, damit du dich anmelden und deine eigenen Overlays "
-"verwalten kannst (Art. 6 Abs. 1 lit. b DSGVO). Eine E-Mail-Adresse wird nur "
-"gespeichert, wenn du sie freiwillig in deinen Kontoeinstellungen hinterlegst."
-
 #: .\app\templates\app\privacy.html:64
 msgid "5. Spotify connection (optional)"
 msgstr "5. Spotify-Verbindung (optional)"
@@ -3712,14 +3696,6 @@ msgstr ""
 #: .\app\templates\app\privacy.html:93
 msgid "9. Email communication"
 msgstr "9. E-Mail-Kommunikation"
-
-#: .\app\templates\app\privacy.html:94
-msgid ""
-"Nexora does not currently send any emails. Should this change in the future, "
-"this policy will be updated accordingly."
-msgstr ""
-"Nexora versendet derzeit keine E-Mails. Sollte sich das zukünftig ändern, "
-"wird diese Erklärung entsprechend aktualisiert."
 
 #: .\app\templates\app\privacy.html:98
 msgid "10. Storage duration and deletion"
@@ -5548,3 +5524,69 @@ msgstr "hell"
 
 msgid "dark"
 msgstr "dunkel"
+
+#: .\app\templates\app\imprint.html
+msgid "Contact form (German)"
+msgstr "Kontaktformular"
+
+#: .\app\templates\app\privacy.html
+msgid "4. User account"
+msgstr "4. Nutzerkonto"
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"You sign in through my login service auth.yfserver.de. From there, Nexora "
+"receives and stores a user ID, your username and, if confirmed, your email"
+" address, so that you can sign in and manage your own overlays (Art. "
+"6(1)(b) GDPR). Nexora does not receive your password. You can change or "
+"remove the email address in your account settings. The login service "
+"itself is covered by the"
+msgstr ""
+"Du meldest dich über meinen Anmeldedienst auth.yfserver.de an. Nexora "
+"erhält und speichert von dort eine Nutzerkennung, deinen Benutzernamen "
+"und, falls bestätigt, deine E-Mail-Adresse, damit du dich anmelden und "
+"deine eigenen Overlays verwalten kannst (Art. 6 Abs. 1 lit. b DSGVO). Dein"
+" Passwort erhält Nexora nicht. Die E-Mail-Adresse kannst du in deinen "
+"Kontoeinstellungen ändern oder entfernen. Für den Anmeldedienst selbst "
+"gilt die"
+
+#: .\app\templates\app\privacy.html
+msgid "privacy policy of yfserver.de"
+msgstr "Datenschutzerklärung von yfserver.de"
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"The chat overlay loads its content directly in the browser that displays "
+"it, for example in OBS. Twitch delivers the chat messages and emotes, "
+"api.ivr.fi the badges and, if switched on in the overlay, 7TV, BetterTTV "
+"and FrankerFaceZ additional emotes. These services receive the IP address "
+"of that browser and the Twitch channel. Nexora does not store the chat "
+"messages. The legal basis is Art. 6(1)(b) GDPR."
+msgstr ""
+"Das Chat-Overlay lädt seine Inhalte direkt in dem Browser, der es anzeigt,"
+" zum Beispiel in OBS. Twitch liefert die Chatnachrichten und Emotes, "
+"api.ivr.fi die Abzeichen und, falls im Overlay eingeschaltet, 7TV, "
+"BetterTTV und FrankerFaceZ weitere Emotes. Diese Dienste erhalten die IP-"
+"Adresse dieses Browsers und den Twitch-Kanal. Nexora speichert die "
+"Chatnachrichten nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO."
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"Nexora does not send any emails. If you write to me, the mailbox is hosted"
+" by STRATO GmbH in Germany. I use the details only to reply and delete "
+"them once they are no longer needed and no legal retention duty applies. "
+"The legal basis is Art. 6(1)(f) GDPR."
+msgstr ""
+"Nexora versendet keine E-Mails. Wenn du mir schreibst, liegt das Postfach "
+"bei der STRATO GmbH in Deutschland. Ich nutze die Angaben nur für die "
+"Antwort und lösche sie, sobald sie nicht mehr gebraucht werden und keine "
+"gesetzliche Pflicht zur Aufbewahrung besteht. Rechtsgrundlage ist Art. 6 "
+"Abs. 1 lit. f DSGVO."
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"Encrypted backups are stored with Cloudflare. They may still contain "
+"deleted data for about a year."
+msgstr ""
+"Verschlüsselte Sicherungen liegen bei Cloudflare. Gelöschte Daten können "
+"darin noch etwa ein Jahr enthalten sein."

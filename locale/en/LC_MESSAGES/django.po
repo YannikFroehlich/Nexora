@@ -3471,18 +3471,6 @@ msgstr ""
 msgid "cf_clearance – set by Cloudflare to protect against automated access."
 msgstr ""
 
-#: .\app\templates\app\privacy.html:57
-msgid "4. Registration and user account"
-msgstr ""
-
-#: .\app\templates\app\privacy.html:59
-msgid ""
-"If you create an account, we store your username and a securely hashed "
-"password to let you sign in and manage your own overlays (Art. 6(1)(b) "
-"GDPR). An email address is only stored if you choose to add one in your "
-"account settings."
-msgstr ""
-
 #: .\app\templates\app\privacy.html:64
 msgid "5. Spotify connection (optional)"
 msgstr ""
@@ -3573,12 +3561,6 @@ msgstr ""
 
 #: .\app\templates\app\privacy.html:93
 msgid "9. Email communication"
-msgstr ""
-
-#: .\app\templates\app\privacy.html:94
-msgid ""
-"Nexora does not currently send any emails. Should this change in the future, "
-"this policy will be updated accordingly."
 msgstr ""
 
 #: .\app\templates\app\privacy.html:98
@@ -5226,3 +5208,49 @@ msgstr ""
 #~| msgid "Spotify Overlay"
 #~ msgid "All Spotify overlays"
 #~ msgstr "Spotify Overlay"
+
+#: .\app\templates\app\imprint.html
+msgid "Contact form (German)"
+msgstr ""
+
+#: .\app\templates\app\privacy.html
+msgid "4. User account"
+msgstr ""
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"You sign in through my login service auth.yfserver.de. From there, Nexora "
+"receives and stores a user ID, your username and, if confirmed, your email"
+" address, so that you can sign in and manage your own overlays (Art. "
+"6(1)(b) GDPR). Nexora does not receive your password. You can change or "
+"remove the email address in your account settings. The login service "
+"itself is covered by the"
+msgstr ""
+
+#: .\app\templates\app\privacy.html
+msgid "privacy policy of yfserver.de"
+msgstr ""
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"The chat overlay loads its content directly in the browser that displays "
+"it, for example in OBS. Twitch delivers the chat messages and emotes, "
+"api.ivr.fi the badges and, if switched on in the overlay, 7TV, BetterTTV "
+"and FrankerFaceZ additional emotes. These services receive the IP address "
+"of that browser and the Twitch channel. Nexora does not store the chat "
+"messages. The legal basis is Art. 6(1)(b) GDPR."
+msgstr ""
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"Nexora does not send any emails. If you write to me, the mailbox is hosted"
+" by STRATO GmbH in Germany. I use the details only to reply and delete "
+"them once they are no longer needed and no legal retention duty applies. "
+"The legal basis is Art. 6(1)(f) GDPR."
+msgstr ""
+
+#: .\app\templates\app\privacy.html
+msgid ""
+"Encrypted backups are stored with Cloudflare. They may still contain "
+"deleted data for about a year."
+msgstr ""
