@@ -54,9 +54,9 @@
             </div>
 
             <div class="legal-section">
-                <h2>{% translate "4. Registration and user account" %}</h2>
+                <h2>{% translate "4. User account" %}</h2>
                 <p>
-                    {% translate "If you create an account, we store your username and a securely hashed password to let you sign in and manage your own overlays (Art. 6(1)(b) GDPR). An email address is only stored if you choose to add one in your account settings." %}
+                    {% translate "You sign in through my login service auth.yfserver.de. From there, Nexora receives and stores a user ID, your username and, if confirmed, your email address, so that you can sign in and manage your own overlays (Art. 6(1)(b) GDPR). Nexora does not receive your password. You can change or remove the email address in your account settings. The login service itself is covered by the" %} <a href="https://yfserver.de/datenschutz/">{% translate "privacy policy of yfserver.de" %}</a>.
                 </p>
             </div>
 
@@ -72,6 +72,7 @@
                 <p>
                     {% translate "If you choose to connect a Twitch account to a Twitch Goal overlay, Nexora requests permission to read your follower and/or subscriber counts and receives an access and refresh token, which we store encrypted, along with your Twitch user ID, login name, display name, profile image and cached follower/subscriber counts. This processing is based on your consent (Art. 6(1)(a) GDPR). Disconnecting Twitch, or deleting your account, revokes the token directly with Twitch." %}
                 </p>
+                <p>{% translate "The chat overlay loads its content directly in the browser that displays it, for example in OBS. Twitch delivers the chat messages and emotes, api.ivr.fi the badges and, if switched on in the overlay, 7TV, BetterTTV and FrankerFaceZ additional emotes. These services receive the IP address of that browser and the Twitch channel. Nexora does not store the chat messages. The legal basis is Art. 6(1)(b) GDPR." %}</p>
             </div>
 
             <div class="legal-section">
@@ -91,7 +92,7 @@
 
             <div class="legal-section">
                 <h2>{% translate "9. Email communication" %}</h2>
-                <p>{% translate "Nexora does not currently send any emails. Should this change in the future, this policy will be updated accordingly." %}</p>
+                <p>{% translate "Nexora does not send any emails. If you write to me, the mailbox is hosted by STRATO GmbH in Germany. I use the details only to reply and delete them once they are no longer needed and no legal retention duty applies. The legal basis is Art. 6(1)(f) GDPR." %}</p>
             </div>
 
             <div class="legal-section">
@@ -99,6 +100,7 @@
                 <p>
                     {% translate "Your data is stored for as long as your account exists. From your account settings you can permanently delete your account at any time; this removes your overlays, templates and uploaded files, revokes the Twitch connection, and deletes your account. Spotify access cannot be revoked through Spotify's API from within Nexora — please also remove Nexora from the connected-apps settings of your Spotify account." %}
                 </p>
+                <p>{% translate "Encrypted backups are stored with Cloudflare. They may still contain deleted data for about a year." %}</p>
             </div>
 
             <div class="legal-section">
