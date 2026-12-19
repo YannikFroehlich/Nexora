@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nexora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 23:02+0100\n"
+"POT-Creation-Date: 2026-12-19 19:11+0100\n"
 "PO-Revision-Date: 2026-07-11 00:00+0200\n"
 "Last-Translator: Nexora Team\n"
 "Language-Team: German\n"
@@ -17,59 +17,63 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\app\forms.py:48
+#: .\app\forms.py:52
 msgid "Preset font"
 msgstr "Voreingestellte Schriftart"
 
-#: .\app\forms.py:63
+#: .\app\forms.py:67
 msgid "Custom font"
 msgstr "Eigene Schriftart"
 
-#: .\app\forms.py:64 .\app\templates\app\twitch_goal\create.html:143
+#: .\app\forms.py:68 .\app\templates\app\twitch_goal\create.html:143
 msgid "Logo"
 msgstr "Logo"
 
-#: .\app\forms.py:65
+#: .\app\forms.py:69
 msgid "Background image"
 msgstr "Hintergrundbild"
 
-#: .\app\forms.py:75 .\app\models.py:1493 .\app\models.py:1516
+#: .\app\forms.py:79 .\app\models.py:1493 .\app\models.py:1516
 msgid "None"
 msgstr "Keine"
 
-#: .\app\forms.py:98 .\app\forms.py:1281
+#: .\app\forms.py:102 .\app\forms.py:1287
 #: .\app\templates\app\partials\_overlay_layout_controls.html:8
 #: .\app\templates\app\twitch_goal\create.html:103
-#: .\app\templates\app\winchallenge\create.html:200
+#: .\app\templates\app\winchallenge\create.html:198
 msgid "Layout"
 msgstr "Layout"
 
-#: .\app\forms.py:148
+#: .\app\forms.py:152
 msgid "Username"
 msgstr "Benutzername"
 
-#: .\app\forms.py:158 .\app\forms.py:335
+#: .\app\forms.py:161 .\app\forms.py:336
 msgid "Password"
 msgstr "Passwort"
 
-#: .\app\forms.py:180
+#: .\app\forms.py:182
 msgid "Too many sign-in attempts. Please wait a few minutes and try again."
 msgstr ""
 "Zu viele Anmeldeversuche. Bitte warte ein paar Minuten und versuche es "
 "erneut."
 
-#: .\app\forms.py:225
+#: .\app\forms.py:193
+msgid "Please sign in with your yfserver account."
+msgstr "Bitte melde dich mit deinem yfserver-Konto an."
+
+#: .\app\forms.py:233
 msgid ""
 "Too many account creation attempts. Please wait a few minutes and try again."
 msgstr ""
 "Zu viele Registrierungsversuche. Bitte warte ein paar Minuten und versuche "
 "es erneut."
 
-#: .\app\forms.py:235 .\app\templates\app\registration\account_settings.html:38
+#: .\app\forms.py:243 .\app\templates\app\registration\account_settings.html:35
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: .\app\forms.py:301
+#: .\app\forms.py:305
 msgid "This email address is already in use."
 msgstr "Diese E-Mail-Adresse wird bereits verwendet."
 
@@ -109,448 +113,446 @@ msgstr "Datei"
 msgid "My logo or font"
 msgstr "Mein Logo oder meine Schriftart"
 
-#: .\app\forms.py:488 .\app\forms.py:667
+#: .\app\forms.py:496 .\app\forms.py:670
 msgid "Overlay title"
 msgstr "Overlay-Titel"
 
-#: .\app\forms.py:489 .\app\forms.py:1542 .\app\forms.py:1724
-#: .\app\forms.py:1890 .\app\forms.py:2062
+#: .\app\forms.py:497 .\app\forms.py:1544 .\app\forms.py:1724
+#: .\app\forms.py:1889 .\app\forms.py:2053
 msgid "Design template"
 msgstr "Design-Vorlage"
 
-#: .\app\forms.py:490 .\app\forms.py:812 .\app\forms.py:978 .\app\forms.py:1284
-#: .\app\forms.py:1543 .\app\forms.py:1725 .\app\forms.py:2066
+#: .\app\forms.py:498 .\app\forms.py:815 .\app\forms.py:981 .\app\forms.py:1290
+#: .\app\forms.py:1545 .\app\forms.py:1725 .\app\forms.py:2057
 msgid "Background color"
 msgstr "Hintergrundfarbe"
 
-#: .\app\forms.py:491 .\app\forms.py:813 .\app\forms.py:979 .\app\forms.py:1285
-#: .\app\forms.py:1544 .\app\forms.py:1726 .\app\forms.py:1895
-#: .\app\forms.py:2067
+#: .\app\forms.py:499 .\app\forms.py:816 .\app\forms.py:982 .\app\forms.py:1291
+#: .\app\forms.py:1546 .\app\forms.py:1726 .\app\forms.py:1894
+#: .\app\forms.py:2058
 msgid "Background opacity"
 msgstr "Hintergrundtransparenz"
 
-#: .\app\forms.py:492 .\app\forms.py:1286 .\app\forms.py:1545
-#: .\app\forms.py:1727 .\app\forms.py:1896 .\app\forms.py:2068
+#: .\app\forms.py:500 .\app\forms.py:1292 .\app\forms.py:1547
+#: .\app\forms.py:1727 .\app\forms.py:1895 .\app\forms.py:2059
 #: .\app\templates\app\score\create.html:285
 msgid "Text color"
 msgstr "Textfarbe"
 
-#: .\app\forms.py:493 .\app\forms.py:1287 .\app\forms.py:1546
-#: .\app\forms.py:1728 .\app\forms.py:1897 .\app\forms.py:2069
+#: .\app\forms.py:501 .\app\forms.py:1293 .\app\forms.py:1548
+#: .\app\forms.py:1728 .\app\forms.py:1896 .\app\forms.py:2060
 #: .\app\templates\app\demo.html:90 .\app\templates\app\demo.html:117
 #: .\app\templates\app\demo.html:170 .\app\templates\app\demo.html:219
 #: .\app\templates\app\demo.html:287
 msgid "Accent color"
 msgstr "Akzentfarbe"
 
-#: .\app\forms.py:494 .\app\forms.py:814 .\app\forms.py:980 .\app\forms.py:1290
-#: .\app\forms.py:1547 .\app\forms.py:1729 .\app\forms.py:1900
-#: .\app\forms.py:2070
+#: .\app\forms.py:502 .\app\forms.py:817 .\app\forms.py:983 .\app\forms.py:1296
+#: .\app\forms.py:1549 .\app\forms.py:1729 .\app\forms.py:1899
+#: .\app\forms.py:2061
 msgid "Border color"
 msgstr "Rahmenfarbe"
 
-#: .\app\forms.py:495 .\app\forms.py:815 .\app\forms.py:981 .\app\forms.py:1291
-#: .\app\forms.py:1548 .\app\forms.py:1730 .\app\forms.py:1901
-#: .\app\forms.py:2071
+#: .\app\forms.py:503 .\app\forms.py:818 .\app\forms.py:984 .\app\forms.py:1297
+#: .\app\forms.py:1550 .\app\forms.py:1730 .\app\forms.py:1900
+#: .\app\forms.py:2062
 msgid "Border width"
 msgstr "Rahmenbreite"
 
-#: .\app\forms.py:496 .\app\forms.py:816 .\app\forms.py:982 .\app\forms.py:1292
-#: .\app\forms.py:1549 .\app\forms.py:1731 .\app\forms.py:1902
-#: .\app\forms.py:2072 .\app\templates\app\score\create.html:293
-#: .\app\templates\app\spotify\create.html:271
+#: .\app\forms.py:504 .\app\forms.py:819 .\app\forms.py:985 .\app\forms.py:1298
+#: .\app\forms.py:1551 .\app\forms.py:1731 .\app\forms.py:1901
+#: .\app\forms.py:2063 .\app\templates\app\score\create.html:293
+#: .\app\templates\app\spotify\create.html:268
 msgid "Corner radius"
 msgstr "Eckenradius"
 
-#: .\app\forms.py:497
+#: .\app\forms.py:505
 msgid "Padding"
 msgstr "Innenabstand"
 
-#: .\app\forms.py:498 .\app\forms.py:1550
+#: .\app\forms.py:506 .\app\forms.py:1552
 #: .\app\templates\app\score\create.html:270
-#: .\app\templates\app\spotify\create.html:248
+#: .\app\templates\app\spotify\create.html:245
 msgid "Width"
 msgstr "Breite"
 
-#: .\app\forms.py:499 .\app\forms.py:1551
+#: .\app\forms.py:507 .\app\forms.py:1553
 #: .\app\templates\app\score\create.html:274
-#: .\app\templates\app\spotify\create.html:252
+#: .\app\templates\app\spotify\create.html:249
 msgid "Height"
 msgstr "Höhe"
 
-#: .\app\forms.py:500 .\app\forms.py:1552
+#: .\app\forms.py:508 .\app\forms.py:1554
 msgid "Label text size"
 msgstr "Schriftgröße Label"
 
-#: .\app\forms.py:501
+#: .\app\forms.py:509
 msgid "Title text size"
 msgstr "Schriftgröße Titel"
 
-#: .\app\forms.py:502
+#: .\app\forms.py:510
 msgid "Total wins text size"
 msgstr "Schriftgröße Gesamt-Wins"
 
-#: .\app\forms.py:503
+#: .\app\forms.py:511
 msgid "Game name text size"
 msgstr "Schriftgröße Spielname"
 
-#: .\app\forms.py:504
+#: .\app\forms.py:512
 msgid "Game score text size"
 msgstr "Schriftgröße Spielstand"
 
-#: .\app\forms.py:505
+#: .\app\forms.py:513
 msgid "Page indicator text size"
 msgstr "Schriftgröße Seitenanzeige"
 
-#: .\app\forms.py:506
+#: .\app\forms.py:514
 msgid "Page interval"
 msgstr "Seitenwechsel-Intervall"
 
-#: .\app\forms.py:507
+#: .\app\forms.py:515
 msgid "Element spacing"
 msgstr "Elementabstand"
 
-#: .\app\forms.py:508 .\app\forms.py:1294 .\app\forms.py:1555
+#: .\app\forms.py:516 .\app\forms.py:1300 .\app\forms.py:1557
 #: .\app\forms.py:1734
 msgid "Show shadow"
 msgstr "Schatten anzeigen"
 
-#: .\app\forms.py:509
+#: .\app\forms.py:517
 msgid "Show games list"
 msgstr "Spieleliste anzeigen"
 
-#: .\app\forms.py:510
+#: .\app\forms.py:518
 msgid "Gradient color"
 msgstr "Verlaufsfarbe"
 
-#: .\app\forms.py:511
+#: .\app\forms.py:519
 msgid "Progress bar gradient"
 msgstr "Farbverlauf im Fortschrittsbalken"
 
-#: .\app\forms.py:512 .\app\templates\app\spotify\create.html:267
+#: .\app\forms.py:520 .\app\templates\app\spotify\create.html:264
 msgid "Track color"
 msgstr "Leistenfarbe"
 
-#: .\app\forms.py:513
+#: .\app\forms.py:521
 msgid "Track opacity"
 msgstr "Leistentransparenz"
 
-#: .\app\forms.py:514
+#: .\app\forms.py:522
 msgid "Label text"
 msgstr "Label-Text"
 
-#: .\app\forms.py:515
+#: .\app\forms.py:523
 msgid "Show label"
 msgstr "Label anzeigen"
 
-#: .\app\forms.py:516
+#: .\app\forms.py:524
 msgid "Wins text"
 msgstr "Wins-Text"
 
-#: .\app\forms.py:517
+#: .\app\forms.py:525
 msgid "Show wins text"
 msgstr "Wins-Text anzeigen"
 
-#: .\app\forms.py:518
+#: .\app\forms.py:526
 msgid "Games per page"
 msgstr "Spiele pro Seite"
 
-#: .\app\forms.py:519
+#: .\app\forms.py:527
 msgid "Win animation"
 msgstr "Win-Animation"
 
-#: .\app\forms.py:522 .\app\forms.py:986 .\app\forms.py:1558
-#: .\app\forms.py:1737 .\app\forms.py:1911 .\app\forms.py:2077
-#: .\app\templates\app\spotify\create.html:155
+#: .\app\forms.py:530 .\app\forms.py:989 .\app\forms.py:1560
+#: .\app\forms.py:1737 .\app\forms.py:1910 .\app\forms.py:2068
+#: .\app\templates\app\spotify\create.html:152
 msgid "0 is transparent, 100 is fully opaque."
 msgstr "0 ist transparent, 100 ist vollständig deckend."
 
-#: .\app\forms.py:523
+#: .\app\forms.py:531
 msgid "0 keeps automatic height."
 msgstr "0 behält die automatische Höhe bei."
 
-#: .\app\forms.py:524
+#: .\app\forms.py:532
 msgid "Seconds before switching to the next page."
 msgstr "Sekunden bis zur nächsten Seite."
 
-#: .\app\forms.py:525 .\app\forms.py:526
+#: .\app\forms.py:533 .\app\forms.py:534
 msgid "Leave empty to use the default text."
 msgstr "Leer lassen, um den Standardtext zu verwenden."
 
-#: .\app\forms.py:527
+#: .\app\forms.py:535
 msgid "Plays when a game gets a new win."
 msgstr "Wird abgespielt, wenn ein Spiel einen neuen Win bekommt."
 
-#: .\app\forms.py:531 .\app\templates\app\demo.html:136
+#: .\app\forms.py:539 .\app\templates\app\demo.html:136
 #: .\app\templates\app\demo.html:155 .\app\templates\app\home.html:77
 #: .\app\templates\app\home.html:142
-#: .\app\templates\app\winchallenge\list.html:140
 msgid "Road to Diamond"
 msgstr "Road to Diamond"
 
-#: .\app\forms.py:659 .\app\models.py:302
+#: .\app\forms.py:662 .\app\models.py:302
 msgid "Winchallenge"
 msgstr "Winchallenge"
 
-#: .\app\forms.py:729 .\app\templates\app\demo.html:158
+#: .\app\forms.py:732 .\app\templates\app\demo.html:158
 msgid "Game name"
 msgstr "Name des Spiels"
 
-#: .\app\forms.py:730 .\app\models.py:304 .\app\templates\app\demo.html:162
-#: .\app\templates\app\overlay_dashboard.html:279
-#: .\app\templates\app\overlay_dashboard.html:305
-#: .\app\templates\app\winchallenge\list.html:72
-#: .\app\templates\app\winchallenge\manage.html:44
-#: .\app\templates\app\winchallenge\manage.html:159
-#: .\app\templates\app\winchallenge\manage.html:162
-#: .\app\templates\app\winchallenge\manage.html:188
+#: .\app\forms.py:733 .\app\models.py:304 .\app\templates\app\demo.html:162
+#: .\app\templates\app\overlay_dashboard.html:280
+#: .\app\templates\app\overlay_dashboard.html:306
+#: .\app\templates\app\winchallenge\manage.html:42
+#: .\app\templates\app\winchallenge\manage.html:157
+#: .\app\templates\app\winchallenge\manage.html:160
+#: .\app\templates\app\winchallenge\manage.html:186
 msgid "Wins"
 msgstr "Wins"
 
-#: .\app\forms.py:731 .\app\templates\app\demo.html:166
-#: .\app\templates\app\winchallenge\manage.html:160
+#: .\app\forms.py:734 .\app\templates\app\demo.html:166
+#: .\app\templates\app\winchallenge\manage.html:158
 msgid "Target wins"
 msgstr "Ziel-Wins"
 
-#: .\app\forms.py:737
+#: .\app\forms.py:740
 msgid "Rocket League"
 msgstr "Rocket League"
 
-#: .\app\forms.py:809 .\app\forms.py:975 .\app\forms.py:1275
-#: .\app\forms.py:1539 .\app\forms.py:1715 .\app\forms.py:1880
-#: .\app\forms.py:2047
+#: .\app\forms.py:812 .\app\forms.py:978 .\app\forms.py:1281
+#: .\app\forms.py:1541 .\app\forms.py:1715 .\app\forms.py:1879
+#: .\app\forms.py:2038
 msgid "Overlay name"
 msgstr "Overlay-Name"
 
-#: .\app\forms.py:810 .\app\forms.py:976
+#: .\app\forms.py:813 .\app\forms.py:979
 msgid "Overlay width"
 msgstr "Overlay-Breite"
 
-#: .\app\forms.py:811 .\app\forms.py:977
+#: .\app\forms.py:814 .\app\forms.py:980
 msgid "Overlay height"
 msgstr "Overlay-Höhe"
 
-#: .\app\forms.py:820 .\app\models.py:1294
+#: .\app\forms.py:823 .\app\models.py:1294
 msgid "Spotify-Overlay"
 msgstr "Spotify-Overlay"
 
-#: .\app\forms.py:877 .\app\forms.py:1050 .\app\forms.py:1411
+#: .\app\forms.py:880 .\app\forms.py:1052 .\app\forms.py:1413
 msgid "The element layout is invalid."
 msgstr "Das Element-Layout ist ungültig."
 
-#: .\app\forms.py:880 .\app\forms.py:1053
+#: .\app\forms.py:883 .\app\forms.py:1055
 msgid "The element layout must be a list."
 msgstr "Das Element-Layout muss eine Liste sein."
 
-#: .\app\forms.py:883
+#: .\app\forms.py:886
 msgid "A maximum of 30 elements is allowed."
 msgstr "Es sind maximal 30 Elemente erlaubt."
 
-#: .\app\forms.py:890 .\app\forms.py:1063 .\app\forms.py:1418
+#: .\app\forms.py:893 .\app\forms.py:1065 .\app\forms.py:1420
 msgid "Every overlay element must be an object."
 msgstr "Jedes Overlay-Element muss ein Objekt sein."
 
-#: .\app\forms.py:896 .\app\forms.py:1070 .\app\forms.py:1422
+#: .\app\forms.py:899 .\app\forms.py:1072 .\app\forms.py:1424
 msgid "Every overlay element needs a unique valid ID."
 msgstr "Jedes Overlay-Element benötigt eine eindeutige gültige ID."
 
-#: .\app\forms.py:899
+#: .\app\forms.py:902
 msgid "An unknown Spotify element was submitted."
 msgstr "Es wurde ein unbekanntes Spotify-Element übermittelt."
 
-#: .\app\forms.py:923 .\app\forms.py:1103
+#: .\app\forms.py:926 .\app\forms.py:1105
 msgid "Element values must be whole numbers."
 msgstr "Elementwerte müssen ganze Zahlen sein."
 
-#: .\app\forms.py:927 .\app\forms.py:1106
+#: .\app\forms.py:930 .\app\forms.py:1108
 msgid "An element value is outside the allowed range."
 msgstr "Ein Elementwert liegt außerhalb des erlaubten Bereichs."
 
-#: .\app\forms.py:937 .\app\forms.py:1115
+#: .\app\forms.py:940 .\app\forms.py:1117
 msgid "Every element color must be a valid hex color."
 msgstr "Jede Elementfarbe muss eine gültige Hex-Farbe sein."
 
-#: .\app\forms.py:983
+#: .\app\forms.py:986
 msgid "Allow negative scores"
 msgstr "Negative Punktzahlen erlauben"
 
-#: .\app\forms.py:987
+#: .\app\forms.py:990
 msgid "When disabled, minus buttons stop at 0."
 msgstr "Wenn deaktiviert, stoppen die Minus-Schaltflächen bei 0."
 
-#: .\app\forms.py:991 .\app\models.py:1766 .\app\templates\app\about.html:162
+#: .\app\forms.py:994 .\app\models.py:1766 .\app\templates\app\about.html:162
 #: .\app\templates\app\demo.html:255 .\app\templates\app\home.html:264
-#: .\app\templates\app\overlay_dashboard.html:397
+#: .\app\templates\app\overlay_dashboard.html:398
 #: .\app\templates\app\partials\_dashboard_starter.html:77
 #: .\app\templates\app\score\create.html:51
 msgid "Score HUD"
 msgstr "Score HUD"
 
-#: .\app\forms.py:1056
+#: .\app\forms.py:1058
 msgid "A maximum of 24 elements is allowed."
 msgstr "Es sind maximal 24 Elemente erlaubt."
 
-#: .\app\forms.py:1073
+#: .\app\forms.py:1075
 msgid "An unknown score element was submitted."
 msgstr "Es wurde ein unbekanntes Score-Element übermittelt."
 
-#: .\app\forms.py:1076
+#: .\app\forms.py:1078
 msgid "Every score element needs a participant."
 msgstr "Jedes Score-Element benötigt einen Teilnehmer."
 
-#: .\app\forms.py:1126 .\app\forms.py:1131 .\app\templates\app\demo.html:271
+#: .\app\forms.py:1128 .\app\forms.py:1133 .\app\templates\app\demo.html:271
 msgid "Player 1"
 msgstr "Spieler 1"
 
-#: .\app\forms.py:1137 .\app\forms.py:1142 .\app\templates\app\demo.html:275
+#: .\app\forms.py:1139 .\app\forms.py:1144 .\app\templates\app\demo.html:275
 msgid "Player 2"
 msgstr "Spieler 2"
 
-#: .\app\forms.py:1181
+#: .\app\forms.py:1183
 msgid "Name"
 msgstr "Name"
 
-#: .\app\forms.py:1182 .\app\templates\app\spotify\create.html:263
+#: .\app\forms.py:1184 .\app\templates\app\spotify\create.html:260
 #: .\app\templates\app\twitch_goal\create.html:156
 msgid "Color"
 msgstr "Farbe"
 
-#: .\app\forms.py:1183 .\app\models.py:57
+#: .\app\forms.py:1185 .\app\models.py:57
 msgid "Image"
 msgstr "Bild"
 
-#: .\app\forms.py:1189
+#: .\app\forms.py:1191
 msgid "Player or team"
 msgstr "Spieler oder Team"
 
-#: .\app\forms.py:1206 .\app\templates\app\score\_overlay.html:12
+#: .\app\forms.py:1208 .\app\templates\app\score\_overlay.html:12
 msgid "No image"
 msgstr "Kein Bild"
 
-#: .\app\forms.py:1276
+#: .\app\forms.py:1282
 msgid "Goal title"
 msgstr "Zieltitel"
 
-#: .\app\forms.py:1277
+#: .\app\forms.py:1283
 msgid "Goal type"
 msgstr "Zieltyp"
 
-#: .\app\forms.py:1278
+#: .\app\forms.py:1284
 msgid "Subscription value"
 msgstr "Abo-Kennzahl"
 
-#: .\app\forms.py:1279
+#: .\app\forms.py:1285
 msgid "Counting mode"
 msgstr "Zählmodus"
 
-#: .\app\forms.py:1280
+#: .\app\forms.py:1286
 msgid "Target value"
 msgstr "Zielwert"
 
-#: .\app\forms.py:1282
+#: .\app\forms.py:1288
 msgid "Canvas width"
 msgstr "Canvas-Breite"
 
-#: .\app\forms.py:1283
+#: .\app\forms.py:1289
 msgid "Canvas height"
 msgstr "Canvas-Höhe"
 
-#: .\app\forms.py:1288
+#: .\app\forms.py:1294
 msgid "Secondary color"
 msgstr "Sekundärfarbe"
 
-#: .\app\forms.py:1289
+#: .\app\forms.py:1295
 msgid "Progress track color"
 msgstr "Farbe der Fortschrittsleiste"
 
-#: .\app\forms.py:1293
+#: .\app\forms.py:1299
 msgid "Use progress gradient"
 msgstr "Farbverlauf für Fortschritt verwenden"
 
-#: .\app\forms.py:1295
+#: .\app\forms.py:1301
 msgid "Number prefix"
 msgstr "Zahlenpräfix"
 
-#: .\app\forms.py:1296
+#: .\app\forms.py:1302
 msgid "Number suffix"
 msgstr "Zahlensuffix"
 
-#: .\app\forms.py:1297
+#: .\app\forms.py:1303
 msgid "Goal animation"
 msgstr "Animationsart"
 
-#: .\app\forms.py:1298
+#: .\app\forms.py:1304
 msgid "Animation duration"
 msgstr "Animationsdauer"
 
-#: .\app\forms.py:1299
+#: .\app\forms.py:1305
 msgid "Animation intensity"
 msgstr "Animationsintensität"
 
-#: .\app\forms.py:1300
+#: .\app\forms.py:1306
 msgid "Animation primary color"
 msgstr "Primäre Animationsfarbe"
 
-#: .\app\forms.py:1301
+#: .\app\forms.py:1307
 msgid "Animation secondary color"
 msgstr "Sekundäre Animationsfarbe"
 
-#: .\app\forms.py:1302
+#: .\app\forms.py:1308
 msgid "Celebration sound"
 msgstr "Feier-Sound"
 
-#: .\app\forms.py:1303
+#: .\app\forms.py:1309
 msgid "Sound volume"
 msgstr "Lautstärke"
 
-#: .\app\forms.py:1413
+#: .\app\forms.py:1415
 msgid "The element layout must contain at most 30 items."
 msgstr "Das Element-Layout darf höchstens 30 Einträge enthalten."
 
-#: .\app\forms.py:1424
+#: .\app\forms.py:1426
 msgid "An unknown goal element was submitted."
 msgstr "Es wurde ein unbekanntes Ziel-Element übermittelt."
 
-#: .\app\forms.py:1490
+#: .\app\forms.py:1492
 msgid "Hours"
 msgstr "Stunden"
 
-#: .\app\forms.py:1496 .\app\templates\app\demo.html:215
+#: .\app\forms.py:1498 .\app\templates\app\demo.html:215
 msgid "Minutes"
 msgstr "Minuten"
 
-#: .\app\forms.py:1502
+#: .\app\forms.py:1504
 msgid "Seconds"
 msgstr "Sekunden"
 
-#: .\app\forms.py:1540 .\app\models.py:307 .\app\models.py:2016
+#: .\app\forms.py:1542 .\app\models.py:307 .\app\models.py:2016
 msgid "Label"
 msgstr "Beschriftung"
 
-#: .\app\forms.py:1541
+#: .\app\forms.py:1543
 msgid "Timer type"
 msgstr "Timer-Typ"
 
-#: .\app\forms.py:1553
+#: .\app\forms.py:1555
 msgid "Timer text size"
 msgstr "Timer-Schriftgröße"
 
-#: .\app\forms.py:1554
+#: .\app\forms.py:1556
 msgid "Show progress bar"
 msgstr "Fortschrittsbalken anzeigen"
 
-#: .\app\forms.py:1559
+#: .\app\forms.py:1561
 msgid "Optional text displayed above the time."
 msgstr "Optionaler Text, der über der Zeit angezeigt wird."
 
-#: .\app\forms.py:1563 .\app\forms.py:1618 .\app\models.py:2012
+#: .\app\forms.py:1565 .\app\forms.py:1618 .\app\models.py:2012
 #: .\app\templates\app\about.html:126 .\app\templates\app\demo.html:196
 #: .\app\templates\app\home.html:196
 #: .\app\templates\app\partials\_dashboard_starter.html:57
 msgid "Stream Timer"
 msgstr "Stream-Timer"
 
-#: .\app\forms.py:1566 .\app\forms.py:1619 .\app\forms.py:1801
+#: .\app\forms.py:1568 .\app\forms.py:1619 .\app\forms.py:1800
 #: .\app\models.py:2228 .\app\templates\app\demo.html:203
 #: .\app\templates\app\demo.html:212 .\app\templates\app\home.html:183
 #: .\app\templates\app\home.html:278 .\app\templates\app\home.html:280
@@ -594,209 +596,209 @@ msgid "0 hides the countdown."
 msgstr "0 blendet den Countdown aus."
 
 #
-#: .\app\forms.py:1743 .\app\forms.py:1800 .\app\models.py:2221
+#: .\app\forms.py:1743 .\app\forms.py:1799 .\app\models.py:2221
 #: .\app\templates\app\about.html:174 .\app\templates\app\home.html:284
 #: .\app\templates\app\partials\_dashboard_starter.html:67
 msgid "Stream Scenes"
 msgstr "Stream-Szenen"
 
 #
-#: .\app\forms.py:1802 .\app\models.py:2229 .\app\templates\app\home.html:280
+#: .\app\forms.py:1801 .\app\models.py:2229 .\app\templates\app\home.html:280
 #: .\app\templates\app\scene\create.html:135
 msgid "Be right back"
 msgstr "Gleich zurück"
 
-#: .\app\forms.py:1803
+#: .\app\forms.py:1802
 msgid "Thanks for watching"
 msgstr "Danke fürs Zuschauen"
 
-#: .\app\forms.py:1829
+#: .\app\forms.py:1828
 msgid "Twitch channel"
 msgstr "Twitch-Kanal"
 
-#: .\app\forms.py:1830
+#: .\app\forms.py:1829
 msgid "The channel name from twitch.tv/name. No login needed."
 msgstr "Der Kanalname aus twitch.tv/name. Kein Login nötig."
 
-#: .\app\forms.py:1881
+#: .\app\forms.py:1880
 msgid "Maximum visible messages"
 msgstr "Maximal sichtbare Nachrichten"
 
-#: .\app\forms.py:1882
+#: .\app\forms.py:1881
 msgid "Hide messages after seconds"
 msgstr "Nachrichten ausblenden nach Sekunden"
 
-#: .\app\forms.py:1883
+#: .\app\forms.py:1882
 msgid "Show badges"
 msgstr "Badges anzeigen"
 
-#: .\app\forms.py:1884
+#: .\app\forms.py:1883
 msgid "Show subs, gifts and raids"
 msgstr "Subs, Gifts und Raids anzeigen"
 
-#: .\app\forms.py:1885
+#: .\app\forms.py:1884
 msgid "Hide !commands"
 msgstr "!Befehle ausblenden"
 
-#: .\app\forms.py:1886
+#: .\app\forms.py:1885
 msgid "Hidden users"
 msgstr "Ausgeblendete Nutzer"
 
-#: .\app\forms.py:1887
+#: .\app\forms.py:1886
 msgid "7TV emotes"
 msgstr "7TV-Emotes"
 
-#: .\app\forms.py:1888
+#: .\app\forms.py:1887
 msgid "BetterTTV emotes"
 msgstr "BetterTTV-Emotes"
 
-#: .\app\forms.py:1889
+#: .\app\forms.py:1888
 msgid "FrankerFaceZ emotes"
 msgstr "FrankerFaceZ-Emotes"
 
-#: .\app\forms.py:1891
+#: .\app\forms.py:1890
 msgid "Message layout"
 msgstr "Nachrichten-Layout"
 
-#: .\app\forms.py:1892
+#: .\app\forms.py:1891
 msgid "Message order"
 msgstr "Reihenfolge"
 
-#: .\app\forms.py:1893 .\app\forms.py:2063
+#: .\app\forms.py:1892 .\app\forms.py:2054
 msgid "Animation"
 msgstr "Animation"
 
-#: .\app\forms.py:1894
+#: .\app\forms.py:1893
 msgid "Message background"
 msgstr "Nachrichtenhintergrund"
 
-#: .\app\forms.py:1898
+#: .\app\forms.py:1897
 msgid "Use Twitch name colors"
 msgstr "Twitch-Namensfarben verwenden"
 
-#: .\app\forms.py:1899
+#: .\app\forms.py:1898
 msgid "Name color"
 msgstr "Namensfarbe"
 
-#: .\app\forms.py:1903 .\app\forms.py:2073
+#: .\app\forms.py:1902 .\app\forms.py:2064
 #: .\app\templates\app\score\create.html:281
-#: .\app\templates\app\spotify\create.html:259
+#: .\app\templates\app\spotify\create.html:256
 msgid "Text size"
 msgstr "Textgröße"
 
-#: .\app\forms.py:1904
+#: .\app\forms.py:1903
 msgid "Emote size"
 msgstr "Emote-Größe"
 
-#: .\app\forms.py:1905
+#: .\app\forms.py:1904
 msgid "Message spacing"
 msgstr "Nachrichtenabstand"
 
-#: .\app\forms.py:1906 .\app\forms.py:2074
+#: .\app\forms.py:1905 .\app\forms.py:2065
 msgid "Text shadow"
 msgstr "Textschatten"
 
-#: .\app\forms.py:1909
+#: .\app\forms.py:1908
 msgid "0 keeps messages until newer ones push them out."
 msgstr "0 lässt Nachrichten stehen, bis neuere sie verdrängen."
 
-#: .\app\forms.py:1910
+#: .\app\forms.py:1909
 msgid "Separate names with commas, for example bots."
 msgstr "Namen mit Komma trennen, zum Beispiel Bots."
 
-#: .\app\forms.py:1912
+#: .\app\forms.py:1911
 msgid "Used when Twitch name colors are off or a user has none."
 msgstr "Gilt, wenn Twitch-Namensfarben aus sind oder ein Nutzer keine hat."
 
-#: .\app\forms.py:1916 .\app\forms.py:1971 .\app\models.py:2417
+#: .\app\forms.py:1915 .\app\forms.py:1962 .\app\models.py:2417
 #: .\app\templates\app\about.html:150 .\app\templates\app\home.html:246
 #: .\app\templates\app\partials\_dashboard_starter.html:27
 msgid "Twitch Chat"
 msgstr "Twitch-Chat"
 
-#: .\app\forms.py:1983 .\app\models.py:2408
+#: .\app\forms.py:1974 .\app\models.py:2408
 msgid "Enter a Twitch channel name: letters, digits and underscores only."
 msgstr ""
 "Gib einen Twitch-Kanalnamen ein: nur Buchstaben, Ziffern und Unterstriche."
 
-#: .\app\forms.py:1995
+#: .\app\forms.py:1986
 #, python-format
 msgid "%(name)s is not a valid Twitch user name."
 msgstr "%(name)s ist kein gültiger Twitch-Nutzername."
 
-#: .\app\forms.py:2048
+#: .\app\forms.py:2039
 msgid "Follows"
 msgstr "Follows"
 
-#: .\app\forms.py:2049
+#: .\app\forms.py:2040
 msgid "Subscriptions and resubs"
 msgstr "Abos und Resubs"
 
-#: .\app\forms.py:2050 .\app\models.py:2854
+#: .\app\forms.py:2041 .\app\models.py:2854
 msgid "Gifted subs"
 msgstr "Verschenkte Abos"
 
-#: .\app\forms.py:2051
+#: .\app\forms.py:2042
 msgid "Cheers"
 msgstr "Cheers"
 
-#: .\app\forms.py:2052
+#: .\app\forms.py:2043
 msgid "Raids"
 msgstr "Raids"
 
-#: .\app\forms.py:2053
+#: .\app\forms.py:2044
 msgid "Minimum bits"
 msgstr "Mindestanzahl Bits"
 
-#: .\app\forms.py:2054
+#: .\app\forms.py:2045
 msgid "Minimum raid viewers"
 msgstr "Mindestanzahl Raid-Zuschauer"
 
-#: .\app\forms.py:2055
+#: .\app\forms.py:2046
 msgid "Show the viewer's message"
 msgstr "Nachricht des Zuschauers anzeigen"
 
-#: .\app\forms.py:2056
+#: .\app\forms.py:2047
 msgid "Alert duration in seconds"
 msgstr "Alert-Dauer in Sekunden"
 
-#: .\app\forms.py:2057
+#: .\app\forms.py:2048
 msgid "Follow text"
 msgstr "Follow-Text"
 
-#: .\app\forms.py:2058
+#: .\app\forms.py:2049
 msgid "Subscription text"
 msgstr "Abo-Text"
 
-#: .\app\forms.py:2059
+#: .\app\forms.py:2050
 msgid "Gifted subs text"
 msgstr "Text für verschenkte Abos"
 
 #
-#: .\app\forms.py:2060
+#: .\app\forms.py:2051
 msgid "Cheer text"
 msgstr "Cheer-Text"
 
-#: .\app\forms.py:2061
+#: .\app\forms.py:2052
 msgid "Raid text"
 msgstr "Raid-Text"
 
-#: .\app\forms.py:2064
+#: .\app\forms.py:2055
 msgid "Alert sound"
 msgstr "Alert-Sound"
 
-#: .\app\forms.py:2065
+#: .\app\forms.py:2056
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: .\app\forms.py:2081 .\app\forms.py:2145 .\app\models.py:2621
+#: .\app\forms.py:2072 .\app\forms.py:2129 .\app\models.py:2621
 #: .\app\templates\app\overlay_dashboard.html:56
-#: .\app\templates\app\overlay_dashboard.html:88
+#: .\app\templates\app\overlay_dashboard.html:89
 #: .\app\templates\app\partials\_dashboard_starter.html:47
 msgid "Twitch Alerts"
 msgstr "Twitch-Alerts"
 
-#: .\app\forms.py:2140
+#: .\app\forms.py:2124
 #, python-brace-format
 msgid ""
 "Leave empty for the default text. {name} is the viewer, {amount} the months, "
@@ -851,11 +853,10 @@ msgstr "Wiederhergestellt"
 #: .\app\models.py:303 .\app\templates\app\demo.html:129
 #: .\app\templates\app\demo.html:135 .\app\templates\app\home.html:76
 #: .\app\templates\app\home.html:141 .\app\templates\app\home.html:154
-#: .\app\templates\app\overlay_dashboard.html:276
-#: .\app\templates\app\overlay_dashboard.html:298
+#: .\app\templates\app\overlay_dashboard.html:277
+#: .\app\templates\app\overlay_dashboard.html:299
 #: .\app\templates\app\partials\_dashboard_starter.html:89
-#: .\app\templates\app\winchallenge\list.html:139
-#: .\app\templates\app\winchallenge\manage.html:40
+#: .\app\templates\app\winchallenge\manage.html:38
 #: .\app\views\winchallenge.py:131
 msgid "Win Challenge"
 msgstr "Win Challenge"
@@ -863,13 +864,13 @@ msgstr "Win Challenge"
 #: .\app\models.py:308 .\app\templates\app\demo.html:82
 #: .\app\templates\app\demo.html:114 .\app\templates\app\demo.html:154
 #: .\app\templates\app\demo.html:211
-#: .\app\templates\app\spotify\create.html:192
-#: .\app\templates\app\spotify\create.html:193
+#: .\app\templates\app\spotify\create.html:189
+#: .\app\templates\app\spotify\create.html:190
 #: .\app\templates\app\twitch_goal\create.html:133
 msgid "Title"
 msgstr "Titel"
 
-#: .\app\models.py:309 .\app\templates\app\winchallenge\manage.html:78
+#: .\app\models.py:309 .\app\templates\app\winchallenge\manage.html:76
 msgid "Total wins"
 msgstr "Wins gesamt"
 
@@ -887,7 +888,7 @@ msgstr "Seitenanzeige"
 #: .\app\models.py:2423 .\app\models.py:2627 .\app\templates\app\demo.html:95
 #: .\app\templates\app\demo.html:175 .\app\templates\app\demo.html:234
 #: .\app\templates\app\demo.html:292
-#: .\app\templates\app\winchallenge\create.html:115
+#: .\app\templates\app\winchallenge\create.html:113
 msgid "Minimal"
 msgstr "Minimal"
 
@@ -895,7 +896,7 @@ msgstr "Minimal"
 #: .\app\models.py:2424 .\app\models.py:2628 .\app\templates\app\demo.html:96
 #: .\app\templates\app\demo.html:176 .\app\templates\app\demo.html:235
 #: .\app\templates\app\demo.html:293
-#: .\app\templates\app\winchallenge\create.html:124
+#: .\app\templates\app\winchallenge\create.html:122
 msgid "Glass"
 msgstr "Glass"
 
@@ -903,7 +904,7 @@ msgstr "Glass"
 #: .\app\models.py:2425 .\app\models.py:2629 .\app\templates\app\demo.html:97
 #: .\app\templates\app\demo.html:177 .\app\templates\app\demo.html:236
 #: .\app\templates\app\demo.html:294
-#: .\app\templates\app\winchallenge\create.html:133
+#: .\app\templates\app\winchallenge\create.html:131
 msgid "Neon"
 msgstr "Neon"
 
@@ -1042,8 +1043,8 @@ msgstr "Typ und Status"
 msgid "Time"
 msgstr "Zeit"
 
-#: .\app\models.py:2018 .\app\templates\app\spotify\create.html:204
-#: .\app\templates\app\spotify\create.html:205
+#: .\app\models.py:2018 .\app\templates\app\spotify\create.html:201
+#: .\app\templates\app\spotify\create.html:202
 msgid "Progress bar"
 msgstr "Fortschrittsbalken"
 
@@ -1140,19 +1141,19 @@ msgstr "Raid"
 msgid "Anonymous"
 msgstr "Anonym"
 
-#: .\app\oidc.py:104 .\app\oidc.py:107
+#: .\app\oidc.py:117 .\app\oidc.py:120
 msgid "The login server could not complete the sign-in."
 msgstr "Der Login-Server konnte die Anmeldung nicht abschließen."
 
-#: .\app\oidc.py:116 .\app\oidc.py:118 .\app\oidc.py:130
+#: .\app\oidc.py:129 .\app\oidc.py:131 .\app\oidc.py:143
 msgid "The login server returned an invalid sign-in."
 msgstr "Der Login-Server hat eine ungültige Anmeldung zurückgegeben."
 
-#: .\app\oidc.py:138
+#: .\app\oidc.py:151
 msgid "Your account has no access to this Nexora instance."
 msgstr "Dein Konto hat keinen Zugriff auf diese Nexora-Instanz."
 
-#: .\app\oidc.py:165
+#: .\app\oidc.py:176
 msgid "This Nexora account is deactivated."
 msgstr "Dieses Nexora-Konto ist deaktiviert."
 
@@ -1281,7 +1282,7 @@ msgid "Spotify returned an invalid response."
 msgstr "Spotify hat eine ungültige Antwort zurückgegeben."
 
 #: .\app\templates\app\about.html:5 .\app\templates\app\about.html:17
-#: .\app\templates\app\base.html:107 .\app\templates\app\base.html:191
+#: .\app\templates\app\base.html:96 .\app\templates\app\base.html:156
 msgid "About"
 msgstr "Über"
 
@@ -1298,46 +1299,30 @@ msgstr ""
 #: .\app\templates\app\overlay_dashboard.html:14
 #: .\app\templates\app\presets\list.html:14 .\app\templates\app\privacy.html:12
 #: .\app\templates\app\registration\account_settings.html:12
-#: .\app\templates\app\registration\login.html:12
-#: .\app\templates\app\registration\password_reset.html:12
-#: .\app\templates\app\registration\password_reset_complete.html:12
-#: .\app\templates\app\registration\password_reset_confirm.html:12
-#: .\app\templates\app\registration\password_reset_done.html:12
-#: .\app\templates\app\registration\signup.html:12
 #: .\app\templates\app\scene\create.html:14
 #: .\app\templates\app\score\create.html:13
 #: .\app\templates\app\spotify\create.html:13
-#: .\app\templates\app\spotify\list.html:12
 #: .\app\templates\app\timer\create.html:13
 #: .\app\templates\app\twitch_alert\create.html:14
 #: .\app\templates\app\twitch_goal\create.html:13
 #: .\app\templates\app\winchallenge\create.html:13
-#: .\app\templates\app\winchallenge\list.html:12
 #: .\app\templates\app\winchallenge\manage.html:13
 msgid "Breadcrumb"
 msgstr "Brotkrümelnavigation"
 
-#: .\app\templates\app\about.html:16 .\app\templates\app\base.html:189
+#: .\app\templates\app\about.html:16 .\app\templates\app\base.html:154
 #: .\app\templates\app\chat\create.html:16 .\app\templates\app\demo.html:16
 #: .\app\templates\app\home.html:5 .\app\templates\app\imprint.html:14
 #: .\app\templates\app\overlay_dashboard.html:16
 #: .\app\templates\app\presets\list.html:16 .\app\templates\app\privacy.html:14
 #: .\app\templates\app\registration\account_settings.html:14
-#: .\app\templates\app\registration\login.html:14
-#: .\app\templates\app\registration\password_reset.html:14
-#: .\app\templates\app\registration\password_reset_complete.html:14
-#: .\app\templates\app\registration\password_reset_confirm.html:14
-#: .\app\templates\app\registration\password_reset_done.html:14
-#: .\app\templates\app\registration\signup.html:14
 #: .\app\templates\app\scene\create.html:16
 #: .\app\templates\app\score\create.html:15
 #: .\app\templates\app\spotify\create.html:15
-#: .\app\templates\app\spotify\list.html:14
 #: .\app\templates\app\timer\create.html:15
 #: .\app\templates\app\twitch_alert\create.html:16
 #: .\app\templates\app\twitch_goal\create.html:15
 #: .\app\templates\app\winchallenge\create.html:15
-#: .\app\templates\app\winchallenge\list.html:14
 #: .\app\templates\app\winchallenge\manage.html:15
 msgid "Home"
 msgstr "Start"
@@ -1542,7 +1527,7 @@ msgstr "Score HUDs öffnen"
 
 #: .\app\templates\app\about.html:173
 #: .\app\templates\app\overlay_dashboard.html:48
-#: .\app\templates\app\overlay_dashboard.html:86
+#: .\app\templates\app\overlay_dashboard.html:87
 msgid "Scenes"
 msgstr "Szenen"
 
@@ -1656,27 +1641,32 @@ msgstr ""
 "Erstelle anpassbare Spotify-, Timer- und Win-Challenge-Overlays für OBS "
 "direkt in deinem Browser."
 
-#: .\app\templates\app\base.html:45
+#: .\app\templates\app\base.html:52
 msgid "Skip to main content"
 msgstr "Zum Hauptinhalt springen"
 
-#: .\app\templates\app\base.html:53
+#: .\app\templates\app\base.html:59
+#: .\app\templates\app\registration\_auth_base.html:39
+msgid "All apps"
+msgstr "Alle Apps"
+
+#: .\app\templates\app\base.html:64
 msgid "Nexora home"
 msgstr "Nexora-Startseite"
 
-#: .\app\templates\app\base.html:70 .\app\templates\app\base.html:73
+#: .\app\templates\app\base.html:82 .\app\templates\app\base.html:85
 msgid "Open navigation"
 msgstr "Navigation öffnen"
 
-#: .\app\templates\app\base.html:74
+#: .\app\templates\app\base.html:86
 msgid "Close navigation"
 msgstr "Navigation schließen"
 
-#: .\app\templates\app\base.html:80
+#: .\app\templates\app\base.html:92
 msgid "Main navigation"
 msgstr "Hauptnavigation"
 
-#: .\app\templates\app\base.html:86 .\app\templates\app\chat\create.html:17
+#: .\app\templates\app\base.html:93 .\app\templates\app\chat\create.html:17
 #: .\app\templates\app\overlay_dashboard.html:5
 #: .\app\templates\app\overlay_dashboard.html:17
 #: .\app\templates\app\overlay_dashboard.html:27
@@ -1691,98 +1681,91 @@ msgstr "Hauptnavigation"
 msgid "My overlays"
 msgstr "Meine Overlays"
 
-#: .\app\templates\app\base.html:93 .\app\templates\app\presets\list.html:5
+#: .\app\templates\app\base.html:94 .\app\templates\app\presets\list.html:5
 #: .\app\templates\app\presets\list.html:17
 #: .\app\templates\app\presets\list.html:27
 #: .\app\templates\app\presets\list.html:44
 msgid "Templates"
 msgstr "Vorlagen"
 
-#: .\app\templates\app\base.html:100 .\app\templates\app\base.html:190
+#: .\app\templates\app\base.html:95 .\app\templates\app\base.html:155
 msgid "Live demo"
 msgstr "Live-Demo"
 
-#: .\app\templates\app\base.html:114
-msgid "Signed in as"
-msgstr "Angemeldet als"
+#: .\app\templates\app\base.html:100
+msgid "Language"
+msgstr "Sprache"
 
-#: .\app\templates\app\base.html:118
+#: .\app\templates\app\base.html:122 .\app\templates\app\base.html:125
 msgid "Account"
 msgstr "Konto"
 
-#: .\app\templates\app\base.html:123
+#: .\app\templates\app\base.html:122 .\app\templates\app\base.html:124
+msgid "Signed in as"
+msgstr "Angemeldet als"
+
+#: .\app\templates\app\base.html:128
 msgid "Sign out"
 msgstr "Abmelden"
 
-#: .\app\templates\app\base.html:129
-#: .\app\templates\app\registration\login.html:91
-#: .\app\templates\app\registration\signup.html:5
-#: .\app\templates\app\registration\signup.html:15
-#: .\app\templates\app\registration\signup.html:24
-#: .\app\templates\app\registration\signup.html:67
+#: .\app\templates\app\base.html:134
+#: .\app\templates\app\registration\login.html:47
+#: .\app\templates\app\registration\signup.html:4
+#: .\app\templates\app\registration\signup.html:6
+#: .\app\templates\app\registration\signup.html:21
 msgid "Create account"
 msgstr "Konto erstellen"
 
 #: .\app\templates\app\base.html:136
-#: .\app\templates\app\registration\login.html:5
-#: .\app\templates\app\registration\login.html:15
-#: .\app\templates\app\registration\login.html:24
-#: .\app\templates\app\registration\login.html:83
-#: .\app\templates\app\registration\password_reset.html:15
-#: .\app\templates\app\registration\password_reset_complete.html:30
-#: .\app\templates\app\registration\signup.html:74
+#: .\app\templates\app\registration\login.html:4
+#: .\app\templates\app\registration\login.html:6
+#: .\app\templates\app\registration\login.html:36
+#: .\app\templates\app\registration\password_reset_complete.html:13
+#: .\app\templates\app\registration\signup.html:26
 msgid "Sign in"
 msgstr "Anmelden"
 
-#: .\app\templates\app\base.html:143
-msgid "Language"
-msgstr "Sprache"
+#: .\app\templates\app\base.html:151
+#: .\app\templates\app\registration\_auth_base.html:39
+msgid "part of"
+msgstr "Teil von"
 
-#: .\app\templates\app\base.html:156
-msgid "Apply"
-msgstr "Anwenden"
-
-#: .\app\templates\app\base.html:163 .\app\templates\app\base.html:166
-msgid "Switch to dark theme"
-msgstr "Zum dunklen Design wechseln"
-
-#: .\app\templates\app\base.html:165
-msgid "Switch to light theme"
-msgstr "Zum hellen Design wechseln"
-
-#: .\app\templates\app\base.html:188
+#: .\app\templates\app\base.html:153
 msgid "Footer navigation"
 msgstr "Footer-Navigation"
 
-#: .\app\templates\app\base.html:192 .\app\templates\app\imprint.html:5
+#: .\app\templates\app\base.html:157 .\app\templates\app\imprint.html:5
 #: .\app\templates\app\imprint.html:15 .\app\templates\app\imprint.html:23
 msgid "Legal notice"
 msgstr "Impressum"
 
-#: .\app\templates\app\base.html:193 .\app\templates\app\privacy.html:5
+#: .\app\templates\app\base.html:158 .\app\templates\app\privacy.html:5
 #: .\app\templates\app\privacy.html:15 .\app\templates\app\privacy.html:23
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: .\app\templates\app\base.html:198
+#: .\app\templates\app\base.html:159
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"
+
+#: .\app\templates\app\base.html:162
 msgid "Version"
 msgstr "Version"
 
 #: .\app\templates\app\chat\create.html:5
 #: .\app\templates\app\chat\create.html:42
 #: .\app\templates\app\chat\create.html:163 .\app\templates\app\home.html:250
-#: .\app\templates\app\overlay_dashboard.html:715
+#: .\app\templates\app\overlay_dashboard.html:716
 msgid "Create chat overlay"
 msgstr "Chat-Overlay erstellen"
 
 #: .\app\templates\app\chat\create.html:18
-#: .\app\templates\app\overlay_dashboard.html:204
-#: .\app\templates\app\overlay_dashboard.html:752
-#: .\app\templates\app\overlay_dashboard.html:841
+#: .\app\templates\app\overlay_dashboard.html:205
+#: .\app\templates\app\overlay_dashboard.html:753
+#: .\app\templates\app\overlay_dashboard.html:842
 #: .\app\templates\app\scene\create.html:18
 #: .\app\templates\app\score\create.html:18
 #: .\app\templates\app\spotify\create.html:18
-#: .\app\templates\app\spotify\list.html:70
 #: .\app\templates\app\timer\create.html:17
 #: .\app\templates\app\twitch_alert\create.html:18
 #: .\app\templates\app\twitch_goal\create.html:17
@@ -1875,9 +1858,9 @@ msgid "Local draft restored"
 msgstr "Lokaler Entwurf wiederhergestellt"
 
 #: .\app\templates\app\chat\create.html:40
-#: .\app\templates\app\overlay_dashboard.html:712
-#: .\app\templates\app\overlay_dashboard.html:728
-#: .\app\templates\app\overlay_dashboard.html:736
+#: .\app\templates\app\overlay_dashboard.html:713
+#: .\app\templates\app\overlay_dashboard.html:729
+#: .\app\templates\app\overlay_dashboard.html:737
 #: .\app\templates\app\partials\_chat_overlay.html:17
 msgid "Twitch chat"
 msgstr "Twitch-Chat"
@@ -1907,7 +1890,7 @@ msgstr "Zurück zu meinen Overlays"
 
 #: .\app\templates\app\chat\create.html:76
 #: .\app\templates\app\scene\create.html:107
-#: .\app\templates\app\spotify\create.html:186
+#: .\app\templates\app\spotify\create.html:183
 #: .\app\templates\app\timer\create.html:105
 #: .\app\templates\app\twitch_alert\create.html:124
 msgid "Content"
@@ -1942,11 +1925,11 @@ msgstr "Chat-Overlay speichern"
 #: .\app\templates\app\chat\create.html:178
 #: .\app\templates\app\scene\create.html:223
 #: .\app\templates\app\score\create.html:226
-#: .\app\templates\app\spotify\create.html:328
+#: .\app\templates\app\spotify\create.html:325
 #: .\app\templates\app\timer\create.html:203
 #: .\app\templates\app\twitch_alert\create.html:236
 #: .\app\templates\app\twitch_goal\create.html:184
-#: .\app\templates\app\winchallenge\manage.html:457
+#: .\app\templates\app\winchallenge\manage.html:455
 msgid "Browser source"
 msgstr "Browser-Quelle"
 
@@ -1954,8 +1937,8 @@ msgstr "Browser-Quelle"
 #: .\app\templates\app\scene\create.html:224
 #: .\app\templates\app\timer\create.html:204
 #: .\app\templates\app\twitch_alert\create.html:237
-#: .\app\templates\app\winchallenge\manage.html:65
-#: .\app\templates\app\winchallenge\manage.html:458
+#: .\app\templates\app\winchallenge\manage.html:63
+#: .\app\templates\app\winchallenge\manage.html:456
 msgid "OBS Link"
 msgstr "OBS-Link"
 
@@ -1963,47 +1946,46 @@ msgstr "OBS-Link"
 #: .\app\templates\app\scene\create.html:229
 #: .\app\templates\app\timer\create.html:209
 #: .\app\templates\app\twitch_alert\create.html:242
-#: .\app\templates\app\winchallenge\list.html:100
-#: .\app\templates\app\winchallenge\manage.html:464
+#: .\app\templates\app\winchallenge\manage.html:462
 msgid "Copy OBS Link"
 msgstr "OBS-Link kopieren"
 
 #: .\app\templates\app\chat\create.html:190
-#: .\app\templates\app\overlay_dashboard.html:223
-#: .\app\templates\app\overlay_dashboard.html:331
-#: .\app\templates\app\overlay_dashboard.html:429
-#: .\app\templates\app\overlay_dashboard.html:500
-#: .\app\templates\app\overlay_dashboard.html:586
-#: .\app\templates\app\overlay_dashboard.html:677
-#: .\app\templates\app\overlay_dashboard.html:771
-#: .\app\templates\app\overlay_dashboard.html:860
+#: .\app\templates\app\overlay_dashboard.html:224
+#: .\app\templates\app\overlay_dashboard.html:332
+#: .\app\templates\app\overlay_dashboard.html:430
+#: .\app\templates\app\overlay_dashboard.html:501
+#: .\app\templates\app\overlay_dashboard.html:587
+#: .\app\templates\app\overlay_dashboard.html:678
+#: .\app\templates\app\overlay_dashboard.html:772
+#: .\app\templates\app\overlay_dashboard.html:861
 #: .\app\templates\app\scene\create.html:235
-#: .\app\templates\app\score\create.html:378
-#: .\app\templates\app\spotify\create.html:423
+#: .\app\templates\app\score\create.html:377
+#: .\app\templates\app\spotify\create.html:419
 #: .\app\templates\app\timer\create.html:215
 #: .\app\templates\app\twitch_alert\create.html:248
-#: .\app\templates\app\twitch_goal\create.html:223
-#: .\app\templates\app\winchallenge\manage.html:471
+#: .\app\templates\app\twitch_goal\create.html:222
+#: .\app\templates\app\winchallenge\manage.html:469
 msgid "The previous OBS link will stop working immediately. Continue?"
 msgstr ""
 "Der bisherige OBS-Link funktioniert danach sofort nicht mehr. Fortfahren?"
 
 #: .\app\templates\app\chat\create.html:194
-#: .\app\templates\app\overlay_dashboard.html:227
-#: .\app\templates\app\overlay_dashboard.html:335
-#: .\app\templates\app\overlay_dashboard.html:433
-#: .\app\templates\app\overlay_dashboard.html:500
-#: .\app\templates\app\overlay_dashboard.html:590
-#: .\app\templates\app\overlay_dashboard.html:681
-#: .\app\templates\app\overlay_dashboard.html:775
-#: .\app\templates\app\overlay_dashboard.html:864
+#: .\app\templates\app\overlay_dashboard.html:228
+#: .\app\templates\app\overlay_dashboard.html:336
+#: .\app\templates\app\overlay_dashboard.html:434
+#: .\app\templates\app\overlay_dashboard.html:501
+#: .\app\templates\app\overlay_dashboard.html:591
+#: .\app\templates\app\overlay_dashboard.html:682
+#: .\app\templates\app\overlay_dashboard.html:776
+#: .\app\templates\app\overlay_dashboard.html:865
 #: .\app\templates\app\scene\create.html:239
 #: .\app\templates\app\score\create.html:236
-#: .\app\templates\app\spotify\create.html:339
+#: .\app\templates\app\spotify\create.html:336
 #: .\app\templates\app\timer\create.html:219
 #: .\app\templates\app\twitch_alert\create.html:252
 #: .\app\templates\app\twitch_goal\create.html:187
-#: .\app\templates\app\winchallenge\manage.html:475
+#: .\app\templates\app\winchallenge\manage.html:473
 msgid "Renew OBS link"
 msgstr "OBS-Link erneuern"
 
@@ -2017,43 +1999,40 @@ msgstr "Empfohlene Größe der Browser-Quelle: %(width)s × %(height)s Pixel."
 
 #: .\app\templates\app\chat\create.html:198
 #: .\app\templates\app\scene\create.html:245
-#: .\app\templates\app\spotify\list.html:72
 #: .\app\templates\app\timer\create.html:225
 #: .\app\templates\app\twitch_alert\create.html:256
 msgid "Open preview"
 msgstr "Vorschau öffnen"
 
 #: .\app\templates\app\chat\create.html:199
-#: .\app\templates\app\overlay_dashboard.html:777
+#: .\app\templates\app\overlay_dashboard.html:778
 msgid "Delete this chat overlay?"
 msgstr "Dieses Chat-Overlay löschen?"
 
 #: .\app\templates\app\chat\create.html:201
-#: .\app\templates\app\overlay_dashboard.html:231
-#: .\app\templates\app\overlay_dashboard.html:339
-#: .\app\templates\app\overlay_dashboard.html:437
-#: .\app\templates\app\overlay_dashboard.html:501
-#: .\app\templates\app\overlay_dashboard.html:594
-#: .\app\templates\app\overlay_dashboard.html:685
-#: .\app\templates\app\overlay_dashboard.html:779
-#: .\app\templates\app\overlay_dashboard.html:868
+#: .\app\templates\app\overlay_dashboard.html:232
+#: .\app\templates\app\overlay_dashboard.html:340
+#: .\app\templates\app\overlay_dashboard.html:438
+#: .\app\templates\app\overlay_dashboard.html:502
+#: .\app\templates\app\overlay_dashboard.html:595
+#: .\app\templates\app\overlay_dashboard.html:686
+#: .\app\templates\app\overlay_dashboard.html:780
+#: .\app\templates\app\overlay_dashboard.html:869
 #: .\app\templates\app\presets\list.html:79
 #: .\app\templates\app\scene\create.html:248
-#: .\app\templates\app\spotify\list.html:79
 #: .\app\templates\app\timer\create.html:228
 #: .\app\templates\app\twitch_alert\create.html:259
-#: .\app\templates\app\winchallenge\list.html:109
 msgid "Delete"
 msgstr "Löschen"
 
 #: .\app\templates\app\chat\create.html:214
 #: .\app\templates\app\scene\create.html:261
-#: .\app\templates\app\score\create.html:401
-#: .\app\templates\app\spotify\create.html:448
+#: .\app\templates\app\score\create.html:400
+#: .\app\templates\app\spotify\create.html:444
 #: .\app\templates\app\timer\create.html:241
 #: .\app\templates\app\twitch_alert\create.html:272
-#: .\app\templates\app\twitch_goal\create.html:234
-#: .\app\templates\app\winchallenge\manage.html:519
+#: .\app\templates\app\twitch_goal\create.html:233
+#: .\app\templates\app\winchallenge\manage.html:517
 msgid ""
 "This replaces the current font, images, colors, border and corner radius. "
 "Continue?"
@@ -2064,14 +2043,11 @@ msgstr ""
 #: .\app\templates\app\chat\create.html:224
 #: .\app\templates\app\scene\create.html:271
 #: .\app\templates\app\score\create.html:329
-#: .\app\templates\app\spotify\create.html:367
+#: .\app\templates\app\spotify\create.html:364
 #: .\app\templates\app\timer\create.html:251
 #: .\app\templates\app\twitch_alert\create.html:282
-#: .\app\templates\app\winchallenge\create.html:63
-#: .\app\templates\app\winchallenge\list.html:114
-#: .\app\templates\app\winchallenge\list.html:115
-#: .\app\templates\app\winchallenge\list.html:134
-#: .\app\templates\app\winchallenge\manage.html:496
+#: .\app\templates\app\winchallenge\create.html:61
+#: .\app\templates\app\winchallenge\manage.html:494
 msgid "Live preview"
 msgstr "Live-Vorschau"
 
@@ -2079,8 +2055,8 @@ msgstr "Live-Vorschau"
 #: .\app\templates\app\scene\create.html:272
 #: .\app\templates\app\timer\create.html:252
 #: .\app\templates\app\twitch_alert\create.html:283
-#: .\app\templates\app\winchallenge\create.html:64
-#: .\app\templates\app\winchallenge\manage.html:497
+#: .\app\templates\app\winchallenge\create.html:62
+#: .\app\templates\app\winchallenge\manage.html:495
 msgid "Overlay preview"
 msgstr "Overlay-Vorschau"
 
@@ -2089,14 +2065,14 @@ msgid "Connecting…"
 msgstr "Verbinde…"
 
 #: .\app\templates\app\chat\create.html:227
-#: .\app\templates\app\overlay_dashboard.html:711
+#: .\app\templates\app\overlay_dashboard.html:712
 #: .\app\templates\app\partials\_dashboard_starter.html:26
 msgid "Live chat"
 msgstr "Live-Chat"
 
 #: .\app\templates\app\chat\create.html:227
-#: .\app\templates\app\overlay_dashboard.html:729
-#: .\app\templates\app\overlay_dashboard.html:742
+#: .\app\templates\app\overlay_dashboard.html:730
+#: .\app\templates\app\overlay_dashboard.html:743
 msgid "No channel"
 msgstr "Kein Kanal"
 
@@ -2121,16 +2097,14 @@ msgid "Add test message"
 msgstr "Testnachricht hinzufügen"
 
 #: .\app\templates\app\chat\create.html:243
-#: .\app\templates\app\overlay_dashboard.html:890
+#: .\app\templates\app\overlay_dashboard.html:891
 #: .\app\templates\app\scene\create.html:284
-#: .\app\templates\app\score\create.html:407
-#: .\app\templates\app\spotify\create.html:454
-#: .\app\templates\app\spotify\list.html:109
+#: .\app\templates\app\score\create.html:406
+#: .\app\templates\app\spotify\create.html:450
 #: .\app\templates\app\timer\create.html:266
 #: .\app\templates\app\twitch_alert\create.html:304
-#: .\app\templates\app\twitch_goal\create.html:241
-#: .\app\templates\app\winchallenge\list.html:161
-#: .\app\templates\app\winchallenge\manage.html:526
+#: .\app\templates\app\twitch_goal\create.html:240
+#: .\app\templates\app\winchallenge\manage.html:524
 msgid "OBS link copied"
 msgstr "OBS-Link kopiert"
 
@@ -2200,10 +2174,9 @@ msgstr "Wiedergabe-Demo"
 
 #: .\app\templates\app\demo.html:72 .\app\templates\app\home.html:67
 #: .\app\templates\app\home.html:102
-#: .\app\templates\app\overlay_dashboard.html:178
+#: .\app\templates\app\overlay_dashboard.html:179
 #: .\app\templates\app\spotify\_overlay.html:13
 #: .\app\templates\app\spotify\_overlay.html:72
-#: .\app\templates\app\spotify\list.html:93
 msgid "Now playing"
 msgstr "Läuft gerade"
 
@@ -2211,8 +2184,8 @@ msgstr "Läuft gerade"
 msgid "Spotify demo controls"
 msgstr "Steuerelemente der Spotify-Demo"
 
-#: .\app\templates\app\demo.html:86 .\app\templates\app\spotify\create.html:195
-#: .\app\templates\app\spotify\create.html:196
+#: .\app\templates\app\demo.html:86 .\app\templates\app\spotify\create.html:192
+#: .\app\templates\app\spotify\create.html:193
 msgid "Artist"
 msgstr "Künstler"
 
@@ -2241,7 +2214,7 @@ msgid "Current"
 msgstr "Aktuell"
 
 #: .\app\templates\app\demo.html:116
-#: .\app\templates\app\overlay_dashboard.html:487
+#: .\app\templates\app\overlay_dashboard.html:488
 #: .\app\templates\app\twitch_goal\create.html:137
 msgid "Target"
 msgstr "Ziel"
@@ -2355,7 +2328,6 @@ msgstr ""
 "Overlay speichern oder in OBS verwenden möchtest."
 
 #: .\app\templates\app\home.html:47
-#: .\app\templates\app\winchallenge\list.html:126
 msgid "Example overlay preview"
 msgstr "Beispielhafte Overlay-Vorschau"
 
@@ -2397,8 +2369,6 @@ msgid "Custom colors and layouts"
 msgstr "Individuelle Farben und Layouts"
 
 #: .\app\templates\app\home.html:126 .\app\templates\app\spotify\create.html:5
-#: .\app\templates\app\spotify\list.html:43
-#: .\app\templates\app\spotify\list.html:104
 msgid "Create Spotify Overlay"
 msgstr "Spotify-Overlay erstellen"
 
@@ -2416,7 +2386,6 @@ msgid "Free account required to save and use in OBS."
 msgstr "Kostenloses Konto zum Speichern und für OBS erforderlich."
 
 #: .\app\templates\app\home.html:152
-#: .\app\templates\app\winchallenge\list.html:61
 msgid "Win challenge medal"
 msgstr "Medaille der Win Challenge"
 
@@ -2438,14 +2407,13 @@ msgid "Adjustable design and colors"
 msgstr "Anpassbares Design und Farben"
 
 #: .\app\templates\app\home.html:167
-#: .\app\templates\app\overlay_dashboard.html:263
+#: .\app\templates\app\overlay_dashboard.html:264
 #: .\app\templates\app\winchallenge\create.html:5
-#: .\app\templates\app\winchallenge\list.html:48
 msgid "Create Win Challenge"
 msgstr "Win Challenge erstellen"
 
 #: .\app\templates\app\home.html:182
-#: .\app\templates\app\overlay_dashboard.html:556
+#: .\app\templates\app\overlay_dashboard.html:557
 msgid "Ready"
 msgstr "Bereit"
 
@@ -2491,7 +2459,7 @@ msgid "Animations and celebration sounds"
 msgstr "Animationen und Feier-Sounds"
 
 #: .\app\templates\app\home.html:230
-#: .\app\templates\app\overlay_dashboard.html:467
+#: .\app\templates\app\overlay_dashboard.html:468
 #: .\app\templates\app\twitch_goal\create.html:5
 msgid "Create Twitch Goal"
 msgstr "Twitch-Ziel erstellen"
@@ -2545,7 +2513,7 @@ msgid "Score changes with one click"
 msgstr "Punkte mit einem Klick ändern"
 
 #: .\app\templates\app\home.html:268
-#: .\app\templates\app\overlay_dashboard.html:369
+#: .\app\templates\app\overlay_dashboard.html:370
 #: .\app\templates\app\score\create.html:5
 msgid "Create Score HUD"
 msgstr "Score HUD erstellen"
@@ -2572,7 +2540,7 @@ msgstr "Szenen live über die Website umschalten"
 
 #
 #: .\app\templates\app\home.html:288
-#: .\app\templates\app\overlay_dashboard.html:624
+#: .\app\templates\app\overlay_dashboard.html:625
 #: .\app\templates\app\scene\create.html:5
 #: .\app\templates\app\scene\create.html:42
 msgid "Create stream scenes"
@@ -2653,67 +2621,39 @@ msgid ""
 "Information pursuant to Sec. 5 of the German Digital Services Act (DDG)."
 msgstr "Angaben gemäß § 5 des Digitale-Dienste-Gesetzes (DDG)."
 
-#: .\app\templates\app\imprint.html:29 .\app\templates\app\privacy.html:29
-msgid ""
-"This page currently contains placeholder information. Replace every "
-"bracketed placeholder below with real details before this site is published."
-msgstr ""
-"Diese Seite enthält aktuell Platzhalter-Angaben. Ersetze alle eckigen "
-"Klammern unten durch echte Angaben, bevor diese Seite veröffentlicht wird."
-
-#: .\app\templates\app\imprint.html:35
+#: .\app\templates\app\imprint.html:29
 msgid "Information pursuant to Sec. 5 DDG"
 msgstr "Angaben gemäß § 5 DDG"
 
-#: .\app\templates\app\imprint.html:36 .\app\templates\app\privacy.html:39
-msgid "Full name"
-msgstr "Vollständiger Name"
+#: .\app\templates\app\imprint.html:31 .\app\templates\app\privacy.html:34
+msgid "The postal address is in the"
+msgstr "Die Anschrift steht im"
 
-#: .\app\templates\app\imprint.html:37 .\app\templates\app\privacy.html:40
-msgid "Street and house number"
-msgstr "Straße und Hausnummer"
+#: .\app\templates\app\imprint.html:31 .\app\templates\app\privacy.html:34
+msgid "legal notice of yfserver.de"
+msgstr "Impressum von yfserver.de"
 
-#: .\app\templates\app\imprint.html:38 .\app\templates\app\privacy.html:40
-msgid "Postal code and city"
-msgstr "PLZ und Ort"
-
-#: .\app\templates\app\imprint.html:39 .\app\templates\app\privacy.html:40
-msgid "Country"
-msgstr "Land"
-
-#: .\app\templates\app\imprint.html:43
+#: .\app\templates\app\imprint.html:35
 msgid "Contact"
 msgstr "Kontakt"
 
-#: .\app\templates\app\imprint.html:44 .\app\templates\app\privacy.html:41
+#: .\app\templates\app\imprint.html:36 .\app\templates\app\privacy.html:35
 msgid "Email"
 msgstr "E-Mail"
 
-#: .\app\templates\app\imprint.html:44 .\app\templates\app\privacy.html:41
-msgid "email address"
-msgstr "E-Mail-Adresse"
-
-#: .\app\templates\app\imprint.html:45
-msgid "Phone (optional)"
-msgstr "Telefon (optional)"
-
-#: .\app\templates\app\imprint.html:45
-msgid "phone number"
-msgstr "Telefonnummer"
-
-#: .\app\templates\app\imprint.html:49
+#: .\app\templates\app\imprint.html:40
 msgid "Responsible for content pursuant to Sec. 18(2) MStV"
 msgstr "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV"
 
-#: .\app\templates\app\imprint.html:50
+#: .\app\templates\app\imprint.html:41
 msgid "Same name and address as above."
 msgstr "Name und Anschrift wie oben."
 
-#: .\app\templates\app\imprint.html:54
+#: .\app\templates\app\imprint.html:45
 msgid "Liability for content"
 msgstr "Haftung für Inhalte"
 
-#: .\app\templates\app\imprint.html:56
+#: .\app\templates\app\imprint.html:47
 msgid ""
 "As the operator of this site, we are responsible for our own content on "
 "these pages in accordance with general legislation. We are, however, not "
@@ -2729,11 +2669,11 @@ msgstr ""
 "Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon "
 "unberührt."
 
-#: .\app\templates\app\imprint.html:61
+#: .\app\templates\app\imprint.html:52
 msgid "Liability for links"
 msgstr "Haftung für Links"
 
-#: .\app\templates\app\imprint.html:63
+#: .\app\templates\app\imprint.html:54
 msgid ""
 "This site contains links to external third-party websites over whose content "
 "we have no influence. We therefore cannot accept any liability for this "
@@ -2747,11 +2687,11 @@ msgstr ""
 "jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Sollten uns "
 "Rechtsverletzungen bekannt werden, entfernen wir solche Links umgehend."
 
-#: .\app\templates\app\imprint.html:68
+#: .\app\templates\app\imprint.html:59
 msgid "Copyright"
 msgstr "Urheberrecht"
 
-#: .\app\templates\app\imprint.html:70
+#: .\app\templates\app\imprint.html:61
 msgid ""
 "The content and works created by the site operator on these pages are "
 "subject to copyright law. Duplication, processing, distribution or any form "
@@ -2792,8 +2732,7 @@ msgid "Overlay categories"
 msgstr "Overlay-Kategorien"
 
 #: .\app\templates\app\overlay_dashboard.html:32
-#: .\app\templates\app\overlay_dashboard.html:82
-#: .\app\templates\app\spotify\list.html:65
+#: .\app\templates\app\overlay_dashboard.html:83
 msgid "Spotify"
 msgstr "Spotify"
 
@@ -2812,32 +2751,30 @@ msgstr[0] "%(counter)s Overlay"
 msgstr[1] "%(counter)s Overlays"
 
 #: .\app\templates\app\overlay_dashboard.html:36
-#: .\app\templates\app\overlay_dashboard.html:83
-#: .\app\templates\app\overlay_dashboard.html:260
-#: .\app\templates\app\winchallenge\list.html:5
-#: .\app\templates\app\winchallenge\list.html:15
+#: .\app\templates\app\overlay_dashboard.html:84
+#: .\app\templates\app\overlay_dashboard.html:261
 msgid "Win Challenges"
 msgstr "Win Challenges"
 
 #: .\app\templates\app\overlay_dashboard.html:40
-#: .\app\templates\app\overlay_dashboard.html:84
-#: .\app\templates\app\overlay_dashboard.html:366
+#: .\app\templates\app\overlay_dashboard.html:85
+#: .\app\templates\app\overlay_dashboard.html:367
 msgid "Score HUDs"
 msgstr "Score HUDs"
 
 #: .\app\templates\app\overlay_dashboard.html:44
-#: .\app\templates\app\overlay_dashboard.html:85
+#: .\app\templates\app\overlay_dashboard.html:86
 msgid "Timers"
 msgstr "Timer"
 
 #: .\app\templates\app\overlay_dashboard.html:52
-#: .\app\templates\app\overlay_dashboard.html:87
+#: .\app\templates\app\overlay_dashboard.html:88
 msgid "Chats"
 msgstr "Chats"
 
 #: .\app\templates\app\overlay_dashboard.html:60
-#: .\app\templates\app\overlay_dashboard.html:89
-#: .\app\templates\app\overlay_dashboard.html:464
+#: .\app\templates\app\overlay_dashboard.html:90
+#: .\app\templates\app\overlay_dashboard.html:465
 msgid "Twitch Goals"
 msgstr "Twitch-Ziele"
 
@@ -2849,293 +2786,279 @@ msgstr "Overlays filtern"
 msgid "Search overlays"
 msgstr "Overlays durchsuchen"
 
-#: .\app\templates\app\overlay_dashboard.html:76
+#: .\app\templates\app\overlay_dashboard.html:77
 msgid "Search by name…"
 msgstr "Nach Name suchen…"
 
-#: .\app\templates\app\overlay_dashboard.html:80
+#: .\app\templates\app\overlay_dashboard.html:81
 msgid "Filter by type"
 msgstr "Nach Typ filtern"
 
-#: .\app\templates\app\overlay_dashboard.html:81
+#: .\app\templates\app\overlay_dashboard.html:82
 msgid "All"
 msgstr "Alle"
 
-#: .\app\templates\app\overlay_dashboard.html:94
+#: .\app\templates\app\overlay_dashboard.html:95
 #, python-brace-format
 msgid "Showing {shown} of {total} overlays"
 msgstr "{shown} von {total} Overlays werden angezeigt"
 
-#: .\app\templates\app\overlay_dashboard.html:117
+#: .\app\templates\app\overlay_dashboard.html:118
 msgid "Transfer"
 msgstr "Übertragen"
 
-#: .\app\templates\app\overlay_dashboard.html:118
+#: .\app\templates\app\overlay_dashboard.html:119
 msgid "Import overlay"
 msgstr "Overlay importieren"
 
-#: .\app\templates\app\overlay_dashboard.html:119
+#: .\app\templates\app\overlay_dashboard.html:120
 msgid "Restore a Nexora JSON export or move an overlay between accounts."
 msgstr ""
 "Stelle einen Nexora-JSON-Export wieder her oder übertrage ein Overlay "
 "zwischen Konten."
 
-#: .\app\templates\app\overlay_dashboard.html:133
+#: .\app\templates\app\overlay_dashboard.html:134
 msgid "Import"
 msgstr "Importieren"
 
-#: .\app\templates\app\overlay_dashboard.html:159
+#: .\app\templates\app\overlay_dashboard.html:160
 #: .\app\templates\app\partials\_dashboard_starter.html:16
 msgid "Music and playback"
 msgstr "Musik und Wiedergabe"
 
-#: .\app\templates\app\overlay_dashboard.html:160
+#: .\app\templates\app\overlay_dashboard.html:161
 #: .\app\templates\app\spotify\create.html:41
-#: .\app\templates\app\spotify\list.html:15
-#: .\app\templates\app\spotify\list.html:24
 msgid "Spotify overlays"
 msgstr "Spotify-Overlays"
 
-#: .\app\templates\app\overlay_dashboard.html:163
+#: .\app\templates\app\overlay_dashboard.html:164
 msgid "Create Spotify overlay"
 msgstr "Spotify-Overlay erstellen"
 
-#: .\app\templates\app\overlay_dashboard.html:171
-#: .\app\templates\app\overlay_dashboard.html:206
-#: .\app\templates\app\overlay_dashboard.html:271
-#: .\app\templates\app\overlay_dashboard.html:314
-#: .\app\templates\app\overlay_dashboard.html:377
-#: .\app\templates\app\overlay_dashboard.html:412
-#: .\app\templates\app\overlay_dashboard.html:475
-#: .\app\templates\app\overlay_dashboard.html:493
-#: .\app\templates\app\overlay_dashboard.html:532
-#: .\app\templates\app\overlay_dashboard.html:569
-#: .\app\templates\app\overlay_dashboard.html:632
-#: .\app\templates\app\overlay_dashboard.html:660
-#: .\app\templates\app\overlay_dashboard.html:723
-#: .\app\templates\app\overlay_dashboard.html:754
-#: .\app\templates\app\overlay_dashboard.html:817
-#: .\app\templates\app\overlay_dashboard.html:843
+#: .\app\templates\app\overlay_dashboard.html:172
+#: .\app\templates\app\overlay_dashboard.html:207
+#: .\app\templates\app\overlay_dashboard.html:272
+#: .\app\templates\app\overlay_dashboard.html:315
+#: .\app\templates\app\overlay_dashboard.html:378
+#: .\app\templates\app\overlay_dashboard.html:413
+#: .\app\templates\app\overlay_dashboard.html:476
+#: .\app\templates\app\overlay_dashboard.html:494
+#: .\app\templates\app\overlay_dashboard.html:533
+#: .\app\templates\app\overlay_dashboard.html:570
+#: .\app\templates\app\overlay_dashboard.html:633
+#: .\app\templates\app\overlay_dashboard.html:661
+#: .\app\templates\app\overlay_dashboard.html:724
+#: .\app\templates\app\overlay_dashboard.html:755
+#: .\app\templates\app\overlay_dashboard.html:818
+#: .\app\templates\app\overlay_dashboard.html:844
 msgid "Preview"
 msgstr "Vorschau"
 
-#: .\app\templates\app\overlay_dashboard.html:189
-#: .\app\templates\app\spotify\list.html:57
+#: .\app\templates\app\overlay_dashboard.html:190
 msgid "Spotify overlay"
 msgstr "Spotify-Overlay"
 
-#: .\app\templates\app\overlay_dashboard.html:193
-#: .\app\templates\app\overlay_dashboard.html:484
+#: .\app\templates\app\overlay_dashboard.html:194
+#: .\app\templates\app\overlay_dashboard.html:485
 #: .\app\templates\app\twitch_goal\create.html:89
 msgid "Reconnect required"
 msgstr "Erneute Verbindung erforderlich"
 
-#: .\app\templates\app\overlay_dashboard.html:193
-#: .\app\templates\app\overlay_dashboard.html:484
-#: .\app\templates\app\spotify\create.html:296
-#: .\app\templates\app\spotify\list.html:66
+#: .\app\templates\app\overlay_dashboard.html:194
+#: .\app\templates\app\overlay_dashboard.html:485
+#: .\app\templates\app\spotify\create.html:293
 msgid "Connected"
 msgstr "Verbunden"
 
-#: .\app\templates\app\overlay_dashboard.html:193
-#: .\app\templates\app\overlay_dashboard.html:484
-#: .\app\templates\app\spotify\create.html:308
+#: .\app\templates\app\overlay_dashboard.html:194
+#: .\app\templates\app\overlay_dashboard.html:485
+#: .\app\templates\app\spotify\create.html:305
 #: .\app\templates\app\twitch_goal\create.html:94
 msgid "Not connected"
 msgstr "Nicht verbunden"
 
-#: .\app\templates\app\overlay_dashboard.html:198
-#: .\app\templates\app\spotify\list.html:62
+#: .\app\templates\app\overlay_dashboard.html:199
 msgid "Size"
 msgstr "Größe"
 
-#: .\app\templates\app\overlay_dashboard.html:199
-#: .\app\templates\app\overlay_dashboard.html:405
-#: .\app\templates\app\score\create.html:351
-#: .\app\templates\app\spotify\list.html:63
+#: .\app\templates\app\overlay_dashboard.html:200
+#: .\app\templates\app\overlay_dashboard.html:406
+#: .\app\templates\app\score\create.html:350
 #: .\app\templates\app\twitch_goal\create.html:131
 msgid "Elements"
 msgstr "Elemente"
 
-#: .\app\templates\app\overlay_dashboard.html:200
-#: .\app\templates\app\overlay_dashboard.html:307
-#: .\app\templates\app\overlay_dashboard.html:406
-#: .\app\templates\app\overlay_dashboard.html:489
-#: .\app\templates\app\overlay_dashboard.html:563
-#: .\app\templates\app\overlay_dashboard.html:654
-#: .\app\templates\app\overlay_dashboard.html:748
-#: .\app\templates\app\overlay_dashboard.html:837
+#: .\app\templates\app\overlay_dashboard.html:201
+#: .\app\templates\app\overlay_dashboard.html:308
+#: .\app\templates\app\overlay_dashboard.html:407
+#: .\app\templates\app\overlay_dashboard.html:490
+#: .\app\templates\app\overlay_dashboard.html:564
+#: .\app\templates\app\overlay_dashboard.html:655
+#: .\app\templates\app\overlay_dashboard.html:749
+#: .\app\templates\app\overlay_dashboard.html:838
 #: .\app\templates\app\presets\list.html:68
-#: .\app\templates\app\winchallenge\list.html:80
-#: .\app\templates\app\winchallenge\manage.html:86
+#: .\app\templates\app\winchallenge\manage.html:84
 msgid "Updated"
 msgstr "Aktualisiert"
 
-#: .\app\templates\app\overlay_dashboard.html:206
-#: .\app\templates\app\overlay_dashboard.html:314
-#: .\app\templates\app\overlay_dashboard.html:412
-#: .\app\templates\app\overlay_dashboard.html:569
-#: .\app\templates\app\overlay_dashboard.html:660
-#: .\app\templates\app\overlay_dashboard.html:754
-#: .\app\templates\app\overlay_dashboard.html:843
-#: .\app\templates\app\spotify\list.html:72
-#: .\app\templates\app\winchallenge\list.html:93
+#: .\app\templates\app\overlay_dashboard.html:207
+#: .\app\templates\app\overlay_dashboard.html:315
+#: .\app\templates\app\overlay_dashboard.html:413
+#: .\app\templates\app\overlay_dashboard.html:570
+#: .\app\templates\app\overlay_dashboard.html:661
+#: .\app\templates\app\overlay_dashboard.html:755
+#: .\app\templates\app\overlay_dashboard.html:844
 msgid "opens in a new tab"
 msgstr "öffnet in einem neuen Tab"
 
-#: .\app\templates\app\overlay_dashboard.html:209
-#: .\app\templates\app\overlay_dashboard.html:317
-#: .\app\templates\app\overlay_dashboard.html:415
-#: .\app\templates\app\overlay_dashboard.html:495
-#: .\app\templates\app\overlay_dashboard.html:572
-#: .\app\templates\app\overlay_dashboard.html:663
-#: .\app\templates\app\overlay_dashboard.html:757
-#: .\app\templates\app\overlay_dashboard.html:846
+#: .\app\templates\app\overlay_dashboard.html:210
+#: .\app\templates\app\overlay_dashboard.html:318
+#: .\app\templates\app\overlay_dashboard.html:416
+#: .\app\templates\app\overlay_dashboard.html:496
+#: .\app\templates\app\overlay_dashboard.html:573
+#: .\app\templates\app\overlay_dashboard.html:664
+#: .\app\templates\app\overlay_dashboard.html:758
+#: .\app\templates\app\overlay_dashboard.html:847
 msgid "More"
 msgstr "Mehr"
 
-#: .\app\templates\app\overlay_dashboard.html:213
-#: .\app\templates\app\overlay_dashboard.html:321
-#: .\app\templates\app\overlay_dashboard.html:419
-#: .\app\templates\app\overlay_dashboard.html:497
-#: .\app\templates\app\overlay_dashboard.html:576
-#: .\app\templates\app\overlay_dashboard.html:667
-#: .\app\templates\app\overlay_dashboard.html:761
-#: .\app\templates\app\overlay_dashboard.html:850
+#: .\app\templates\app\overlay_dashboard.html:214
+#: .\app\templates\app\overlay_dashboard.html:322
+#: .\app\templates\app\overlay_dashboard.html:420
+#: .\app\templates\app\overlay_dashboard.html:498
+#: .\app\templates\app\overlay_dashboard.html:577
+#: .\app\templates\app\overlay_dashboard.html:668
+#: .\app\templates\app\overlay_dashboard.html:762
+#: .\app\templates\app\overlay_dashboard.html:851
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-#: .\app\templates\app\overlay_dashboard.html:215
-#: .\app\templates\app\overlay_dashboard.html:323
-#: .\app\templates\app\overlay_dashboard.html:421
-#: .\app\templates\app\overlay_dashboard.html:498
-#: .\app\templates\app\overlay_dashboard.html:578
-#: .\app\templates\app\overlay_dashboard.html:669
-#: .\app\templates\app\overlay_dashboard.html:763
-#: .\app\templates\app\overlay_dashboard.html:852
+#: .\app\templates\app\overlay_dashboard.html:216
+#: .\app\templates\app\overlay_dashboard.html:324
+#: .\app\templates\app\overlay_dashboard.html:422
+#: .\app\templates\app\overlay_dashboard.html:499
+#: .\app\templates\app\overlay_dashboard.html:579
+#: .\app\templates\app\overlay_dashboard.html:670
+#: .\app\templates\app\overlay_dashboard.html:764
+#: .\app\templates\app\overlay_dashboard.html:853
 msgid "Export"
 msgstr "Exportieren"
 
-#: .\app\templates\app\overlay_dashboard.html:217
-#: .\app\templates\app\overlay_dashboard.html:325
-#: .\app\templates\app\overlay_dashboard.html:423
-#: .\app\templates\app\overlay_dashboard.html:499
-#: .\app\templates\app\overlay_dashboard.html:580
-#: .\app\templates\app\overlay_dashboard.html:671
-#: .\app\templates\app\overlay_dashboard.html:765
-#: .\app\templates\app\overlay_dashboard.html:854
-#: .\app\templates\app\spotify\list.html:75
+#: .\app\templates\app\overlay_dashboard.html:218
+#: .\app\templates\app\overlay_dashboard.html:326
+#: .\app\templates\app\overlay_dashboard.html:424
+#: .\app\templates\app\overlay_dashboard.html:500
+#: .\app\templates\app\overlay_dashboard.html:581
+#: .\app\templates\app\overlay_dashboard.html:672
+#: .\app\templates\app\overlay_dashboard.html:766
+#: .\app\templates\app\overlay_dashboard.html:855
 msgid "Copy OBS link"
 msgstr "OBS-Link kopieren"
 
-#: .\app\templates\app\overlay_dashboard.html:229
-#: .\app\templates\app\spotify\create.html:435
-#: .\app\templates\app\spotify\list.html:77
+#: .\app\templates\app\overlay_dashboard.html:230
+#: .\app\templates\app\spotify\create.html:431
 msgid "Delete this Spotify overlay?"
 msgstr "Dieses Spotify-Overlay löschen?"
 
-#: .\app\templates\app\overlay_dashboard.html:240
-#: .\app\templates\app\overlay_dashboard.html:348
-#: .\app\templates\app\overlay_dashboard.html:446
-#: .\app\templates\app\overlay_dashboard.html:509
-#: .\app\templates\app\overlay_dashboard.html:603
-#: .\app\templates\app\overlay_dashboard.html:694
-#: .\app\templates\app\overlay_dashboard.html:788
-#: .\app\templates\app\overlay_dashboard.html:877
+#: .\app\templates\app\overlay_dashboard.html:241
+#: .\app\templates\app\overlay_dashboard.html:349
+#: .\app\templates\app\overlay_dashboard.html:447
+#: .\app\templates\app\overlay_dashboard.html:510
+#: .\app\templates\app\overlay_dashboard.html:604
+#: .\app\templates\app\overlay_dashboard.html:695
+#: .\app\templates\app\overlay_dashboard.html:789
+#: .\app\templates\app\overlay_dashboard.html:878
 msgid "No overlays match your search."
 msgstr "Keine Overlays entsprechen deiner Suche."
 
-#: .\app\templates\app\overlay_dashboard.html:245
+#: .\app\templates\app\overlay_dashboard.html:246
 msgid "No Spotify overlays yet"
 msgstr "Noch keine Spotify-Overlays"
 
-#: .\app\templates\app\overlay_dashboard.html:246
+#: .\app\templates\app\overlay_dashboard.html:247
 #: .\app\templates\app\partials\_dashboard_starter.html:18
 msgid "Create a layout for the current track, artwork and playback progress."
 msgstr ""
 "Erstelle ein Layout für den aktuellen Titel, das Cover und den "
 "Wiedergabefortschritt."
 
-#: .\app\templates\app\overlay_dashboard.html:259
+#: .\app\templates\app\overlay_dashboard.html:260
 #: .\app\templates\app\partials\_dashboard_starter.html:88
 msgid "Goals and progress"
 msgstr "Ziele und Fortschritt"
 
-#: .\app\templates\app\overlay_dashboard.html:289
+#: .\app\templates\app\overlay_dashboard.html:290
 msgid "Add your first game in the editor."
 msgstr "Füge dein erstes Spiel im Editor hinzu."
 
-#: .\app\templates\app\overlay_dashboard.html:301
-#: .\app\templates\app\overlay_dashboard.html:400
+#: .\app\templates\app\overlay_dashboard.html:302
+#: .\app\templates\app\overlay_dashboard.html:401
 msgid "Ready for OBS"
 msgstr "Bereit für OBS"
 
-#: .\app\templates\app\overlay_dashboard.html:306
-#: .\app\templates\app\winchallenge\list.html:76
-#: .\app\templates\app\winchallenge\manage.html:47
-#: .\app\templates\app\winchallenge\manage.html:63
-#: .\app\templates\app\winchallenge\manage.html:82
-#: .\app\templates\app\winchallenge\manage.html:120
+#: .\app\templates\app\overlay_dashboard.html:307
+#: .\app\templates\app\winchallenge\manage.html:45
+#: .\app\templates\app\winchallenge\manage.html:61
+#: .\app\templates\app\winchallenge\manage.html:80
+#: .\app\templates\app\winchallenge\manage.html:118
 #: .\app\views\winchallenge.py:293
 msgid "Games"
 msgstr "Spiele"
 
-#: .\app\templates\app\overlay_dashboard.html:311
-#: .\app\templates\app\overlay_dashboard.html:410
-#: .\app\templates\app\overlay_dashboard.html:492
-#: .\app\templates\app\winchallenge\list.html:87
+#: .\app\templates\app\overlay_dashboard.html:312
+#: .\app\templates\app\overlay_dashboard.html:411
+#: .\app\templates\app\overlay_dashboard.html:493
 msgid "Manage"
 msgstr "Verwalten"
 
-#: .\app\templates\app\overlay_dashboard.html:312
-#: .\app\templates\app\overlay_dashboard.html:653
-#: .\app\templates\app\overlay_dashboard.html:747
-#: .\app\templates\app\overlay_dashboard.html:836
-#: .\app\templates\app\winchallenge\create.html:99
-#: .\app\templates\app\winchallenge\manage.html:64
-#: .\app\templates\app\winchallenge\manage.html:254
+#: .\app\templates\app\overlay_dashboard.html:313
+#: .\app\templates\app\overlay_dashboard.html:654
+#: .\app\templates\app\overlay_dashboard.html:748
+#: .\app\templates\app\overlay_dashboard.html:837
+#: .\app\templates\app\winchallenge\create.html:97
+#: .\app\templates\app\winchallenge\manage.html:62
+#: .\app\templates\app\winchallenge\manage.html:252
 msgid "Design"
 msgstr "Design"
 
-#: .\app\templates\app\overlay_dashboard.html:337
-#: .\app\templates\app\winchallenge\list.html:106
+#: .\app\templates\app\overlay_dashboard.html:338
 msgid "Delete this Win Challenge?"
 msgstr "Diese Win Challenge löschen?"
 
-#: .\app\templates\app\overlay_dashboard.html:353
+#: .\app\templates\app\overlay_dashboard.html:354
 msgid "No Win Challenges yet"
 msgstr "Noch keine Win Challenges"
 
-#: .\app\templates\app\overlay_dashboard.html:354
+#: .\app\templates\app\overlay_dashboard.html:355
 #: .\app\templates\app\partials\_dashboard_starter.html:90
 msgid "Create a counter, add games and keep your stream audience up to date."
 msgstr ""
 "Erstelle einen Zähler, füge Spiele hinzu und halte dein Stream-Publikum auf "
 "dem Laufenden."
 
-#: .\app\templates\app\overlay_dashboard.html:365
+#: .\app\templates\app\overlay_dashboard.html:366
 #: .\app\templates\app\partials\_dashboard_starter.html:76
 msgid "Scores and matchups"
 msgstr "Punktzahlen und Matchups"
 
-#: .\app\templates\app\overlay_dashboard.html:389
+#: .\app\templates\app\overlay_dashboard.html:390
 msgid "Add players in the editor."
 msgstr "Füge Spieler im Editor hinzu."
 
-#: .\app\templates\app\overlay_dashboard.html:404
+#: .\app\templates\app\overlay_dashboard.html:405
 msgid "Participants"
 msgstr "Teilnehmer"
 
-#: .\app\templates\app\overlay_dashboard.html:435
-#: .\app\templates\app\score\create.html:388
+#: .\app\templates\app\overlay_dashboard.html:436
+#: .\app\templates\app\score\create.html:387
 msgid "Delete this Score HUD?"
 msgstr "Dieses Score HUD löschen?"
 
-#: .\app\templates\app\overlay_dashboard.html:451
+#: .\app\templates\app\overlay_dashboard.html:452
 msgid "No Score HUDs yet"
 msgstr "Noch keine Score HUDs"
 
-#: .\app\templates\app\overlay_dashboard.html:452
+#: .\app\templates\app\overlay_dashboard.html:453
 #: .\app\templates\app\partials\_dashboard_starter.html:78
 msgid ""
 "Create a live scoreboard for players or teams with fully editable HUD "
@@ -3144,25 +3067,25 @@ msgstr ""
 "Erstelle ein Live-Scoreboard für Spieler oder Teams mit frei gestaltbaren "
 "HUD-Elementen."
 
-#: .\app\templates\app\overlay_dashboard.html:463
+#: .\app\templates\app\overlay_dashboard.html:464
 #: .\app\templates\app\partials\_dashboard_starter.html:36
 msgid "Community growth"
 msgstr "Community-Wachstum"
 
-#: .\app\templates\app\overlay_dashboard.html:488
+#: .\app\templates\app\overlay_dashboard.html:489
 msgid "Mode"
 msgstr "Modus"
 
-#: .\app\templates\app\overlay_dashboard.html:501
-#: .\app\templates\app\twitch_goal\create.html:224
+#: .\app\templates\app\overlay_dashboard.html:502
+#: .\app\templates\app\twitch_goal\create.html:223
 msgid "Delete this Twitch goal overlay?"
 msgstr "Dieses Twitch-Ziel-Overlay löschen?"
 
-#: .\app\templates\app\overlay_dashboard.html:511
+#: .\app\templates\app\overlay_dashboard.html:512
 msgid "No Twitch Goals yet"
 msgstr "Noch keine Twitch-Ziele"
 
-#: .\app\templates\app\overlay_dashboard.html:511
+#: .\app\templates\app\overlay_dashboard.html:512
 #: .\app\templates\app\partials\_dashboard_starter.html:38
 msgid ""
 "Connect Twitch and build a responsive follower or subscription milestone."
@@ -3170,29 +3093,29 @@ msgstr ""
 "Verbinde Twitch und erstelle einen responsiven Follower- oder Abo-"
 "Meilenstein."
 
-#: .\app\templates\app\overlay_dashboard.html:520
+#: .\app\templates\app\overlay_dashboard.html:521
 #: .\app\templates\app\partials\_dashboard_starter.html:56
 msgid "Time and pacing"
 msgstr "Zeit und Ablauf"
 
-#: .\app\templates\app\overlay_dashboard.html:521
+#: .\app\templates\app\overlay_dashboard.html:522
 #: .\app\templates\app\timer\create.html:44
 msgid "Stream timers"
 msgstr "Stream-Timer"
 
-#: .\app\templates\app\overlay_dashboard.html:524
+#: .\app\templates\app\overlay_dashboard.html:525
 msgid "Create stream timer"
 msgstr "Stream-Timer erstellen"
 
-#: .\app\templates\app\overlay_dashboard.html:539
-#: .\app\templates\app\overlay_dashboard.html:556
+#: .\app\templates\app\overlay_dashboard.html:540
+#: .\app\templates\app\overlay_dashboard.html:557
 #: .\app\templates\app\partials\_timer_overlay.html:48
 #: .\app\templates\app\timer\create.html:38
 #: .\app\templates\app\timer\public_overlay.html:20
 msgid "Running"
 msgstr "Läuft"
 
-#: .\app\templates\app\overlay_dashboard.html:539
+#: .\app\templates\app\overlay_dashboard.html:540
 #: .\app\templates\app\partials\_timer_overlay.html:52
 #: .\app\templates\app\spotify\_overlay.html:14
 #: .\app\templates\app\spotify\_overlay.html:72
@@ -3201,37 +3124,37 @@ msgstr "Läuft"
 msgid "Paused"
 msgstr "Pausiert"
 
-#: .\app\templates\app\overlay_dashboard.html:552
+#: .\app\templates\app\overlay_dashboard.html:553
 msgid "Stream timer"
 msgstr "Stream-Timer"
 
-#: .\app\templates\app\overlay_dashboard.html:561
+#: .\app\templates\app\overlay_dashboard.html:562
 msgid "Type"
 msgstr "Typ"
 
-#: .\app\templates\app\overlay_dashboard.html:562
-#: .\app\templates\app\spotify\create.html:210
-#: .\app\templates\app\spotify\create.html:211
+#: .\app\templates\app\overlay_dashboard.html:563
+#: .\app\templates\app\spotify\create.html:207
+#: .\app\templates\app\spotify\create.html:208
 #: .\app\templates\app\timer\create.html:125
 msgid "Duration"
 msgstr "Dauer"
 
-#: .\app\templates\app\overlay_dashboard.html:567
-#: .\app\templates\app\overlay_dashboard.html:658
+#: .\app\templates\app\overlay_dashboard.html:568
+#: .\app\templates\app\overlay_dashboard.html:659
 #: .\app\templates\app\score\create.html:184
 msgid "Control"
 msgstr "Steuern"
 
-#: .\app\templates\app\overlay_dashboard.html:592
+#: .\app\templates\app\overlay_dashboard.html:593
 #: .\app\templates\app\timer\create.html:226
 msgid "Delete this timer overlay?"
 msgstr "Dieses Timer-Overlay löschen?"
 
-#: .\app\templates\app\overlay_dashboard.html:608
+#: .\app\templates\app\overlay_dashboard.html:609
 msgid "No stream timers yet"
 msgstr "Noch keine Stream-Timer"
 
-#: .\app\templates\app\overlay_dashboard.html:609
+#: .\app\templates\app\overlay_dashboard.html:610
 #: .\app\templates\app\partials\_dashboard_starter.html:58
 msgid ""
 "Create a countdown or stopwatch that you can control live during your stream."
@@ -3239,30 +3162,30 @@ msgstr ""
 "Erstelle einen Countdown oder eine Stoppuhr, die du während deines Streams "
 "live steuern kannst."
 
-#: .\app\templates\app\overlay_dashboard.html:620
+#: .\app\templates\app\overlay_dashboard.html:621
 #: .\app\templates\app\partials\_dashboard_starter.html:66
 msgid "Full-screen scenes"
 msgstr "Vollbild-Szenen"
 
 #
-#: .\app\templates\app\overlay_dashboard.html:621
-#: .\app\templates\app\overlay_dashboard.html:646
+#: .\app\templates\app\overlay_dashboard.html:622
+#: .\app\templates\app\overlay_dashboard.html:647
 #: .\app\templates\app\scene\create.html:40
 msgid "Stream scenes"
 msgstr "Stream-Szenen"
 
 #
-#: .\app\templates\app\overlay_dashboard.html:683
+#: .\app\templates\app\overlay_dashboard.html:684
 #: .\app\templates\app\scene\create.html:246
 msgid "Delete this scene overlay?"
 msgstr "Dieses Szenen-Overlay löschen?"
 
 #
-#: .\app\templates\app\overlay_dashboard.html:699
+#: .\app\templates\app\overlay_dashboard.html:700
 msgid "No stream scenes yet"
 msgstr "Noch keine Stream-Szenen"
 
-#: .\app\templates\app\overlay_dashboard.html:700
+#: .\app\templates\app\overlay_dashboard.html:701
 #: .\app\templates\app\partials\_dashboard_starter.html:68
 msgid ""
 "Create Starting soon, Be right back and Stream ending screens that you "
@@ -3271,11 +3194,11 @@ msgstr ""
 "Erstelle Bildschirme für „Gleich geht's los“, „Gleich zurück“ und „Stream-"
 "Ende“, die du live in einer einzigen OBS-Browserquelle umschaltest."
 
-#: .\app\templates\app\overlay_dashboard.html:793
+#: .\app\templates\app\overlay_dashboard.html:794
 msgid "No chat overlays yet"
 msgstr "Noch keine Chat-Overlays"
 
-#: .\app\templates\app\overlay_dashboard.html:794
+#: .\app\templates\app\overlay_dashboard.html:795
 #: .\app\templates\app\partials\_dashboard_starter.html:28
 msgid ""
 "Show your Twitch chat on stream with 7TV, BetterTTV and FrankerFaceZ emotes, "
@@ -3284,43 +3207,43 @@ msgstr ""
 "Zeige deinen Twitch-Chat im Stream mit 7TV-, BetterTTV- und FrankerFaceZ-"
 "Emotes, gestaltet wie du willst."
 
-#: .\app\templates\app\overlay_dashboard.html:805
+#: .\app\templates\app\overlay_dashboard.html:806
 #: .\app\templates\app\partials\_dashboard_starter.html:46
 msgid "Live events"
 msgstr "Live-Ereignisse"
 
-#: .\app\templates\app\overlay_dashboard.html:806
-#: .\app\templates\app\overlay_dashboard.html:822
-#: .\app\templates\app\overlay_dashboard.html:830
+#: .\app\templates\app\overlay_dashboard.html:807
+#: .\app\templates\app\overlay_dashboard.html:823
+#: .\app\templates\app\overlay_dashboard.html:831
 #: .\app\templates\app\partials\_twitch_alert_overlay.html:15
 #: .\app\templates\app\twitch_alert\create.html:41
 msgid "Twitch alerts"
 msgstr "Twitch-Alerts"
 
-#: .\app\templates\app\overlay_dashboard.html:809
+#: .\app\templates\app\overlay_dashboard.html:810
 #: .\app\templates\app\twitch_alert\create.html:5
 #: .\app\templates\app\twitch_alert\create.html:43
 #: .\app\templates\app\twitch_alert\create.html:221
 msgid "Create alert overlay"
 msgstr "Alert-Overlay erstellen"
 
-#: .\app\templates\app\overlay_dashboard.html:823
+#: .\app\templates\app\overlay_dashboard.html:824
 #, python-format
 msgid "%(counter)s event type"
 msgid_plural "%(counter)s event types"
 msgstr[0] "%(counter)s Ereignistyp"
 msgstr[1] "%(counter)s Ereignistypen"
 
-#: .\app\templates\app\overlay_dashboard.html:866
+#: .\app\templates\app\overlay_dashboard.html:867
 #: .\app\templates\app\twitch_alert\create.html:257
 msgid "Delete this alert overlay?"
 msgstr "Dieses Alert-Overlay löschen?"
 
-#: .\app\templates\app\overlay_dashboard.html:882
+#: .\app\templates\app\overlay_dashboard.html:883
 msgid "No alert overlays yet"
 msgstr "Noch keine Alert-Overlays"
 
-#: .\app\templates\app\overlay_dashboard.html:883
+#: .\app\templates\app\overlay_dashboard.html:884
 #: .\app\templates\app\partials\_dashboard_starter.html:48
 msgid ""
 "Celebrate follows, subs, gifted subs, cheers and raids on stream with an "
@@ -3495,10 +3418,10 @@ msgstr "Noch keine Spiele"
 #: .\app\templates\app\partials\_winchallenge_overlay.html:76
 #: .\app\templates\app\partials\_winchallenge_overlay.html:97
 #: .\app\templates\app\partials\_winchallenge_overlay.html:98
-#: .\app\templates\app\winchallenge\manage.html:164
-#: .\app\templates\app\winchallenge\manage.html:176
-#: .\app\templates\app\winchallenge\manage.html:177
-#: .\app\templates\app\winchallenge\manage.html:182
+#: .\app\templates\app\winchallenge\manage.html:162
+#: .\app\templates\app\winchallenge\manage.html:174
+#: .\app\templates\app\winchallenge\manage.html:175
+#: .\app\templates\app\winchallenge\manage.html:180
 msgid "Completed"
 msgstr "Fertig"
 
@@ -3547,11 +3470,11 @@ msgstr ""
 "Ein Überblick darüber, welche Daten Nexora verarbeitet, warum, und welche "
 "Rechte du dabei hast."
 
-#: .\app\templates\app\privacy.html:35
+#: .\app\templates\app\privacy.html:29
 msgid "1. Controller"
 msgstr "1. Verantwortlicher"
 
-#: .\app\templates\app\privacy.html:37
+#: .\app\templates\app\privacy.html:31
 msgid ""
 "The controller responsible for data processing on this site within the "
 "meaning of the GDPR is:"
@@ -3559,56 +3482,63 @@ msgstr ""
 "Verantwortlich für die Datenverarbeitung auf dieser Seite im Sinne der DSGVO "
 "ist:"
 
-#: .\app\templates\app\privacy.html:45
+#: .\app\templates\app\privacy.html:39
 msgid "2. Hosting and server log files"
 msgstr "2. Hosting und Server-Logdateien"
 
-#: .\app\templates\app\privacy.html:47
-msgid "This site is hosted by"
-msgstr "Diese Seite wird gehostet von"
-
-#: .\app\templates\app\privacy.html:47
-msgid "name of the hosting provider"
-msgstr "Name des Hosting-Anbieters"
-
-#: .\app\templates\app\privacy.html:47
-msgid ", an EU-based hosting provider."
-msgstr ", einem Hosting-Anbieter mit Sitz in der EU."
-
-#: .\app\templates\app\privacy.html:50
+#: .\app\templates\app\privacy.html:40
 msgid ""
-"The hosting provider's web server automatically records access data for "
-"every page request in log files, including the requesting IP address, date "
-"and time, the requested page, the amount of data transferred, and the "
-"browser's user agent. This data is processed to operate the site reliably "
-"and securely (Art. 6(1)(f) GDPR) and is not merged with other data sources."
+"Nexora runs on my own server in Germany. Requests go through Cloudflare "
+"(Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). This "
+"processes data that is technically necessary: IP address, time, requested "
+"address, browser and operating system. My server writes this data to logs "
+"that are limited in size and continuously overwritten."
 msgstr ""
-"Der Webserver des Hosting-Anbieters erfasst bei jedem Seitenaufruf "
-"automatisch Zugriffsdaten in Logdateien, darunter die anfragende IP-Adresse, "
-"Datum und Uhrzeit, die aufgerufene Seite, die übertragene Datenmenge und den "
-"User-Agent des Browsers. Diese Daten werden verarbeitet, um den Betrieb der "
-"Seite zuverlässig und sicher zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO), "
-"und werden nicht mit anderen Datenquellen zusammengeführt."
+"Nexora läuft auf meinem eigenen Server in Deutschland. Der Aufruf geht über "
+"Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, "
+"USA). Dabei werden technisch notwendige Daten verarbeitet: IP-Adresse, "
+"Zeitpunkt, aufgerufene Adresse, Browser und Betriebssystem. Mein Server "
+"schreibt diese Daten in Protokolle, die begrenzt groß sind und laufend "
+"überschrieben werden."
 
-#: .\app\templates\app\privacy.html:55
+#: .\app\templates\app\privacy.html:41
+msgid ""
+"The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in secure and "
+"stable operation. Cloudflare processes the data on my behalf (Art. 28 GDPR). "
+"Data may be transferred to the USA. Cloudflare is certified under the EU-US "
+"Data Privacy Framework (Art. 45 GDPR) and falls back on the EU standard "
+"contractual clauses (Art. 46 GDPR)."
+msgstr ""
+"Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse "
+"an einem sicheren und stabilen Betrieb. Cloudflare verarbeitet die Daten in "
+"meinem Auftrag (Art. 28 DSGVO). Dabei können Daten in die USA übertragen "
+"werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert "
+"(Art. 45 DSGVO) und nutzt ersatzweise die Standardvertragsklauseln der EU "
+"(Art. 46 DSGVO)."
+
+#: .\app\templates\app\privacy.html:41
+msgid "Cloudflare's privacy policy"
+msgstr "Datenschutzerklärung von Cloudflare"
+
+#: .\app\templates\app\privacy.html:45
 msgid "3. Cookies"
 msgstr "3. Cookies"
 
-#: .\app\templates\app\privacy.html:56
+#: .\app\templates\app\privacy.html:46
 msgid ""
-"Nexora only uses technically necessary cookies. No analytics, advertising or "
-"tracking cookies are set."
+"Nexora sets the following technically necessary cookies. Analytics cookies "
+"are only set with your consent (see section 8)."
 msgstr ""
-"Nexora verwendet ausschließlich technisch notwendige Cookies. Es werden "
-"keine Analyse-, Werbe- oder Tracking-Cookies gesetzt."
+"Nexora setzt die folgenden technisch notwendigen Cookies. Cookies zur "
+"Statistik werden nur mit Einwilligung gesetzt (siehe Abschnitt 8)."
 
-#: .\app\templates\app\privacy.html:58
+#: .\app\templates\app\privacy.html:48
 msgid ""
 "sessionid – keeps you signed in; expires after about two weeks of inactivity."
 msgstr ""
 "sessionid – hält dich angemeldet; läuft nach etwa zwei Wochen Inaktivität ab."
 
-#: .\app\templates\app\privacy.html:59
+#: .\app\templates\app\privacy.html:49
 msgid ""
 "csrftoken – protects forms against cross-site request forgery; a standard "
 "security cookie."
@@ -3616,7 +3546,7 @@ msgstr ""
 "csrftoken – schützt Formulare vor Cross-Site-Request-Forgery; ein übliches "
 "Sicherheits-Cookie."
 
-#: .\app\templates\app\privacy.html:60
+#: .\app\templates\app\privacy.html:50
 msgid ""
 "django_language – remembers your chosen interface language for the current "
 "browser session."
@@ -3624,11 +3554,24 @@ msgstr ""
 "django_language – merkt sich die gewählte Oberflächensprache für die "
 "aktuelle Browser-Sitzung."
 
-#: .\app\templates\app\privacy.html:65
+#: .\app\templates\app\privacy.html:51
+msgid ""
+"yf-consent – remembers your answer to the statistics question for 180 days."
+msgstr ""
+"yf-consent – merkt sich 180 Tage lang die Antwort auf die Frage nach der "
+"Statistik."
+
+#: .\app\templates\app\privacy.html:52
+msgid "cf_clearance – set by Cloudflare to protect against automated access."
+msgstr ""
+"cf_clearance – von Cloudflare gesetzt, zum Schutz vor automatisierten "
+"Zugriffen."
+
+#: .\app\templates\app\privacy.html:57
 msgid "4. Registration and user account"
 msgstr "4. Registrierung und Nutzerkonto"
 
-#: .\app\templates\app\privacy.html:67
+#: .\app\templates\app\privacy.html:59
 msgid ""
 "If you create an account, we store your username and a securely hashed "
 "password to let you sign in and manage your own overlays (Art. 6(1)(b) "
@@ -3640,11 +3583,11 @@ msgstr ""
 "verwalten kannst (Art. 6 Abs. 1 lit. b DSGVO). Eine E-Mail-Adresse wird nur "
 "gespeichert, wenn du sie freiwillig in deinen Kontoeinstellungen hinterlegst."
 
-#: .\app\templates\app\privacy.html:72
+#: .\app\templates\app\privacy.html:64
 msgid "5. Spotify connection (optional)"
 msgstr "5. Spotify-Verbindung (optional)"
 
-#: .\app\templates\app\privacy.html:74
+#: .\app\templates\app\privacy.html:66
 msgid ""
 "If you choose to connect a Spotify account to a Spotify overlay, Nexora "
 "requests the limited \"currently playing\" permission and receives an access "
@@ -3663,11 +3606,11 @@ msgstr ""
 "Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) und kann jederzeit durch Trennen "
 "der Spotify-Verbindung in den Overlay-Einstellungen widerrufen werden."
 
-#: .\app\templates\app\privacy.html:79
+#: .\app\templates\app\privacy.html:71
 msgid "6. Twitch connection (optional)"
 msgstr "6. Twitch-Verbindung (optional)"
 
-#: .\app\templates\app\privacy.html:81
+#: .\app\templates\app\privacy.html:73
 msgid ""
 "If you choose to connect a Twitch account to a Twitch Goal overlay, Nexora "
 "requests permission to read your follower and/or subscriber counts and "
@@ -3686,11 +3629,11 @@ msgstr ""
 "Abs. 1 lit. a DSGVO). Das Trennen der Twitch-Verbindung oder das Löschen "
 "deines Kontos widerruft den Token direkt bei Twitch."
 
-#: .\app\templates\app\privacy.html:86
+#: .\app\templates\app\privacy.html:78
 msgid "7. Uploaded images and fonts"
 msgstr "7. Hochgeladene Bilder und Schriftarten"
 
-#: .\app\templates\app\privacy.html:88
+#: .\app\templates\app\privacy.html:80
 msgid ""
 "Images and fonts you upload for your overlays are stored as provided. "
 "Uploaded image files are not automatically stripped of embedded metadata "
@@ -3704,22 +3647,73 @@ msgstr ""
 "das verwendete Gerät oder einen GPS-Standort enthalten können) – entferne "
 "sensible Metadaten bei Bedarf bitte selbst vor dem Hochladen eines Bildes."
 
-#: .\app\templates\app\privacy.html:93
-msgid "8. No analytics or tracking"
-msgstr "8. Keine Analyse- oder Tracking-Tools"
+#: .\app\templates\app\privacy.html:85
+msgid "8. Google Analytics (with consent only)"
+msgstr "8. Google Analytics (nur mit Einwilligung)"
 
-#: .\app\templates\app\privacy.html:94
+#: .\app\templates\app\privacy.html:86
 msgid ""
-"Nexora does not use any analytics, advertising or third-party tracking tools."
+"Only with your consent, Nexora uses Google Analytics by Google Ireland "
+"Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Nothing is loaded "
+"from Google Analytics before that. It shows me which areas are used how "
+"often, so I can improve Nexora. It is never loaded in the overlays for OBS, "
+"on the sign-in pages or in the account settings."
 msgstr ""
-"Nexora verwendet keine Analyse-, Werbe- oder Tracking-Tools von "
-"Drittanbietern."
+"Nur mit Einwilligung nutzt Nexora Google Analytics der Google Ireland "
+"Limited, Gordon House, Barrow Street, Dublin 4, Irland. Vorher wird nichts "
+"von Google Analytics geladen. Ich sehe damit, welche Bereiche wie oft "
+"benutzt werden, und kann Nexora verbessern. In den Overlays für OBS, auf den "
+"Anmeldeseiten und in den Kontoeinstellungen wird es nie geladen."
 
-#: .\app\templates\app\privacy.html:98
+#: .\app\templates\app\privacy.html:87
+msgid ""
+"The data processed is: the general name of the area you open, time and "
+"duration, browser, device and language, and your approximate location. "
+"Google derives the location from your IP address but, according to Google, "
+"does not store the address. Google sets the cookies “_ga” and “_ga_…” with a "
+"random identifier; they expire after 180 days. Advertising features are "
+"turned off. Google deletes usage data after 2 months."
+msgstr ""
+"Verarbeitet werden der allgemeine Name des aufgerufenen Bereichs, Zeitpunkt "
+"und Dauer, Browser, Gerät und Sprache sowie der ungefähre Standort. Den "
+"Standort leitet Google aus der IP-Adresse ab, speichert sie nach eigenen "
+"Angaben aber nicht. Google setzt die Cookies „_ga“ und „_ga_…“ mit einer "
+"zufälligen Kennung, sie laufen nach 180 Tagen ab. Werbefunktionen sind "
+"abgeschaltet. Nutzungsdaten löscht Google nach 2 Monaten."
+
+#: .\app\templates\app\privacy.html:88
+msgid ""
+"Google processes the data on my behalf. Data may reach Google LLC in the "
+"USA, which is certified under the EU-US Data Privacy Framework (Art. 45 "
+"GDPR)."
+msgstr ""
+"Google verarbeitet die Daten in meinem Auftrag. Dabei können Daten an die "
+"Google LLC in die USA gelangen, die nach dem EU-US Data Privacy Framework "
+"zertifiziert ist (Art. 45 DSGVO)."
+
+#: .\app\templates\app\privacy.html:88
+msgid "Google's privacy policy"
+msgstr "Datenschutzerklärung von Google"
+
+#: .\app\templates\app\privacy.html:89
+msgid ""
+"The legal basis is your consent under section 25(1) TDDDG and Art. 6(1)(a) "
+"GDPR. It is voluntary and applies to all yfserver.de sites that show this "
+"notice. You can withdraw it at any time for the future: open “Cookie "
+"settings” in the footer and choose “Decline”. This deletes the Google "
+"Analytics cookies."
+msgstr ""
+"Rechtsgrundlage ist die Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. "
+"1 lit. a DSGVO. Sie ist freiwillig und gilt für alle yfserver.de-Seiten, die "
+"diesen Hinweis zeigen. Sie lässt sich jederzeit für die Zukunft widerrufen: "
+"in der Fußzeile „Cookie-Einstellungen“ öffnen und „Ablehnen“ wählen. Dabei "
+"werden die Cookies von Google Analytics gelöscht."
+
+#: .\app\templates\app\privacy.html:93
 msgid "9. Email communication"
 msgstr "9. E-Mail-Kommunikation"
 
-#: .\app\templates\app\privacy.html:99
+#: .\app\templates\app\privacy.html:94
 msgid ""
 "Nexora does not currently send any emails. Should this change in the future, "
 "this policy will be updated accordingly."
@@ -3727,11 +3721,11 @@ msgstr ""
 "Nexora versendet derzeit keine E-Mails. Sollte sich das zukünftig ändern, "
 "wird diese Erklärung entsprechend aktualisiert."
 
-#: .\app\templates\app\privacy.html:103
+#: .\app\templates\app\privacy.html:98
 msgid "10. Storage duration and deletion"
 msgstr "10. Speicherdauer und Löschung"
 
-#: .\app\templates\app\privacy.html:105
+#: .\app\templates\app\privacy.html:100
 msgid ""
 "Your data is stored for as long as your account exists. From your account "
 "settings you can permanently delete your account at any time; this removes "
@@ -3748,15 +3742,15 @@ msgstr ""
 "bitte entferne Nexora zusätzlich in den Einstellungen für verbundene Apps "
 "deines Spotify-Kontos."
 
-#: .\app\templates\app\privacy.html:110
+#: .\app\templates\app\privacy.html:105
 msgid "11. Your rights"
 msgstr "11. Deine Rechte"
 
-#: .\app\templates\app\privacy.html:111
+#: .\app\templates\app\privacy.html:106
 msgid "Subject to the legal requirements, you have the right to:"
 msgstr "Vorbehaltlich der gesetzlichen Voraussetzungen hast du das Recht,"
 
-#: .\app\templates\app\privacy.html:113
+#: .\app\templates\app\privacy.html:108
 msgid ""
 "request information about the personal data we process about you (Art. 15 "
 "GDPR);"
@@ -3764,32 +3758,32 @@ msgstr ""
 "Auskunft über die von uns über dich verarbeiteten personenbezogenen Daten zu "
 "verlangen (Art. 15 DSGVO);"
 
-#: .\app\templates\app\privacy.html:114
+#: .\app\templates\app\privacy.html:109
 msgid "request the correction of inaccurate data (Art. 16 GDPR);"
 msgstr "die Berichtigung unrichtiger Daten zu verlangen (Art. 16 DSGVO);"
 
-#: .\app\templates\app\privacy.html:115
+#: .\app\templates\app\privacy.html:110
 msgid "request the erasure of your data (Art. 17 GDPR);"
 msgstr "die Löschung deiner Daten zu verlangen (Art. 17 DSGVO);"
 
-#: .\app\templates\app\privacy.html:116
+#: .\app\templates\app\privacy.html:111
 msgid "request the restriction of processing (Art. 18 GDPR);"
 msgstr "die Einschränkung der Verarbeitung zu verlangen (Art. 18 DSGVO);"
 
-#: .\app\templates\app\privacy.html:117
+#: .\app\templates\app\privacy.html:112
 msgid ""
 "receive your data in a structured, machine-readable format (Art. 20 GDPR);"
 msgstr ""
 "deine Daten in einem strukturierten, maschinenlesbaren Format zu erhalten "
 "(Art. 20 DSGVO);"
 
-#: .\app\templates\app\privacy.html:118
+#: .\app\templates\app\privacy.html:113
 msgid "object to processing based on legitimate interest (Art. 21 GDPR);"
 msgstr ""
 "der Verarbeitung, die auf berechtigtem Interesse beruht, zu widersprechen "
 "(Art. 21 DSGVO);"
 
-#: .\app\templates\app\privacy.html:119
+#: .\app\templates\app\privacy.html:114
 msgid ""
 "withdraw any consent you have given at any time, with effect for the future "
 "(Art. 7(3) GDPR); and"
@@ -3797,18 +3791,18 @@ msgstr ""
 "eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft zu "
 "widerrufen (Art. 7 Abs. 3 DSGVO); sowie"
 
-#: .\app\templates\app\privacy.html:120
+#: .\app\templates\app\privacy.html:115
 msgid ""
 "lodge a complaint with a data protection supervisory authority (Art. 77 "
 "GDPR)."
 msgstr ""
 "dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO)."
 
-#: .\app\templates\app\privacy.html:125
+#: .\app\templates\app\privacy.html:120
 msgid "12. Encryption"
 msgstr "12. Verschlüsselung"
 
-#: .\app\templates\app\privacy.html:127
+#: .\app\templates\app\privacy.html:122
 msgid ""
 "If this site is served over HTTPS, all data transmitted between your browser "
 "and our servers is encrypted in transit."
@@ -3816,11 +3810,11 @@ msgstr ""
 "Sofern diese Seite über HTTPS ausgeliefert wird, werden alle zwischen deinem "
 "Browser und unseren Servern übertragenen Daten verschlüsselt übertragen."
 
-#: .\app\templates\app\privacy.html:132
+#: .\app\templates\app\privacy.html:127
 msgid "13. Changes to this policy"
 msgstr "13. Änderungen dieser Erklärung"
 
-#: .\app\templates\app\privacy.html:134
+#: .\app\templates\app\privacy.html:129
 msgid ""
 "We may update this privacy policy from time to time to reflect changes to "
 "the service or to legal requirements. Please check back occasionally to stay "
@@ -3830,23 +3824,21 @@ msgstr ""
 "Änderungen am Dienst oder an rechtlichen Anforderungen widerzuspiegeln. "
 "Bitte informiere dich gelegentlich erneut."
 
+#: .\app\templates\app\registration\_auth_error_summary.html:4
+msgid "Check your entries"
+msgstr "Überprüfe deine Eingaben"
+
+#: .\app\templates\app\registration\_auth_field.html:5
+msgid "Required"
+msgstr "Pflichtfeld"
+
 #: .\app\templates\app\registration\account_settings.html:5
 #: .\app\templates\app\registration\account_settings.html:15
-#: .\app\templates\app\registration\account_settings.html:24
+#: .\app\templates\app\registration\account_settings.html:23
 msgid "Account settings"
 msgstr "Kontoeinstellungen"
 
-#: .\app\templates\app\registration\account_settings.html:23
-#: .\app\templates\app\registration\login.html:23
-#: .\app\templates\app\registration\password_reset.html:24
-#: .\app\templates\app\registration\password_reset_complete.html:23
-#: .\app\templates\app\registration\password_reset_confirm.html:23
-#: .\app\templates\app\registration\password_reset_done.html:23
-#: .\app\templates\app\registration\signup.html:23
-msgid "Nexora account"
-msgstr "Nexora-Konto"
-
-#: .\app\templates\app\registration\account_settings.html:25
+#: .\app\templates\app\registration\account_settings.html:24
 msgid ""
 "Update your email address, change your password or permanently delete your "
 "account."
@@ -3854,45 +3846,26 @@ msgstr ""
 "Aktualisiere deine E-Mail-Adresse, ändere dein Passwort oder lösche dein "
 "Konto endgültig."
 
-#: .\app\templates\app\registration\account_settings.html:39
+#: .\app\templates\app\registration\account_settings.html:36
 msgid "Used to identify your account. Sign-in still uses your username."
 msgstr ""
 "Dient zur Identifikation deines Kontos. Die Anmeldung erfolgt weiterhin über "
 "deinen Benutzernamen."
 
-#: .\app\templates\app\registration\account_settings.html:45
-#: .\app\templates\app\registration\account_settings.html:80
-#: .\app\templates\app\registration\account_settings.html:132
-#: .\app\templates\app\registration\login.html:49
-#: .\app\templates\app\registration\password_reset.html:35
-#: .\app\templates\app\registration\password_reset_confirm.html:34
-#: .\app\templates\app\registration\signup.html:34
-msgid "Check your entries"
-msgstr "Überprüfe deine Eingaben"
-
-#: .\app\templates\app\registration\account_settings.html:68
+#: .\app\templates\app\registration\account_settings.html:43
 msgid "Save email"
 msgstr "E-Mail speichern"
 
-#: .\app\templates\app\registration\account_settings.html:74
-#: .\app\templates\app\registration\account_settings.html:109
+#: .\app\templates\app\registration\account_settings.html:48
+#: .\app\templates\app\registration\account_settings.html:55
 msgid "Change password"
 msgstr "Passwort ändern"
 
-#: .\app\templates\app\registration\account_settings.html:96
-#: .\app\templates\app\registration\account_settings.html:148
-#: .\app\templates\app\registration\login.html:65
-#: .\app\templates\app\registration\password_reset.html:51
-#: .\app\templates\app\registration\password_reset_confirm.html:50
-#: .\app\templates\app\registration\signup.html:50
-msgid "Required"
-msgstr "Pflichtfeld"
-
-#: .\app\templates\app\registration\account_settings.html:115
+#: .\app\templates\app\registration\account_settings.html:60
 msgid "Delete account"
 msgstr "Konto löschen"
 
-#: .\app\templates\app\registration\account_settings.html:117
+#: .\app\templates\app\registration\account_settings.html:62
 msgid ""
 "This permanently deletes your account together with all overlays, templates, "
 "uploaded assets, saved versions and connected Spotify/Twitch data. This "
@@ -3902,7 +3875,7 @@ msgstr ""
 "hochgeladenen Assets, gespeicherten Versionen und verbundenen Spotify-/"
 "Twitch-Daten. Das kann nicht rückgängig gemacht werden."
 
-#: .\app\templates\app\registration\account_settings.html:120
+#: .\app\templates\app\registration\account_settings.html:65
 msgid ""
 "Twitch access is revoked automatically. Spotify cannot be revoked from here "
 "— remove Nexora from your Spotify account's connected apps as well."
@@ -3911,42 +3884,45 @@ msgstr ""
 "widerrufen werden — entferne Nexora zusätzlich in den verbundenen Apps "
 "deines Spotify-Kontos."
 
-#: .\app\templates\app\registration\account_settings.html:126
+#: .\app\templates\app\registration\account_settings.html:70
 msgid "Delete your account permanently? This cannot be undone."
 msgstr ""
 "Dein Konto endgültig löschen? Das kann nicht rückgängig gemacht werden."
 
-#: .\app\templates\app\registration\account_settings.html:158
+#: .\app\templates\app\registration\account_settings.html:77
 msgid "Delete my account"
 msgstr "Mein Konto endgültig löschen"
 
-#: .\app\templates\app\registration\login.html:25
+#: .\app\templates\app\registration\login.html:9
 msgid "Sign in to manage your private overlay library."
 msgstr "Melde dich an, um deine private Overlay-Bibliothek zu verwalten."
 
-#: .\app\templates\app\registration\login.html:39
+#: .\app\templates\app\registration\login.html:17
 msgid "Sign in with yfserver account"
 msgstr "Mit yfserver-Konto anmelden"
 
-#: .\app\templates\app\registration\login.html:41
+#: .\app\templates\app\registration\login.html:23
+msgid "Emergency sign-in for administrators"
+msgstr "Notfall-Login für Administratoren"
+
+#: .\app\templates\app\registration\login.html:25
 msgid "Or sign in with your Nexora password:"
 msgstr "Oder mit deinem Nexora-Passwort anmelden:"
 
-#: .\app\templates\app\registration\login.html:79
+#: .\app\templates\app\registration\login.html:44
 msgid "Forgot your password?"
 msgstr "Passwort vergessen?"
 
-#: .\app\templates\app\registration\login.html:89
+#: .\app\templates\app\registration\login.html:46
 msgid "No account yet?"
 msgstr "Noch kein Konto?"
 
-#: .\app\templates\app\registration\password_reset.html:5
-#: .\app\templates\app\registration\password_reset.html:16
-#: .\app\templates\app\registration\password_reset.html:25
+#: .\app\templates\app\registration\password_reset.html:4
+#: .\app\templates\app\registration\password_reset.html:6
 msgid "Reset password"
 msgstr "Passwort zurücksetzen"
 
-#: .\app\templates\app\registration\password_reset.html:26
+#: .\app\templates\app\registration\password_reset.html:9
 msgid ""
 "Enter the email address on your account and we will send you a link to set a "
 "new password."
@@ -3954,36 +3930,34 @@ msgstr ""
 "Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, um ein "
 "neues Passwort festzulegen."
 
-#: .\app\templates\app\registration\password_reset.html:61
+#: .\app\templates\app\registration\password_reset.html:20
 msgid "Send reset link"
 msgstr "Reset-Link senden"
 
-#: .\app\templates\app\registration\password_reset.html:66
-#: .\app\templates\app\registration\password_reset_done.html:32
+#: .\app\templates\app\registration\password_reset.html:24
+#: .\app\templates\app\registration\password_reset_done.html:14
 msgid "Back to sign in"
 msgstr "Zurück zur Anmeldung"
 
-#: .\app\templates\app\registration\password_reset_complete.html:5
-#: .\app\templates\app\registration\password_reset_complete.html:15
-#: .\app\templates\app\registration\password_reset_complete.html:24
+#: .\app\templates\app\registration\password_reset_complete.html:4
+#: .\app\templates\app\registration\password_reset_complete.html:6
 msgid "Password reset complete"
 msgstr "Passwort erfolgreich zurückgesetzt"
 
-#: .\app\templates\app\registration\password_reset_complete.html:28
+#: .\app\templates\app\registration\password_reset_complete.html:9
 msgid ""
 "Your password has been changed. You can now sign in with your new password."
 msgstr ""
 "Dein Passwort wurde geändert. Du kannst dich jetzt mit deinem neuen Passwort "
 "anmelden."
 
-#: .\app\templates\app\registration\password_reset_confirm.html:5
-#: .\app\templates\app\registration\password_reset_confirm.html:15
-#: .\app\templates\app\registration\password_reset_confirm.html:24
-#: .\app\templates\app\registration\password_reset_confirm.html:63
+#: .\app\templates\app\registration\password_reset_confirm.html:4
+#: .\app\templates\app\registration\password_reset_confirm.html:6
+#: .\app\templates\app\registration\password_reset_confirm.html:23
 msgid "Set new password"
 msgstr "Neues Passwort festlegen"
 
-#: .\app\templates\app\registration\password_reset_confirm.html:68
+#: .\app\templates\app\registration\password_reset_confirm.html:10
 msgid ""
 "This password reset link is invalid or has already been used. Request a new "
 "one."
@@ -3991,17 +3965,16 @@ msgstr ""
 "Dieser Link zum Zurücksetzen des Passworts ist ungültig oder wurde bereits "
 "verwendet. Fordere einen neuen an."
 
-#: .\app\templates\app\registration\password_reset_confirm.html:71
+#: .\app\templates\app\registration\password_reset_confirm.html:26
 msgid "Request a new link"
 msgstr "Neuen Link anfordern"
 
-#: .\app\templates\app\registration\password_reset_done.html:5
-#: .\app\templates\app\registration\password_reset_done.html:15
-#: .\app\templates\app\registration\password_reset_done.html:24
+#: .\app\templates\app\registration\password_reset_done.html:4
+#: .\app\templates\app\registration\password_reset_done.html:6
 msgid "Check your email"
 msgstr "Überprüfe deine E-Mails"
 
-#: .\app\templates\app\registration\password_reset_done.html:29
+#: .\app\templates\app\registration\password_reset_done.html:9
 msgid ""
 "If an account exists for the email address you entered, a message with a "
 "password reset link is on its way. The link stays valid for a few days."
@@ -4035,7 +4008,7 @@ msgstr "Nexora"
 msgid "Reset your Nexora password"
 msgstr "Nexora-Passwort zurücksetzen"
 
-#: .\app\templates\app\registration\signup.html:25
+#: .\app\templates\app\registration\signup.html:9
 msgid ""
 "Create an account to keep your overlays private and manage them from any "
 "signed-in session."
@@ -4043,7 +4016,7 @@ msgstr ""
 "Erstelle ein Konto, um deine Overlays privat zu halten und sie in jeder "
 "angemeldeten Sitzung zu verwalten."
 
-#: .\app\templates\app\registration\signup.html:72
+#: .\app\templates\app\registration\signup.html:25
 msgid "Already have an account?"
 msgstr "Du hast bereits ein Konto?"
 
@@ -4162,12 +4135,12 @@ msgid "Reset all scores"
 msgstr "Alle Punktzahlen zurücksetzen"
 
 #: .\app\templates\app\score\create.html:227
-#: .\app\templates\app\spotify\create.html:329
+#: .\app\templates\app\spotify\create.html:326
 msgid "OBS link"
 msgstr "OBS-Link"
 
 #: .\app\templates\app\score\create.html:232
-#: .\app\templates\app\spotify\create.html:334
+#: .\app\templates\app\spotify\create.html:331
 #: .\app\templates\app\twitch_goal\create.html:185
 msgid "Copy link"
 msgstr "Link kopieren"
@@ -4177,18 +4150,18 @@ msgid "Recommended source size:"
 msgstr "Empfohlene Quellgröße:"
 
 #: .\app\templates\app\score\create.html:252
-#: .\app\templates\app\spotify\create.html:230
+#: .\app\templates\app\spotify\create.html:227
 #: .\app\templates\app\twitch_goal\create.html:148
 msgid "Selected element"
 msgstr "Ausgewähltes Element"
 
 #: .\app\templates\app\score\create.html:253
-#: .\app\templates\app\spotify\create.html:231
+#: .\app\templates\app\spotify\create.html:228
 msgid "Select an element"
 msgstr "Element auswählen"
 
 #: .\app\templates\app\score\create.html:256
-#: .\app\templates\app\spotify\create.html:234
+#: .\app\templates\app\spotify\create.html:231
 msgid "Click an element in the preview or in the list to edit it."
 msgstr "Klicke ein Element in der Vorschau oder Liste an, um es zu bearbeiten."
 
@@ -4220,7 +4193,7 @@ msgid "Create HUD"
 msgstr "HUD erstellen"
 
 #: .\app\templates\app\score\create.html:310
-#: .\app\templates\app\spotify\create.html:355
+#: .\app\templates\app\spotify\create.html:352
 #: .\app\templates\app\twitch_goal\create.html:191
 msgid "Save changes"
 msgstr "Änderungen speichern"
@@ -4245,17 +4218,17 @@ msgstr "Broadcast-Duell"
 msgid "Broadcast List"
 msgstr "Broadcast-Liste"
 
-#: .\app\templates\app\score\create.html:338
+#: .\app\templates\app\score\create.html:337
 msgid "Grid"
 msgstr "Raster"
 
-#: .\app\templates\app\score\create.html:340
-#: .\app\templates\app\spotify\create.html:385
+#: .\app\templates\app\score\create.html:339
+#: .\app\templates\app\spotify\create.html:381
 msgid "Grid size"
 msgstr "Rastergröße"
 
-#: .\app\templates\app\score\create.html:358
-#: .\app\templates\app\spotify\create.html:400
+#: .\app\templates\app\score\create.html:357
+#: .\app\templates\app\spotify\create.html:396
 msgid "OBS browser source"
 msgstr "OBS-Browser-Quelle"
 
@@ -4301,83 +4274,83 @@ msgstr "Overlay-Hintergrund"
 msgid "Choose the background color and how strongly it should be visible."
 msgstr "Wähle die Hintergrundfarbe und wie stark sie sichtbar sein soll."
 
-#: .\app\templates\app\spotify\create.html:151
+#: .\app\templates\app\spotify\create.html:148
 msgid "Transparent"
 msgstr "Transparent"
 
-#: .\app\templates\app\spotify\create.html:153
+#: .\app\templates\app\spotify\create.html:150
 msgid "Opaque"
 msgstr "Deckend"
 
-#: .\app\templates\app\spotify\create.html:187
+#: .\app\templates\app\spotify\create.html:184
 msgid "Add elements"
 msgstr "Elemente hinzufügen"
 
-#: .\app\templates\app\spotify\create.html:198
-#: .\app\templates\app\spotify\create.html:199
+#: .\app\templates\app\spotify\create.html:195
+#: .\app\templates\app\spotify\create.html:196
 msgid "Album"
 msgstr "Album"
 
-#: .\app\templates\app\spotify\create.html:201
-#: .\app\templates\app\spotify\create.html:202
+#: .\app\templates\app\spotify\create.html:198
+#: .\app\templates\app\spotify\create.html:199
 msgid "Cover"
 msgstr "Cover"
 
-#: .\app\templates\app\spotify\create.html:207
+#: .\app\templates\app\spotify\create.html:204
 msgid "Elapsed time"
 msgstr "Vergangene Zeit"
 
-#: .\app\templates\app\spotify\create.html:208
+#: .\app\templates\app\spotify\create.html:205
 msgid "Elapsed"
 msgstr "Vergangen"
 
-#: .\app\templates\app\spotify\create.html:213
+#: .\app\templates\app\spotify\create.html:210
 msgid "Playback status"
 msgstr "Wiedergabestatus"
 
-#: .\app\templates\app\spotify\create.html:214
+#: .\app\templates\app\spotify\create.html:211
 msgid "Status"
 msgstr "Status"
 
-#: .\app\templates\app\spotify\create.html:216
-#: .\app\templates\app\spotify\create.html:217
+#: .\app\templates\app\spotify\create.html:213
+#: .\app\templates\app\spotify\create.html:214
 msgid "Up next"
 msgstr "Als Nächstes"
 
-#: .\app\templates\app\spotify\create.html:216
+#: .\app\templates\app\spotify\create.html:213
 msgid "Requires reconnecting Spotify to grant access to the queue."
 msgstr ""
 "Erfordert eine erneute Spotify-Verbindung für den Zugriff auf die "
 "Warteschlange."
 
-#: .\app\templates\app\spotify\create.html:222
+#: .\app\templates\app\spotify\create.html:219
 msgid "Elements in the overlay"
 msgstr "Elemente im Overlay"
 
-#: .\app\templates\app\spotify\create.html:277
+#: .\app\templates\app\spotify\create.html:274
 msgid "Remove element"
 msgstr "Element entfernen"
 
-#: .\app\templates\app\spotify\create.html:285
+#: .\app\templates\app\spotify\create.html:282
 #: .\app\templates\app\twitch_goal\create.html:87
 msgid "Live data"
 msgstr "Live-Daten"
 
-#: .\app\templates\app\spotify\create.html:286
+#: .\app\templates\app\spotify\create.html:283
 msgid "Spotify connection"
 msgstr "Spotify-Verbindung"
 
-#: .\app\templates\app\spotify\create.html:289
+#: .\app\templates\app\spotify\create.html:286
 msgid "This Spotify connection is shared by all your Spotify overlays."
 msgstr ""
 "Diese Spotify-Verbindung wird von all deinen Spotify-Overlays gemeinsam "
 "verwendet."
 
-#: .\app\templates\app\spotify\create.html:297
+#: .\app\templates\app\spotify\create.html:294
 msgid "Playback data is available to the overlay."
 msgstr "Wiedergabedaten stehen dem Overlay zur Verfügung."
 
-#: .\app\templates\app\spotify\create.html:298
+#: .\app\templates\app\spotify\create.html:295
 msgid ""
 "Using the 'Up next' element? Reconnect Spotify once to grant it access to "
 "your queue."
@@ -4385,23 +4358,23 @@ msgstr ""
 "Nutzt du das Element „Als Nächstes“? Verbinde Spotify einmal neu, damit es "
 "auf deine Warteschlange zugreifen kann."
 
-#: .\app\templates\app\spotify\create.html:302
+#: .\app\templates\app\spotify\create.html:299
 msgid "Disconnect Spotify"
 msgstr "Spotify trennen"
 
-#: .\app\templates\app\spotify\create.html:309
+#: .\app\templates\app\spotify\create.html:306
 msgid "Connect the Spotify account whose playback should be shown."
 msgstr "Verbinde das Spotify-Konto, dessen Wiedergabe angezeigt werden soll."
 
-#: .\app\templates\app\spotify\create.html:313
+#: .\app\templates\app\spotify\create.html:310
 msgid "Connect with Spotify"
 msgstr "Mit Spotify verbinden"
 
-#: .\app\templates\app\spotify\create.html:317
+#: .\app\templates\app\spotify\create.html:314
 msgid "Spotify credentials are missing"
 msgstr "Spotify-Zugangsdaten fehlen"
 
-#: .\app\templates\app\spotify\create.html:319
+#: .\app\templates\app\spotify\create.html:316
 msgid ""
 "Copy .env.example to .env, add your Spotify app credentials and expose those "
 "variables to Django."
@@ -4409,25 +4382,25 @@ msgstr ""
 "Kopiere .env.example nach .env und trage dort die Zugangsdaten deiner "
 "Spotify-App ein."
 
-#: .\app\templates\app\spotify\create.html:343
+#: .\app\templates\app\spotify\create.html:340
 msgid "Recommended size so the shadow remains fully visible:"
 msgstr "Empfohlene Größe, damit der Schatten vollständig sichtbar bleibt:"
 
-#: .\app\templates\app\spotify\create.html:355
+#: .\app\templates\app\spotify\create.html:352
 #: .\app\templates\app\twitch_goal\create.html:191
 msgid "Create overlay"
 msgstr "Overlay erstellen"
 
-#: .\app\templates\app\spotify\create.html:359
+#: .\app\templates\app\spotify\create.html:356
 #: .\app\templates\app\twitch_goal\create.html:191
 msgid "Delete overlay"
 msgstr "Overlay löschen"
 
-#: .\app\templates\app\spotify\create.html:368
+#: .\app\templates\app\spotify\create.html:365
 msgid "Drag elements into position"
 msgstr "Elemente an die richtige Position ziehen"
 
-#: .\app\templates\app\spotify\create.html:371
+#: .\app\templates\app\spotify\create.html:368
 msgid ""
 "Click and drag elements. Arrow keys move the selected element one pixel; "
 "hold Shift for ten pixels."
@@ -4435,77 +4408,33 @@ msgstr ""
 "Klicke und ziehe Elemente. Die Pfeiltasten verschieben das ausgewählte "
 "Element um einen Pixel, mit Umschalt um zehn Pixel."
 
-#: .\app\templates\app\spotify\create.html:372
+#: .\app\templates\app\spotify\create.html:369
 msgid ""
 "Press Delete to remove the selection. Drag the green handles to resize it."
 msgstr ""
 "Drücke Entf, um die Auswahl zu löschen. Ziehe an den grünen Punkten, um ihre "
 "Größe zu ändern."
 
-#: .\app\templates\app\spotify\create.html:373
+#: .\app\templates\app\spotify\create.html:370
 msgid ""
 "Drag the dashed border around the whole preview to resize the overlay itself."
 msgstr ""
 "Ziehe am gestrichelten Rahmen um die gesamte Vorschau, um das Overlay selbst "
 "in der Größe zu ändern."
 
-#: .\app\templates\app\spotify\create.html:375
+#: .\app\templates\app\spotify\create.html:372
 msgid "Alignment tools"
 msgstr "Ausrichtungswerkzeuge"
 
-#: .\app\templates\app\spotify\create.html:380
-#: .\app\templates\app\twitch_goal\create.html:201
+#: .\app\templates\app\spotify\create.html:376
+#: .\app\templates\app\twitch_goal\create.html:200
 msgid "Snap to grid"
 msgstr "Am Raster ausrichten"
 
-#: .\app\templates\app\spotify\create.html:381
-#: .\app\templates\app\twitch_goal\create.html:202
+#: .\app\templates\app\spotify\create.html:377
+#: .\app\templates\app\twitch_goal\create.html:201
 msgid "Show a grid and align movements to it."
 msgstr "Raster anzeigen und Bewegungen daran ausrichten."
-
-#: .\app\templates\app\spotify\list.html:5
-msgid "Spotify Overlays"
-msgstr "Spotify-Overlays"
-
-#: .\app\templates\app\spotify\list.html:25
-msgid "Now playing, in your own style"
-msgstr "Deine Wiedergabe, in deinem Stil"
-
-#: .\app\templates\app\spotify\list.html:26
-msgid ""
-"Build movable Spotify layouts and use each one as an OBS browser source."
-msgstr ""
-"Erstelle frei verschiebbare Spotify-Layouts und nutze jedes davon als OBS-"
-"Browser-Quelle."
-
-#: .\app\templates\app\spotify\list.html:40
-#: .\app\templates\app\winchallenge\list.html:44
-msgid "Your collection"
-msgstr "Deine Sammlung"
-
-#: .\app\templates\app\spotify\list.html:41
-msgid "Saved Spotify overlays"
-msgstr "Gespeicherte Spotify-Overlays"
-
-#: .\app\templates\app\spotify\list.html:66
-msgid "Open"
-msgstr "Offen"
-
-#: .\app\templates\app\spotify\list.html:101
-#: .\app\templates\app\winchallenge\list.html:151
-msgid "No overlays yet"
-msgstr "Noch keine Overlays"
-
-#: .\app\templates\app\spotify\list.html:102
-msgid "Create your first Spotify overlay"
-msgstr "Erstelle dein erstes Spotify-Overlay"
-
-#: .\app\templates\app\spotify\list.html:103
-msgid ""
-"Start with a polished layout, then move, resize or remove every element."
-msgstr ""
-"Starte mit einem fertigen Layout und verschiebe, skaliere oder entferne "
-"anschließend jedes Element."
 
 #: .\app\templates\app\timer\create.html:46
 msgid "Create a stream timer"
@@ -4845,228 +4774,176 @@ msgstr "Responsive Vorschau"
 msgid "Drag and resize elements"
 msgstr "Elemente verschieben und skalieren"
 
-#: .\app\templates\app\twitch_goal\create.html:206
+#: .\app\templates\app\twitch_goal\create.html:205
 msgid "Preview data"
 msgstr "Vorschaudaten"
 
-#: .\app\templates\app\twitch_goal\create.html:207
+#: .\app\templates\app\twitch_goal\create.html:206
 msgid "Sample data"
 msgstr "Beispieldaten"
 
-#: .\app\templates\app\twitch_goal\create.html:208
+#: .\app\templates\app\twitch_goal\create.html:207
 msgid "Live Twitch data"
 msgstr "Live-Twitch-Daten"
 
-#: .\app\templates\app\winchallenge\create.html:36
-#: .\app\templates\app\winchallenge\manage.html:36
-msgid "Increase value"
-msgstr "Wert erhöhen"
-
-#: .\app\templates\app\winchallenge\create.html:37
-#: .\app\templates\app\winchallenge\manage.html:37
-msgid "Decrease value"
-msgstr "Wert verringern"
-
-#: .\app\templates\app\winchallenge\create.html:40
+#: .\app\templates\app\winchallenge\create.html:38
 msgid "New overlay"
 msgstr "Neues Overlay"
 
-#: .\app\templates\app\winchallenge\create.html:41
+#: .\app\templates\app\winchallenge\create.html:39
 msgid "Create a Win Challenge"
 msgstr "Win Challenge erstellen"
 
-#: .\app\templates\app\winchallenge\create.html:42
+#: .\app\templates\app\winchallenge\create.html:40
 msgid ""
 "Set a goal, choose a starter design and adjust the preview before saving."
 msgstr ""
 "Lege ein Ziel fest, wähle ein Startdesign und passe die Vorschau vor dem "
 "Speichern an."
 
-#: .\app\templates\app\winchallenge\create.html:80
+#: .\app\templates\app\winchallenge\create.html:78
 msgid "General settings"
 msgstr "Allgemeine Einstellungen"
 
-#: .\app\templates\app\winchallenge\create.html:81
+#: .\app\templates\app\winchallenge\create.html:79
 msgid "Challenge"
 msgstr "Challenge"
 
-#: .\app\templates\app\winchallenge\create.html:88
+#: .\app\templates\app\winchallenge\create.html:86
 msgid "Optional: default Winchallenge"
 msgstr "Optional: Standard Winchallenge"
 
-#: .\app\templates\app\winchallenge\create.html:100
+#: .\app\templates\app\winchallenge\create.html:98
 msgid "Customize the overlay"
 msgstr "Overlay anpassen"
 
-#: .\app\templates\app\winchallenge\create.html:106
+#: .\app\templates\app\winchallenge\create.html:104
 msgid "Quick presets"
 msgstr "Schnellvorlagen"
 
-#: .\app\templates\app\winchallenge\create.html:116
+#: .\app\templates\app\winchallenge\create.html:114
 msgid "Clean and compact"
 msgstr "Kompakt und klar"
 
-#: .\app\templates\app\winchallenge\create.html:125
+#: .\app\templates\app\winchallenge\create.html:123
 msgid "Soft depth"
 msgstr "Sanfte Tiefe"
 
-#: .\app\templates\app\winchallenge\create.html:134
+#: .\app\templates\app\winchallenge\create.html:132
 msgid "Bright accents"
 msgstr "Leuchtende Akzente"
 
-#: .\app\templates\app\winchallenge\create.html:148
+#: .\app\templates\app\winchallenge\create.html:146
 msgid "Colors"
 msgstr "Farben"
 
-#: .\app\templates\app\winchallenge\create.html:257
+#: .\app\templates\app\winchallenge\create.html:255
 msgid "Typography"
 msgstr "Typografie"
 
-#: .\app\templates\app\winchallenge\create.html:296
+#: .\app\templates\app\winchallenge\create.html:294
 msgid "Options"
 msgstr "Optionen"
 
-#: .\app\templates\app\winchallenge\create.html:328
+#: .\app\templates\app\winchallenge\create.html:326
 msgid "Texts"
 msgstr "Texte"
 
-#: .\app\templates\app\winchallenge\create.html:366
+#: .\app\templates\app\winchallenge\create.html:364
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: .\app\templates\app\winchallenge\create.html:367
+#: .\app\templates\app\winchallenge\create.html:365
 msgid "Save Win Challenge"
 msgstr "Win Challenge speichern"
 
-#: .\app\templates\app\winchallenge\list.html:24
-msgid "Win Challenge overlays"
-msgstr "Win-Challenge-Overlays"
-
-#: .\app\templates\app\winchallenge\list.html:25
-msgid "Manage your win counters"
-msgstr "Verwalte deine Win-Zähler"
-
-#: .\app\templates\app\winchallenge\list.html:27
-msgid ""
-"Create browser-source overlays for OBS, track wins per game and keep the "
-"public overlay updated automatically."
-msgstr ""
-"Erstelle Browser-Source-Overlays für OBS, tracke Wins pro Spiel und halte "
-"das öffentliche Overlay automatisch aktuell."
-
-#: .\app\templates\app\winchallenge\list.html:45
-msgid "Saved Win Challenges"
-msgstr "Gespeicherte Win Challenges"
-
-#: .\app\templates\app\winchallenge\list.html:65
-#: .\app\templates\app\winchallenge\manage.html:62
-msgid "Overlay"
-msgstr "Overlay"
-
-#: .\app\templates\app\winchallenge\list.html:90
-msgid "Edit Design"
-msgstr "Design bearbeiten"
-
-#: .\app\templates\app\winchallenge\list.html:93
-msgid "Open Preview"
-msgstr "Vorschau öffnen"
-
-#: .\app\templates\app\winchallenge\list.html:152
-#: .\app\templates\app\winchallenge\list.html:155
-msgid "Create your first Win Challenge"
-msgstr "Erstelle deine erste Win Challenge"
-
-#: .\app\templates\app\winchallenge\list.html:153
-msgid ""
-"Start with a design preset, add games later and copy the generated OBS "
-"browser-source link."
-msgstr ""
-"Starte mit einer Design-Vorlage, füge später Spiele hinzu und kopiere den "
-"generierten OBS-Browser-Source-Link."
-
-#: .\app\templates\app\winchallenge\manage.html:61
+#: .\app\templates\app\winchallenge\manage.html:59
 msgid "Win Challenge sections"
 msgstr "Win-Challenge-Bereiche"
 
-#: .\app\templates\app\winchallenge\manage.html:72
-#: .\app\templates\app\winchallenge\manage.html:73
+#: .\app\templates\app\winchallenge\manage.html:60
+msgid "Overlay"
+msgstr "Overlay"
+
+#: .\app\templates\app\winchallenge\manage.html:70
+#: .\app\templates\app\winchallenge\manage.html:71
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: .\app\templates\app\winchallenge\manage.html:114
+#: .\app\templates\app\winchallenge\manage.html:112
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
-#: .\app\templates\app\winchallenge\manage.html:121
+#: .\app\templates\app\winchallenge\manage.html:119
 msgid "Manage games"
 msgstr "Spiele verwalten"
 
-#: .\app\templates\app\winchallenge\manage.html:143
+#: .\app\templates\app\winchallenge\manage.html:141
 msgid "Add game"
 msgstr "Spiel hinzufügen"
 
-#: .\app\templates\app\winchallenge\manage.html:150
-#: .\app\templates\app\winchallenge\manage.html:247
+#: .\app\templates\app\winchallenge\manage.html:148
+#: .\app\templates\app\winchallenge\manage.html:245
 msgid "No games added yet."
 msgstr "Noch keine Spiele hinzugefügt."
 
-#: .\app\templates\app\winchallenge\manage.html:154
-#: .\app\templates\app\winchallenge\manage.html:209
-#: .\app\templates\app\winchallenge\manage.html:210
+#: .\app\templates\app\winchallenge\manage.html:152
+#: .\app\templates\app\winchallenge\manage.html:207
+#: .\app\templates\app\winchallenge\manage.html:208
 msgid "Increase wins"
 msgstr "Wins erhöhen"
 
-#: .\app\templates\app\winchallenge\manage.html:155
-#: .\app\templates\app\winchallenge\manage.html:197
-#: .\app\templates\app\winchallenge\manage.html:198
+#: .\app\templates\app\winchallenge\manage.html:153
+#: .\app\templates\app\winchallenge\manage.html:195
+#: .\app\templates\app\winchallenge\manage.html:196
 msgid "Decrease wins"
 msgstr "Wins verringern"
 
-#: .\app\templates\app\winchallenge\manage.html:156
-#: .\app\templates\app\winchallenge\manage.html:221
-#: .\app\templates\app\winchallenge\manage.html:222
+#: .\app\templates\app\winchallenge\manage.html:154
+#: .\app\templates\app\winchallenge\manage.html:219
+#: .\app\templates\app\winchallenge\manage.html:220
 msgid "Edit game"
 msgstr "Spiel bearbeiten"
 
-#: .\app\templates\app\winchallenge\manage.html:157
-#: .\app\templates\app\winchallenge\manage.html:233
-#: .\app\templates\app\winchallenge\manage.html:234
+#: .\app\templates\app\winchallenge\manage.html:155
+#: .\app\templates\app\winchallenge\manage.html:231
+#: .\app\templates\app\winchallenge\manage.html:232
 msgid "Delete game"
 msgstr "Spiel löschen"
 
-#: .\app\templates\app\winchallenge\manage.html:158
+#: .\app\templates\app\winchallenge\manage.html:156
 msgid "Rename game"
 msgstr "Spiel umbenennen"
 
-#: .\app\templates\app\winchallenge\manage.html:161
+#: .\app\templates\app\winchallenge\manage.html:159
 msgid "Delete this game?"
 msgstr "Dieses Spiel löschen?"
 
-#: .\app\templates\app\winchallenge\manage.html:163
+#: .\app\templates\app\winchallenge\manage.html:161
 msgid "of"
 msgstr "von"
 
-#: .\app\templates\app\winchallenge\manage.html:255
+#: .\app\templates\app\winchallenge\manage.html:253
 msgid "Edit overlay design"
 msgstr "Overlay-Design bearbeiten"
 
-#: .\app\templates\app\winchallenge\manage.html:451
+#: .\app\templates\app\winchallenge\manage.html:449
 msgid "Save design"
 msgstr "Design speichern"
 
-#: .\app\templates\app\winchallenge\manage.html:479
+#: .\app\templates\app\winchallenge\manage.html:477
 msgid "Add a new browser source in OBS"
 msgstr "Füge in OBS eine neue Browser-Quelle hinzu"
 
-#: .\app\templates\app\winchallenge\manage.html:480
+#: .\app\templates\app\winchallenge\manage.html:478
 msgid "Paste the generated URL"
 msgstr "Füge die generierte URL ein"
 
-#: .\app\templates\app\winchallenge\manage.html:481
+#: .\app\templates\app\winchallenge\manage.html:479
 msgid "Set a suitable width and height"
 msgstr "Lege eine passende Breite und Höhe fest"
 
-#: .\app\templates\app\winchallenge\manage.html:482
+#: .\app\templates\app\winchallenge\manage.html:480
 msgid "Enable refresh when the scene becomes active if desired"
 msgstr "Aktiviere bei Bedarf das Aktualisieren, wenn die Szene aktiv wird"
 
@@ -5210,11 +5087,12 @@ msgid "Stream Deck links renewed. Update your buttons with the new URLs."
 msgstr ""
 "Stream-Deck-Links erneuert. Aktualisiere deine Buttons mit den neuen URLs."
 
-#: .\app\views\oidc.py:36
+#: .\app\views\oidc.py:43
 msgid "The sign-in could not be verified. Please try again."
-msgstr "Die Anmeldung konnte nicht verifiziert werden. Bitte versuche es erneut."
+msgstr ""
+"Die Anmeldung konnte nicht verifiziert werden. Bitte versuche es erneut."
 
-#: .\app\views\oidc.py:40
+#: .\app\views\oidc.py:47
 msgid "The sign-in was cancelled."
 msgstr "Die Anmeldung wurde abgebrochen."
 
@@ -5501,35 +5379,166 @@ msgstr "Ungültige Win-Änderung."
 msgid "Game name is required."
 msgstr "Der Spielname ist erforderlich."
 
-#~ msgid "Overlay overview"
-#~ msgstr "Overlay-Übersicht"
+msgid "Apply"
+msgstr "Anwenden"
 
-#~ msgid "All overlays"
-#~ msgstr "Alle Overlays"
+msgid "Switch to dark theme"
+msgstr "Zum dunklen Design wechseln"
 
-#~ msgid "Snap 10 px"
-#~ msgstr "10-Pixel-Raster"
+msgid "Switch to light theme"
+msgstr "Zum hellen Design wechseln"
 
-#~ msgid "Spotify disconnected."
-#~ msgstr "Spotify wurde getrennt."
+msgid ""
+"This page currently contains placeholder information. Replace every "
+"bracketed placeholder below with real details before this site is published."
+msgstr ""
+"Diese Seite enthält aktuell Platzhalter-Angaben. Ersetze alle eckigen "
+"Klammern unten durch echte Angaben, bevor diese Seite veröffentlicht wird."
 
-#~ msgid "All Spotify overlays"
-#~ msgstr "Alle Spotify-Overlays"
+msgid "Full name"
+msgstr "Vollständiger Name"
 
-#~ msgid "Learn more"
-#~ msgstr "Mehr erfahren"
+msgid "Street and house number"
+msgstr "Straße und Hausnummer"
 
-msgid "Please sign in with your yfserver account."
-msgstr "Bitte melde dich mit deinem yfserver-Konto an."
+msgid "Postal code and city"
+msgstr "PLZ und Ort"
 
-msgid "Emergency sign-in for administrators"
-msgstr "Notfall-Login für Administratoren"
+msgid "Country"
+msgstr "Land"
 
-msgid "All apps"
-msgstr "Alle Apps"
+msgid "email address"
+msgstr "E-Mail-Adresse"
 
-msgid "part of"
-msgstr "Teil von"
+msgid "Phone (optional)"
+msgstr "Telefon (optional)"
+
+msgid "phone number"
+msgstr "Telefonnummer"
+
+msgid "This site is hosted by"
+msgstr "Diese Seite wird gehostet von"
+
+msgid "name of the hosting provider"
+msgstr "Name des Hosting-Anbieters"
+
+msgid ", an EU-based hosting provider."
+msgstr ", einem Hosting-Anbieter mit Sitz in der EU."
+
+msgid ""
+"The hosting provider's web server automatically records access data for "
+"every page request in log files, including the requesting IP address, date "
+"and time, the requested page, the amount of data transferred, and the "
+"browser's user agent. This data is processed to operate the site reliably "
+"and securely (Art. 6(1)(f) GDPR) and is not merged with other data sources."
+msgstr ""
+"Der Webserver des Hosting-Anbieters erfasst bei jedem Seitenaufruf "
+"automatisch Zugriffsdaten in Logdateien, darunter die anfragende IP-Adresse, "
+"Datum und Uhrzeit, die aufgerufene Seite, die übertragene Datenmenge und den "
+"User-Agent des Browsers. Diese Daten werden verarbeitet, um den Betrieb der "
+"Seite zuverlässig und sicher zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO), "
+"und werden nicht mit anderen Datenquellen zusammengeführt."
+
+msgid "8. No analytics or tracking"
+msgstr "8. Keine Analyse- oder Tracking-Tools"
+
+msgid ""
+"Nexora does not use any analytics, advertising or third-party tracking tools."
+msgstr ""
+"Nexora verwendet keine Analyse-, Werbe- oder Tracking-Tools von "
+"Drittanbietern."
+
+msgid "Nexora account"
+msgstr "Nexora-Konto"
+
+msgid "Spotify Overlays"
+msgstr "Spotify-Overlays"
+
+msgid "Now playing, in your own style"
+msgstr "Deine Wiedergabe, in deinem Stil"
+
+msgid ""
+"Build movable Spotify layouts and use each one as an OBS browser source."
+msgstr ""
+"Erstelle frei verschiebbare Spotify-Layouts und nutze jedes davon als OBS-"
+"Browser-Quelle."
+
+msgid "Your collection"
+msgstr "Deine Sammlung"
+
+msgid "Saved Spotify overlays"
+msgstr "Gespeicherte Spotify-Overlays"
+
+msgid "Open"
+msgstr "Offen"
+
+msgid "No overlays yet"
+msgstr "Noch keine Overlays"
+
+msgid "Create your first Spotify overlay"
+msgstr "Erstelle dein erstes Spotify-Overlay"
+
+msgid ""
+"Start with a polished layout, then move, resize or remove every element."
+msgstr ""
+"Starte mit einem fertigen Layout und verschiebe, skaliere oder entferne "
+"anschließend jedes Element."
+
+msgid "Increase value"
+msgstr "Wert erhöhen"
+
+msgid "Decrease value"
+msgstr "Wert verringern"
+
+msgid "Win Challenge overlays"
+msgstr "Win-Challenge-Overlays"
+
+msgid "Manage your win counters"
+msgstr "Verwalte deine Win-Zähler"
+
+msgid ""
+"Create browser-source overlays for OBS, track wins per game and keep the "
+"public overlay updated automatically."
+msgstr ""
+"Erstelle Browser-Source-Overlays für OBS, tracke Wins pro Spiel und halte "
+"das öffentliche Overlay automatisch aktuell."
+
+msgid "Saved Win Challenges"
+msgstr "Gespeicherte Win Challenges"
+
+msgid "Edit Design"
+msgstr "Design bearbeiten"
+
+msgid "Open Preview"
+msgstr "Vorschau öffnen"
+
+msgid "Create your first Win Challenge"
+msgstr "Erstelle deine erste Win Challenge"
+
+msgid ""
+"Start with a design preset, add games later and copy the generated OBS "
+"browser-source link."
+msgstr ""
+"Starte mit einer Design-Vorlage, füge später Spiele hinzu und kopiere den "
+"generierten OBS-Browser-Source-Link."
+
+msgid "Overlay overview"
+msgstr "Overlay-Übersicht"
+
+msgid "All overlays"
+msgstr "Alle Overlays"
+
+msgid "Snap 10 px"
+msgstr "10-Pixel-Raster"
+
+msgid "Spotify disconnected."
+msgstr "Spotify wurde getrennt."
+
+msgid "All Spotify overlays"
+msgstr "Alle Spotify-Overlays"
+
+msgid "Learn more"
+msgstr "Mehr erfahren"
 
 msgid "Color mode"
 msgstr "Farbmodus"

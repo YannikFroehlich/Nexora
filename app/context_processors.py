@@ -34,7 +34,12 @@ def nav_section(url_name):
 def app_metadata(request):
     current_url = getattr(request.resolver_match, "url_name", None)
 
+    # Google learns only the URL name. Not on the account page, where passwords are entered.
+    analytics = current_url and current_url != "account_settings"
+
     return {
+        "ANALYTICS_ID": settings.GOOGLE_ANALYTICS_ID if analytics else "",
+        "ANALYTICS_PAGE": f"/{current_url}",
         "APP_VERSION": settings.APP_VERSION,
         "CANONICAL_URL": request.build_absolute_uri(request.path),
         "IS_PUBLIC_INDEXABLE": current_url in PUBLIC_INDEXABLE_URLS,

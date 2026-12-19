@@ -264,6 +264,22 @@ class LegalPagesTests(TestCase):
         self.assertContains(response, "sessionid")
         self.assertContains(response, "csrftoken")
 
+    def test_legal_pages_have_no_placeholders(self):
+        for name in ("imprint", "privacy_policy"):
+            self.assertNotContains(self.client.get(reverse(name)), "placeholder")
+
+    def test_analytics_sends_only_the_page_name_and_skips_account_and_overlays(self):
+        user = get_user_model().objects.create_user("analytics-user", password="test-password")
+        self.client.force_login(user)
+        overlay = TimerOverlay.objects.create(owner=user, name="Secret title")
+
+        page = self.client.get(reverse("timer_manage", args=[overlay.pk]))
+        self.assertContains(page, 'data-path="/timer_manage"')
+        self.assertNotContains(self.client.get(reverse("account_settings")), "yf-analytics.js")
+        public = self.client.get(reverse("timer_overlay", args=[overlay.public_token]))
+        self.assertEqual(public.status_code, 200)
+        self.assertNotContains(public, "yf-analytics.js")
+
 
 class DemoViewTests(TestCase):
     def test_demo_is_public_and_contains_every_interactive_preview(self):
