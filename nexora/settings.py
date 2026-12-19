@@ -291,6 +291,10 @@ LOGOUT_REDIRECT_URL = "home"
 
 SIGNUP_ENABLED = _environment_bool("DJANGO_SIGNUP_ENABLED", default=True)
 # Appended to every page title, e.g. "-dev" on the dev instance ("Nexora-dev").
+# Google Analytics, loaded by yfserver/yf-analytics.js only after consent and only on nexora.yfserver.de.
+# Shared by the yfserver.de sites and public.
+GOOGLE_ANALYTICS_ID = "G-JMYPMJ56SB"
+
 TITLE_SUFFIX = os.environ.get("NEXORA_TITLE_SUFFIX", "").strip()
 
 LOGIN_RATE_LIMIT_ATTEMPTS = _environment_non_negative_int(

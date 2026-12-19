@@ -156,6 +156,7 @@
                 <a href="{% url 'about' %}">{% translate "About" %}</a>
                 <a href="{% url 'imprint' %}">{% translate "Legal notice" %}</a>
                 <a href="{% url 'privacy_policy' %}">{% translate "Privacy policy" %}</a>
+                {% if ANALYTICS_ID %}<button type="button" data-yf-consent>{% translate "Cookie settings" %}</button>{% endif %}
             </nav>
 
             <p>{% translate "Version" %} {{ APP_VERSION }}</p>
@@ -165,6 +166,8 @@
     <div class="sr-only" id="site-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script src="{% static 'js/base.js' %}"></script>
+    {# Google Analytics, only after consent. The public overlay pages for OBS do not extend this template. #}
+    {% if ANALYTICS_ID %}<script src="{% static 'yfserver/yf-analytics.js' %}" data-id="{{ ANALYTICS_ID }}" data-privacy="{% url 'privacy_policy' %}" data-path="{{ ANALYTICS_PAGE }}" defer></script>{% endif %}
     {% block extra_js %}{% endblock %}
 </body>
 </html>

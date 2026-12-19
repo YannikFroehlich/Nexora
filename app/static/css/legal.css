@@ -1,19 +1,6 @@
 /* Legal notice and privacy policy: .yf-wrap.is-narrow + .yf-head + .yf-prose from yfserver.css */
 
-.legal-notice {
-    margin-bottom: 36px;
-}
-
-.legal-notice p {
-    margin: 0;
-}
-
 /* The sections wrap their heading, so .yf-prose's first-child rule does not reach the first one */
 .legal-section:first-child h2 {
     margin-top: 0;
-}
-
-.legal-placeholder {
-    color: var(--yf-text);
-    font-weight: 600;
 }

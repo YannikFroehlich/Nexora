@@ -24,40 +24,32 @@
             <p class="yf-sub">{% translate "An overview of what data Nexora processes, why, and what rights you have over it." %}</p>
         </div>
 
-        <div class="legal-notice yf-notice is-warn" role="note">
-            <p>
-                {% translate "This page currently contains placeholder information. Replace every bracketed placeholder below with real details before this site is published." %}
-            </p>
-        </div>
-
         <div class="yf-prose">
             <div class="legal-section">
                 <h2>{% translate "1. Controller" %}</h2>
                 <p>
                     {% translate "The controller responsible for data processing on this site within the meaning of the GDPR is:" %}
                 </p>
-                <p><span class="legal-placeholder">[{% translate "Full name" %}]</span></p>
-                <p><span class="legal-placeholder">[{% translate "Street and house number" %}]</span>, <span class="legal-placeholder">[{% translate "Postal code and city" %}]</span>, <span class="legal-placeholder">[{% translate "Country" %}]</span></p>
-                <p>{% translate "Email" %}: <span class="legal-placeholder">[{% translate "email address" %}]</span></p>
+                <p>Yannik Fröhlich</p>
+                <p>{% translate "The postal address is in the" %} <a href="https://yfserver.de/impressum/">{% translate "legal notice of yfserver.de" %}</a>.</p>
+                <p>{% translate "Email" %}: <a href="mailto:kontakt@yfserver.de">kontakt@yfserver.de</a></p>
             </div>
 
             <div class="legal-section">
                 <h2>{% translate "2. Hosting and server log files" %}</h2>
-                <p>
-                    {% translate "This site is hosted by" %} <span class="legal-placeholder">[{% translate "name of the hosting provider" %}]</span>{% translate ", an EU-based hosting provider." %}
-                </p>
-                <p>
-                    {% translate "The hosting provider's web server automatically records access data for every page request in log files, including the requesting IP address, date and time, the requested page, the amount of data transferred, and the browser's user agent. This data is processed to operate the site reliably and securely (Art. 6(1)(f) GDPR) and is not merged with other data sources." %}
-                </p>
+                <p>{% translate "Nexora runs on my own server in Germany. Requests go through Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). This processes data that is technically necessary: IP address, time, requested address, browser and operating system. My server writes this data to logs that are limited in size and continuously overwritten." %}</p>
+                <p>{% translate "The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in secure and stable operation. Cloudflare processes the data on my behalf (Art. 28 GDPR). Data may be transferred to the USA. Cloudflare is certified under the EU-US Data Privacy Framework (Art. 45 GDPR) and falls back on the EU standard contractual clauses (Art. 46 GDPR)." %} <a href="https://www.cloudflare.com/privacypolicy/">{% translate "Cloudflare's privacy policy" %}</a></p>
             </div>
 
             <div class="legal-section">
                 <h2>{% translate "3. Cookies" %}</h2>
-                <p>{% translate "Nexora only uses technically necessary cookies. No analytics, advertising or tracking cookies are set." %}</p>
+                <p>{% translate "Nexora sets the following technically necessary cookies. Analytics cookies are only set with your consent (see section 8)." %}</p>
                 <ul>
                     <li>{% translate "sessionid – keeps you signed in; expires after about two weeks of inactivity." %}</li>
                     <li>{% translate "csrftoken – protects forms against cross-site request forgery; a standard security cookie." %}</li>
                     <li>{% translate "django_language – remembers your chosen interface language for the current browser session." %}</li>
+                    <li>{% translate "yf-consent – remembers your answer to the statistics question for 180 days." %}</li>
+                    <li>{% translate "cf_clearance – set by Cloudflare to protect against automated access." %}</li>
                 </ul>
             </div>
 
@@ -90,8 +82,11 @@
             </div>
 
             <div class="legal-section">
-                <h2>{% translate "8. No analytics or tracking" %}</h2>
-                <p>{% translate "Nexora does not use any analytics, advertising or third-party tracking tools." %}</p>
+                <h2>{% translate "8. Google Analytics (with consent only)" %}</h2>
+                <p>{% translate "Only with your consent, Nexora uses Google Analytics by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Nothing is loaded from Google Analytics before that. It shows me which areas are used how often, so I can improve Nexora. It is never loaded in the overlays for OBS, on the sign-in pages or in the account settings." %}</p>
+                <p>{% translate "The data processed is: the general name of the area you open, time and duration, browser, device and language, and your approximate location. Google derives the location from your IP address but, according to Google, does not store the address. Google sets the cookies “_ga” and “_ga_…” with a random identifier; they expire after 180 days. Advertising features are turned off. Google deletes usage data after 2 months." %}</p>
+                <p>{% translate "Google processes the data on my behalf. Data may reach Google LLC in the USA, which is certified under the EU-US Data Privacy Framework (Art. 45 GDPR)." %} <a href="https://policies.google.com/privacy">{% translate "Google's privacy policy" %}</a></p>
+                <p>{% translate "The legal basis is your consent under section 25(1) TDDDG and Art. 6(1)(a) GDPR. It is voluntary and applies to all yfserver.de sites that show this notice. You can withdraw it at any time for the future: open “Cookie settings” in the footer and choose “Decline”. This deletes the Google Analytics cookies." %}</p>
             </div>
 
             <div class="legal-section">
