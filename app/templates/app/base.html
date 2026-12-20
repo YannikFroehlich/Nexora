@@ -3,7 +3,7 @@
 {% get_current_language as CURRENT_LANGUAGE %}
 
 <!DOCTYPE html>
-<html lang="{{ CURRENT_LANGUAGE }}">
+<html lang="{{ CURRENT_LANGUAGE }}"{% if TITLE_SUFFIX %} data-yf-env="dev"{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,11 +28,11 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon"
           type="image/svg+xml"
-          href="{% static 'imgs/icons/nexora_mark.svg' %}">
+          href="{% static ICON_DIR|add:'/nexora_mark.svg' %}">
     <link rel="icon"
           type="image/png"
-          href="{% static 'imgs/icons/nexora_icon.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'imgs/icons/nexora_icon.png' %}">
+          href="{% static ICON_DIR|add:'/nexora_icon.png' %}">
+    <link rel="apple-touch-icon" href="{% static ICON_DIR|add:'/nexora_icon.png' %}">
 
 
     {# Shared yfserver design system (static/yfserver/, source: yfserver-infra/design). In <head> without defer: no flash in the wrong color mode. #}

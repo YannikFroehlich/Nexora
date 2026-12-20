@@ -42,6 +42,7 @@ def app_metadata(request):
         "ANALYTICS_PAGE": f"/{current_url}",
         "APP_VERSION": settings.APP_VERSION,
         "CANONICAL_URL": request.build_absolute_uri(request.path),
+        "ICON_DIR": settings.ICON_DIR,
         "IS_PUBLIC_INDEXABLE": current_url in PUBLIC_INDEXABLE_URLS,
         "NAV_SECTION": nav_section(current_url),
         "OIDC_ENABLED": oidc.is_configured(),
