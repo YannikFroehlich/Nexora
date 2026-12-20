@@ -5913,6 +5913,21 @@ class TitleSuffixTests(TestCase):
 
         self.assertContains(response, " Nexora-dev</title>")
 
+    def test_dev_instance_uses_the_icons_with_the_dev_badge(self):
+        response = self.client.get(reverse("login"))
+        self.assertNotContains(response, "data-yf-env")
+        self.assertNotContains(response, "icons/dev/")
+
+        with self.settings(TITLE_SUFFIX="-dev", ICON_DIR="imgs/icons/dev"):
+            response = self.client.get(reverse("login"))
+            favicon = self.client.get("/favicon.ico")
+
+        self.assertContains(response, 'data-yf-env="dev"')
+        self.assertContains(response, "imgs/icons/dev/nexora_icon")
+        self.assertContains(response, "imgs/icons/dev/nexora_mark")
+        dev_ico = Path(settings.BASE_DIR, "app", "static", "imgs", "icons", "dev", "favicon.ico")
+        self.assertEqual(favicon.content, dev_ico.read_bytes())
+
     def test_title_blocks_have_no_surrounding_whitespace(self):
         # The suffix is appended right after the block, so a trailing newline would show up
         # as "Nexora -dev" in the tab.

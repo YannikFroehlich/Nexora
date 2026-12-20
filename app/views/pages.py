@@ -46,7 +46,7 @@ _SITE_ICONS = {
 def site_icon(request):
     # Browsers and start pages probe root icon paths directly; serve bytes with 200 OK instead of a 302 redirect.
     filename, content_type = _SITE_ICONS.get(request.path, ("nexora_icon.png", "image/png"))
-    icon_path = Path(settings.BASE_DIR) / "app" / "static" / "imgs" / "icons" / filename
+    icon_path = Path(settings.BASE_DIR) / "app" / "static" / settings.ICON_DIR / filename
     response = HttpResponse(icon_path.read_bytes(), content_type=content_type)
     response["Cache-Control"] = "public, max-age=86400"
     response["Access-Control-Allow-Origin"] = "*"
