@@ -341,7 +341,7 @@
   };
 
   const initDatePickers = (root = document) => {
-    root.querySelectorAll('input.yf-input[type="date"]:not([data-yf-native])').forEach((input) => {
+    selectSelfAndAll(root, 'input.yf-input[type="date"]:not([data-yf-native])').forEach((input) => {
       if (input.dataset.yfDateBound === 'true') return;
       input.dataset.yfDateBound = 'true';
 
@@ -881,7 +881,7 @@
   };
 
   const initTimePickers = (root = document) => {
-    root.querySelectorAll('input.yf-input[type="time"]:not([data-yf-native])').forEach((input) => {
+    selectSelfAndAll(root, 'input.yf-input[type="time"]:not([data-yf-native])').forEach((input) => {
       if (input.dataset.yfTimeBound === 'true') return;
       input.dataset.yfTimeBound = 'true';
 
@@ -921,13 +921,13 @@
   };
 
   const initFloatingLabels = (root = document) => {
-    root.querySelectorAll('.yf-field :is(input, textarea):not([placeholder])').forEach((el) => {
+    selectSelfAndAll(root, '.yf-field :is(input, textarea):not([placeholder])').forEach((el) => {
       el.placeholder = ' ';
     });
   };
 
   const initAutoResize = (root = document) => {
-    root.querySelectorAll('textarea[data-yf-autoresize]').forEach((textarea) => {
+    selectSelfAndAll(root, 'textarea[data-yf-autoresize]').forEach((textarea) => {
       if (textarea.dataset.yfAutoresizeBound === 'true') return;
       textarea.dataset.yfAutoresizeBound = 'true';
       const resize = () => {
@@ -940,7 +940,7 @@
   };
 
   const initRanges = (root = document) => {
-    root.querySelectorAll('input.yf-range[type="range"]').forEach((range) => {
+    selectSelfAndAll(root, 'input.yf-range[type="range"]').forEach((range) => {
       const sync = () => {
         const min = range.min === '' ? 0 : Number(range.min);
         const max = range.max === '' ? 100 : Number(range.max);
@@ -2713,10 +2713,30 @@
     initSelects(root);
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initComponents());
-  } else {
+  // Auto-Init (YFCOMP-4): Felder, die Skripte oder SPA-Frameworks später einfügen, werden ebenfalls
+  // ausgerüstet, ohne dass die App nach jedem Rendern init() aufrufen muss. Jede init*-Funktion
+  // überspringt bereits Ausgerüstetes, eigene DOM-Änderungen (Wrapper, Picker) laufen also leer durch.
+  const autoInit = new MutationObserver((records) => {
+    const added = new Set();
+    records.forEach((record) => {
+      record.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) added.add(node);
+      });
+    });
+    added.forEach((node) => {
+      if (node.isConnected) initComponents(node);
+    });
+  });
+
+  const start = () => {
     initComponents();
+    autoInit.observe(document.documentElement, { childList: true, subtree: true });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 
   window.YFComponents = {
