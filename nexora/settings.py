@@ -296,6 +296,8 @@ SIGNUP_ENABLED = _environment_bool("DJANGO_SIGNUP_ENABLED", default=True)
 GOOGLE_ANALYTICS_ID = "G-JMYPMJ56SB"
 
 TITLE_SUFFIX = os.environ.get("NEXORA_TITLE_SUFFIX", "").strip()
+# The dev instance's icons carry a "DEV" badge (built by yfserver-infra design/make-dev-icons.py).
+ICON_DIR = "imgs/icons/dev" if TITLE_SUFFIX else "imgs/icons"
 
 LOGIN_RATE_LIMIT_ATTEMPTS = _environment_non_negative_int(
     "DJANGO_LOGIN_RATE_LIMIT_ATTEMPTS",
