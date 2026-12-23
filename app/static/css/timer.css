@@ -301,9 +301,62 @@
     box-shadow: var(--yf-shadow);
 }
 
+/* Twitch event connection, also used by the alert editor ------------------- */
+
+.alert-fieldset {
+    margin: 16px 0;
+    padding: 16px 16px 4px;
+    border: 1px solid var(--yf-line);
+    border-radius: 16px;
+}
+
+.alert-fieldset legend {
+    padding: 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alert-connection p {
+    margin: 0 0 12px;
+}
+
+.alert-connection__status {
+    font-weight: 600;
+}
+
+.alert-connection__status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--yf-faint);
+}
+
+.alert-connection__status[data-state="live"]::before {
+    background: var(--yf-ok);
+}
+
+.alert-connection__error {
+    color: var(--yf-down);
+}
+
+.alert-connection__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.alert-connection__actions form {
+    margin: 0;
+}
+
 /* Shared rendered timer -------------------------------------------------- */
 
 .timer-overlay {
+    position: relative;
     box-sizing: border-box;
     display: flex;
     width: var(--timer-width, 520px);
@@ -432,6 +485,50 @@
     transition: width .2s linear;
 }
 
+.timer-overlay__bonus {
+    position: absolute;
+    top: 50%;
+    right: 28px;
+    color: var(--timer-accent, #8b5cf6);
+    font-size: calc(var(--timer-time-size, 76px) * .42);
+    font-variant-numeric: tabular-nums;
+    font-weight: 850;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+    animation: timer-bonus 2.6s ease-out both;
+    pointer-events: none;
+}
+
+@keyframes timer-bonus {
+    0% { opacity: 0; transform: translateY(20%) scale(.8); }
+    15%, 65% { opacity: 1; transform: translateY(-50%); }
+    100% { opacity: 0; transform: translateY(-140%); }
+}
+
+.timer-overlay.is-ended-pulse {
+    animation: timer-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+    50% {
+        border-color: var(--timer-accent);
+        box-shadow: 0 0 34px color-mix(in srgb, var(--timer-accent) 75%, transparent);
+    }
+}
+
+.timer-overlay__confetti {
+    position: absolute;
+    top: -14px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    animation: timer-confetti var(--fall, 3s) linear var(--wait, 0s) 2 both;
+    pointer-events: none;
+}
+
+@keyframes timer-confetti {
+    to { transform: translate(var(--drift, 0), calc(var(--timer-height, 230px) + 40px)) rotate(720deg); }
+}
+
 .timer-overlay-source {
     margin: 0;
     overflow: hidden;
@@ -502,6 +599,15 @@
 @media (prefers-reduced-motion: reduce) {
     .timer-overlay__progress span {
         transition: none;
+    }
+
+    .timer-overlay.is-ended-pulse {
+        animation: none;
+        border-color: var(--timer-accent);
+    }
+
+    .timer-overlay__confetti {
+        display: none;
     }
 }
 

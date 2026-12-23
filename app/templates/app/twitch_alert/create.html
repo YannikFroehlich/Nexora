@@ -66,41 +66,7 @@
                                 <h2 id="alert-connection-title">{% translate "Connection" %}</h2>
                             </div>
                         </div>
-                        {% if not twitch_configured %}
-                            <p>{% translate "Twitch client credentials are not configured on this server yet. Test alerts still work." %}</p>
-                        {% elif not twitch_connection %}
-                            <p>{% translate "Connect Twitch so Nexora receives your follows, subs, cheers and raids." %}</p>
-                            <a class="btn action-button" href="{% url 'twitch_alert_connect' overlay.pk %}">{% translate "Connect Twitch" %}</a>
-                        {% else %}
-                            <p>
-                                {% blocktranslate with name=twitch_connection.display_name|default:twitch_connection.twitch_login %}Connected as {{ name }}.{% endblocktranslate %}
-                            </p>
-                            {% if active_alert_types %}
-                                <p class="alert-connection__status" data-state="live">{% blocktranslate count counter=active_alert_types|length %}{{ counter }} Twitch event type is active.{% plural %}{{ counter }} Twitch event types are active.{% endblocktranslate %}</p>
-                            {% else %}
-                                <p class="alert-connection__status" data-state="off">{% translate "Alerts are not active yet." %}</p>
-                            {% endif %}
-                            {% if twitch_connection.eventsub_error %}
-                                <p class="alert-connection__error" role="alert">{{ twitch_connection.eventsub_error }}</p>
-                            {% endif %}
-                            {% if not callback_is_public %}
-                                <p>{% translate "Twitch can only deliver events to a public HTTPS address. On a local server, use the test alerts instead." %}</p>
-                            {% endif %}
-                            <div class="alert-connection__actions">
-                                {% if missing_scopes %}
-                                    <a class="btn action-button" href="{% url 'twitch_alert_connect' overlay.pk %}">{% translate "Grant alert permissions" %}</a>
-                                {% endif %}
-                                <form action="{% url 'twitch_alert_activate' overlay.pk %}" method="post">
-                                    {% csrf_token %}
-                                    <button class="btn {% if missing_scopes %}glass-design{% else %}action-button{% endif %}" type="submit">
-                                        {% if active_alert_types %}{% translate "Refresh alerts" %}{% else %}{% translate "Activate alerts" %}{% endif %}
-                                    </button>
-                                </form>
-                            </div>
-                            {% if missing_scopes %}
-                                <small>{% translate "Follows, subs and cheers need extra Twitch permissions. Raids work without them." %}</small>
-                            {% endif %}
-                        {% endif %}
+                        {% include "app/partials/_twitch_events_connection.html" %}
                     </section>
                 {% endif %}
 

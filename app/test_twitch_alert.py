@@ -13,6 +13,7 @@ from django.utils import timezone
 from app import overlay_transfer, overlay_versions, twitch_api
 from app.models import (
     OverlayVersion,
+    TimerOverlay,
     TwitchAlertEvent,
     TwitchAlertOverlay,
     TwitchConnection,
@@ -149,7 +150,7 @@ class TwitchAlertEndpointTests(TestCase):
     @override_settings(TWITCH_CLIENT_ID="client-id", TWITCH_CLIENT_SECRET="client-secret")
     def test_manage_shows_connection_state(self):
         response = self.client.get(reverse("twitch_alert_manage", args=[self.overlay.pk]))
-        self.assertNotContains(response, reverse("twitch_alert_activate", args=[self.overlay.pk]))
+        self.assertNotContains(response, reverse("twitch_events_activate"))
 
         TwitchConnection.objects.create(
             owner=self.user,
@@ -160,8 +161,8 @@ class TwitchAlertEndpointTests(TestCase):
         )
         response = self.client.get(reverse("twitch_alert_manage", args=[self.overlay.pk]))
 
-        self.assertContains(response, reverse("twitch_alert_activate", args=[self.overlay.pk]))
-        self.assertContains(response, reverse("twitch_alert_connect", args=[self.overlay.pk]))
+        self.assertContains(response, reverse("twitch_events_activate"))
+        self.assertContains(response, reverse("twitch_events_connect"))
         self.assertContains(response, "2 Twitch-Ereignistypen sind aktiv.")
 
     def test_autosave_validates_and_saves(self):
@@ -262,7 +263,7 @@ class TwitchAlertAccessControlTests(TestCase):
             url = reverse(name)
             with self.subTest(url=url):
                 self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
-        for name in ("twitch_alert_manage", "twitch_alert_connect", "twitch_alert_export"):
+        for name in ("twitch_alert_manage", "twitch_alert_export"):
             url = reverse(name, args=[self.overlay.pk])
             with self.subTest(url=url):
                 self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
@@ -277,8 +278,6 @@ class TwitchAlertAccessControlTests(TestCase):
             ("post", "twitch_alert_duplicate"),
             ("get", "twitch_alert_export"),
             ("post", "twitch_alert_renew_obs_link"),
-            ("get", "twitch_alert_connect"),
-            ("post", "twitch_alert_activate"),
             ("post", "twitch_alert_test"),
         )
         public_token = self.overlay.public_token
@@ -314,6 +313,38 @@ class TwitchEventSubWebhookTests(TestCase):
             content_type="application/json",
             **signed_headers(body, **header_options),
         )
+
+    def test_events_extend_only_started_subathons_and_each_event_once(self):
+        def timer(name, **values):
+            values = {"subathon_enabled": True, "accumulated_seconds": 10, **values}
+            return TimerOverlay.objects.create(
+                owner=self.owner, name=name, duration_seconds=600, **values
+            )
+
+        running = timer("running", is_running=True, started_at=timezone.now())
+        paused = timer("paused")
+        untouched = [
+            timer("off", subathon_enabled=False),
+            timer("not started", accumulated_seconds=0),
+            timer("finished", accumulated_seconds=600),
+            timer("stopwatch", mode=TimerOverlay.MODE_STOPWATCH),
+        ]
+        sub = notification("channel.subscribe", {"user_name": "A", "is_gift": False})
+        self.post(sub, message_id="sub")
+        self.post(sub, message_id="sub")
+        self.post(
+            notification("channel.subscription.gift", {"user_name": "B", "total": 5}),
+            message_id="gift",
+        )
+        self.post(notification("channel.cheer", {"user_name": "C", "bits": 150}), message_id="bits")
+        self.post(notification("channel.follow", {"user_name": "D"}), message_id="follow")
+
+        for item in (running, paused):
+            item.refresh_from_db()
+            self.assertEqual(item.bonus_seconds, 300 + 5 * 300 + 90)
+        for item in untouched:
+            item.refresh_from_db()
+            self.assertEqual(item.bonus_seconds, 0, item.name)
 
     def test_verification_returns_the_challenge(self):
         response = self.post(
@@ -477,6 +508,7 @@ class TwitchAlertSubscriptionTests(TestCase):
             validated_at=timezone.now(),
         )
         self.overlay = TwitchAlertOverlay.objects.create(owner=self.owner)
+        self.editor_url = reverse("twitch_alert_manage", args=[self.overlay.pk])
 
     def test_callback_url_uses_the_public_redirect_origin(self):
         self.assertEqual(twitch_api.eventsub_callback_url(None), self.CALLBACK)
@@ -589,7 +621,7 @@ class TwitchAlertSubscriptionTests(TestCase):
         self.assertEqual(self.connection.eventsub_error, "Twitch says no")
 
     def test_activate_view_reports_success_and_failure(self):
-        url = reverse("twitch_alert_activate", args=[self.overlay.pk])
+        url = reverse("twitch_events_activate")
         with patch(
             "app.twitch_api.sync_alert_subscriptions", return_value=["channel.raid"]
         ) as sync:
@@ -606,17 +638,15 @@ class TwitchAlertSubscriptionTests(TestCase):
 
     def test_activate_requires_a_connection(self):
         self.connection.delete()
-        response = self.client.post(
-            reverse("twitch_alert_activate", args=[self.overlay.pk]), follow=True
-        )
+        response = self.client.post(reverse("twitch_events_activate"), follow=True)
 
         self.assertContains(response, "Verbinde zuerst Twitch.")
 
     def test_connect_requests_alert_scopes_and_callback_activates_alerts(self):
-        response = self.client.get(reverse("twitch_alert_connect", args=[self.overlay.pk]))
+        response = self.client.get(reverse("twitch_events_connect"), {"next": self.editor_url})
         oauth = self.client.session["twitch_oauth"]
 
-        self.assertEqual(oauth["alert_id"], self.overlay.pk)
+        self.assertEqual(oauth["events_next"], self.editor_url)
         self.assertTrue(set(twitch_api.ALERT_SCOPES).issubset(oauth["scopes"]))
         self.assertIn("bits%3Aread", response["Location"])
 
@@ -630,13 +660,13 @@ class TwitchAlertSubscriptionTests(TestCase):
                 reverse("twitch_callback"), {"state": oauth["state"], "code": "code"}
             )
 
-        self.assertRedirects(callback, reverse("twitch_alert_manage", args=[self.overlay.pk]))
+        self.assertRedirects(callback, self.editor_url)
         exchange.assert_called_once()
         sync.assert_called_once()
 
     @override_settings(TWITCH_REDIRECT_URI="http://localhost:8000/goals/twitch/callback/")
     def test_callback_without_public_https_connects_without_activation_error(self):
-        self.client.get(reverse("twitch_alert_connect", args=[self.overlay.pk]))
+        self.client.get(reverse("twitch_events_connect"), {"next": self.editor_url})
         oauth = self.client.session["twitch_oauth"]
 
         with (
@@ -652,18 +682,24 @@ class TwitchAlertSubscriptionTests(TestCase):
         sync.assert_not_called()
         self.assertNotContains(callback, "Twitch-Alerts konnten nicht aktiviert werden.")
 
-    def test_failed_alert_verification_returns_to_the_alert_section(self):
+    def test_failed_verification_returns_to_the_editor(self):
         session = self.client.session
-        session["twitch_oauth"] = {"state": "expected", "alert_id": self.overlay.pk}
+        session["twitch_oauth"] = {"state": "expected", "events_next": self.editor_url}
         session.save()
 
         response = self.client.get(reverse("twitch_callback"), {"state": "wrong", "code": "c"})
 
         self.assertRedirects(
             response,
-            f"{reverse('overlay_dashboard')}#twitch-alert-overlays",
+            self.editor_url,
             fetch_redirect_response=False,
         )
+
+    def test_connect_never_returns_to_a_foreign_site(self):
+        self.client.get(reverse("twitch_events_connect"), {"next": "https://evil.example/"})
+
+        oauth = self.client.session["twitch_oauth"]
+        self.assertEqual(oauth["events_next"], reverse("overlay_dashboard"))
 
     def test_disconnect_deletes_alert_subscriptions(self):
         self.connection.eventsub_subscriptions = {"channel.raid": "raid-id"}

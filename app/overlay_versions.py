@@ -193,7 +193,7 @@ def _restore_spotify(overlay, payload, assets):
 
 
 def _restore_timer(overlay, payload, assets):
-    form_data = copy.deepcopy(payload["overlay"])
+    form_data = overlay_transfer.timer_data_with_defaults(payload["overlay"])
     form_data.setdefault("font_family", overlay.FONT_SYSTEM)
     duration_seconds = form_data.pop("duration_seconds")
     hours, remainder = divmod(duration_seconds, 3600)

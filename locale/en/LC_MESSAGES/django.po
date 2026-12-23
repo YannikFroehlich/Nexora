@@ -5269,6 +5269,59 @@ msgstr ""
 msgid "Open Twitch alerts"
 msgstr ""
 
+#: app/forms.py
+msgid "Twitch events extend the countdown"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds per subscription"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds per gifted sub"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds per 100 bits"
+msgstr ""
+
+#: app/forms.py
+msgid "Text at the end"
+msgstr ""
+
+#: app/forms.py
+msgid "Effect at the end"
+msgstr ""
+
+#: app/forms.py
+msgid "Replaces the label when the countdown reaches zero."
+msgstr ""
+
+#: app/views/timer.py
+msgid "+1 minute"
+msgstr ""
+
+#: app/views/timer.py
+msgid "+5 minutes"
+msgstr ""
+
+#: app/views/timer.py
+msgid "-1 minute"
+msgstr ""
+
+#: app/templates/app/timer/create.html
+msgid "Preview the end"
+msgstr ""
+
+#: app/templates/app/timer/create.html
+msgid "Subathon"
+msgstr ""
+
+#: app/templates/app/timer/create.html
+msgid "Subs, gifted subs and bits add time to a countdown that has been started and has not ended. 0 seconds turns an event off."
+msgstr ""
+
+
 #, fuzzy
 #~| msgid "Spotify Overlay"
 #~ msgid "Spotify Overlays"

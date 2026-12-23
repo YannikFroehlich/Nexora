@@ -3690,6 +3690,70 @@ class TimerOverlayEndpointTests(TestCase):
         self.assertEqual(self.timer.accumulated_seconds, 0)
         self.assertIsNone(self.timer.started_at)
 
+    def control(self, action):
+        response = self.client.post(
+            reverse("timer_control", args=[self.timer.pk]), {"action": action}
+        )
+        self.timer.refresh_from_db()
+        return response.json()
+
+    def test_minutes_can_be_added_and_removed_live(self):
+        self.assertEqual(self.control("add5")["display_seconds"], 600)
+        self.assertEqual(self.control("sub1")["display_seconds"], 540)
+        self.assertEqual(self.timer.duration_seconds, 300)
+        for _index in range(12):
+            state = self.control("sub1")
+        self.assertLessEqual(state["display_seconds"], 1)
+        self.assertEqual(self.control("reset")["display_seconds"], 300)
+
+    def test_finished_countdown_continues_with_exactly_the_added_time(self):
+        TimerOverlay.objects.filter(pk=self.timer.pk).update(
+            is_running=True, started_at=timezone.now() - timedelta(hours=2)
+        )
+
+        state = self.control("add1")
+
+        self.assertEqual(state["display_seconds"], 60)
+        self.assertTrue(state["is_running"])
+        self.assertEqual(state["duration_seconds"], 360)
+
+    def test_saving_the_editor_keeps_time_added_in_the_meantime(self):
+        stale = TimerOverlay.objects.get(pk=self.timer.pk)
+        TimerOverlay.objects.filter(pk=self.timer.pk).update(bonus_seconds=300)
+        form = TimerOverlayForm(data=self.timer_form_data(name="Renamed"), instance=stale)
+        self.assertTrue(form.is_valid(), form.errors)
+
+        form.save()
+
+        self.timer.refresh_from_db()
+        self.assertEqual((self.timer.name, self.timer.bonus_seconds), ("Renamed", 300))
+
+    def test_subathon_settings_survive_versions_and_transfer_and_old_files_get_defaults(self):
+        self.client.post(
+            reverse("timer_autosave", args=[self.timer.pk]),
+            self.timer_form_data(
+                subathon_enabled="on",
+                subscription_seconds=120,
+                gift_seconds="",
+                bits_seconds=30,
+                end_text="Danke!",
+                end_effect="confetti",
+            ),
+        )
+        self.timer.refresh_from_db()
+        self.assertEqual((self.timer.subscription_seconds, self.timer.gift_seconds), (120, 0))
+
+        payload = overlay_transfer.timer_export_payload(self.timer)
+        imported = overlay_transfer.import_payload(payload, self.user)
+        self.assertTrue(imported.subathon_enabled)
+        self.assertEqual((imported.end_text, imported.end_effect), ("Danke!", "confetti"))
+
+        for name in ("subathon_enabled", "gift_seconds", "end_text", "end_effect"):
+            del payload["overlay"][name]
+        old = overlay_transfer.import_payload(payload, self.user)
+        self.assertFalse(old.subathon_enabled)
+        self.assertEqual((old.gift_seconds, old.end_effect), (300, "none"))
+
     def test_public_state_does_not_expose_owner_or_public_token(self):
         self.client.logout()
         response = self.client.get(reverse("timer_overlay_state", args=[self.timer.public_token]))

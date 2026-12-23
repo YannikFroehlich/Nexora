@@ -2034,6 +2034,16 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
         (TEMPLATE_NEON, _("Neon")),
     )
 
+    END_NONE = "none"
+    END_PULSE = "pulse"
+    END_CONFETTI = "confetti"
+    END_EFFECT_CHOICES = (
+        (END_NONE, _("None")),
+        (END_PULSE, _("Pulse")),
+        (END_CONFETTI, _("Confetti")),
+    )
+    MAX_EVENT_SECONDS = 24 * 60 * 60
+
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -2061,6 +2071,22 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
     )
     is_running = models.BooleanField(default=False)
     started_at = models.DateTimeField(blank=True, null=True)
+    # Time added live, by hand or by Twitch events. Kept apart from duration_seconds, so
+    # saving the editor form cannot overwrite it.
+    bonus_seconds = models.IntegerField(default=0)
+
+    subathon_enabled = models.BooleanField(default=False)
+    subscription_seconds = models.PositiveIntegerField(
+        default=300, validators=[MaxValueValidator(MAX_EVENT_SECONDS)]
+    )
+    gift_seconds = models.PositiveIntegerField(
+        default=300, validators=[MaxValueValidator(MAX_EVENT_SECONDS)]
+    )
+    bits_seconds = models.PositiveIntegerField(
+        default=60, validators=[MaxValueValidator(MAX_EVENT_SECONDS)]
+    )
+    end_text = models.CharField(max_length=120, blank=True)
+    end_effect = models.CharField(max_length=20, choices=END_EFFECT_CHOICES, default=END_NONE)
 
     design_template = models.CharField(
         max_length=20,
@@ -2145,37 +2171,74 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
             return "none"
         return "0 20px 52px rgba(0, 0, 0, 0.38)"
 
+    @property
+    def total_seconds(self):
+        """Configured duration plus the time added live."""
+        return min(max(self.duration_seconds + self.bonus_seconds, 1), self.MAX_SECONDS)
+
+    @property
+    def limit_seconds(self):
+        return self.total_seconds if self.mode == self.MODE_COUNTDOWN else self.MAX_SECONDS
+
     def elapsed_seconds(self, now=None):
         elapsed = self.accumulated_seconds
         if self.is_running and self.started_at:
             now = now or timezone.now()
             elapsed += max(0, int((now - self.started_at).total_seconds()))
 
-        limit = self.duration_seconds if self.mode == self.MODE_COUNTDOWN else self.MAX_SECONDS
-        return min(elapsed, limit)
+        return min(elapsed, self.limit_seconds)
 
     def display_seconds(self, now=None):
         elapsed = self.elapsed_seconds(now)
         if self.mode == self.MODE_COUNTDOWN:
-            return max(self.duration_seconds - elapsed, 0)
+            return max(self.total_seconds - elapsed, 0)
         return elapsed
+
+    def event_seconds(self, event_type, amount):
+        """Seconds one Twitch event adds; 0 for events that do not count."""
+        if event_type == TwitchAlertEvent.TYPE_SUBSCRIPTION:
+            return self.subscription_seconds
+        if event_type == TwitchAlertEvent.TYPE_GIFT:
+            return self.gift_seconds * amount
+        if event_type == TwitchAlertEvent.TYPE_CHEER:
+            return self.bits_seconds * amount // 100
+        return 0
+
+    @classmethod
+    def extend_for_event(cls, owner_id, event_type, amount):
+        """Add the time of one Twitch event to the owner's started, unfinished subathons."""
+        now = timezone.now()
+        timers = cls.objects.filter(
+            owner_id=owner_id, subathon_enabled=True, mode=cls.MODE_COUNTDOWN
+        )
+        for timer in timers:
+            started = timer.is_running or timer.accumulated_seconds > 0
+            if not started or not timer.display_seconds(now):
+                continue
+            seconds = min(
+                timer.event_seconds(event_type, amount), cls.MAX_SECONDS - timer.total_seconds
+            )
+            if seconds > 0:
+                # F() keeps every event when several arrive at the same moment.
+                cls.objects.filter(pk=timer.pk).update(
+                    bonus_seconds=models.F("bonus_seconds") + seconds, updated_at=now
+                )
 
     def effective_is_running(self, now=None):
         if not self.is_running or not self.started_at:
             return False
-        limit = self.duration_seconds if self.mode == self.MODE_COUNTDOWN else self.MAX_SECONDS
-        return self.elapsed_seconds(now) < limit
+        return self.elapsed_seconds(now) < self.limit_seconds
 
     def progress_percent(self, now=None):
-        if self.mode != self.MODE_COUNTDOWN or self.duration_seconds <= 0:
+        if self.mode != self.MODE_COUNTDOWN:
             return 0
-        return min(round((self.elapsed_seconds(now) / self.duration_seconds) * 100), 100)
+        return min(round((self.elapsed_seconds(now) / self.total_seconds) * 100), 100)
 
     def formatted_time(self, now=None):
         seconds = self.display_seconds(now)
         hours, remainder = divmod(seconds, 3600)
         minutes, seconds = divmod(remainder, 60)
-        if hours or self.duration_seconds >= 3600:
+        if hours or self.total_seconds >= 3600:
             return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
         return f"{minutes:02d}:{seconds:02d}"
 
@@ -2185,7 +2248,10 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
             "name": self.display_name,
             "label": self.display_label,
             "mode": self.mode,
-            "duration_seconds": self.duration_seconds,
+            "duration_seconds": self.total_seconds,
+            "bonus_seconds": self.bonus_seconds,
+            "end_text": self.end_text,
+            "end_effect": self.end_effect,
             "display_seconds": self.display_seconds(now),
             "is_running": self.effective_is_running(now),
             "is_complete": (self.mode == self.MODE_COUNTDOWN and self.display_seconds(now) == 0),

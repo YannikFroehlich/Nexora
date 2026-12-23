@@ -40,6 +40,51 @@
         let running = overlay.dataset.running === "true";
         let baselineAt = Date.now();
         let showProgress = !progressWrap?.hidden;
+        // The duration from the form, without the time added live.
+        let configuredSeconds = numberValue(overlay.dataset.configuredSeconds, durationSeconds);
+        let bonusSeconds = numberValue(overlay.dataset.bonusSeconds, 0);
+        let labelText = label?.textContent.trim() || "";
+        let endText = overlay.dataset.endText || "";
+        let endEffect = overlay.dataset.endEffect || "none";
+        let previewUntil = 0;
+        // null: a page that loads after the end shows the text, but no second confetti.
+        let wasEnded = null;
+
+        const showBonus = (seconds) => {
+            const badge = document.createElement("span");
+            badge.className = "timer-overlay__bonus";
+            badge.textContent = `+${formatTime(seconds, 0)}`;
+            badge.addEventListener("animationend", () => badge.remove());
+            overlay.append(badge);
+        };
+
+        const dropConfetti = () => {
+            const colors = ["var(--timer-accent)", "var(--timer-border)", "var(--timer-text)", "#fbbf24", "#34d399"];
+            for (let index = 0; index < 36; index += 1) {
+                const piece = document.createElement("i");
+                piece.className = "timer-overlay__confetti";
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.background = colors[index % colors.length];
+                piece.style.setProperty("--fall", `${2 + (Math.random() * 1.6)}s`);
+                piece.style.setProperty("--wait", `${Math.random() * 1.2}s`);
+                piece.style.setProperty("--drift", `${(Math.random() * 80) - 40}px`);
+                piece.addEventListener("animationend", () => piece.remove());
+                overlay.append(piece);
+            }
+        };
+
+        const renderEnd = (ended) => {
+            if (label) {
+                const text = ended && endText ? endText : labelText;
+                if (label.textContent !== text) label.textContent = text;
+                label.hidden = !text;
+            }
+            overlay.classList.toggle("is-ended-pulse", ended && endEffect === "pulse");
+            if (ended && wasEnded === false && endEffect === "confetti") {
+                dropConfetti();
+            }
+            wasEnded = ended;
+        };
 
         const currentSeconds = () => {
             if (!running) {
@@ -81,6 +126,7 @@
                 ? Math.min(Math.round(((durationSeconds - seconds) / durationSeconds) * 100), 100)
                 : 0;
             overlay.style.setProperty("--timer-progress", `${progress}%`);
+            renderEnd(complete || Date.now() < previewUntil);
 
             if (progressWrap) {
                 progressWrap.hidden = !showProgress || mode === "stopwatch";
@@ -94,6 +140,13 @@
             baseSeconds = numberValue(state.display_seconds, mode === "countdown" ? durationSeconds : 0);
             running = Boolean(state.is_running);
             baselineAt = Date.now();
+            endText = state.end_text ?? endText;
+            endEffect = state.end_effect || endEffect;
+            const nextBonus = numberValue(state.bonus_seconds, bonusSeconds);
+            if (nextBonus > bonusSeconds) {
+                showBonus(nextBonus - bonusSeconds);
+            }
+            bonusSeconds = nextBonus;
             overlay.dataset.mode = mode;
             overlay.dataset.durationSeconds = String(durationSeconds);
             overlay.dataset.displaySeconds = String(baseSeconds);
@@ -125,10 +178,7 @@
             }
             showProgress = design.show_progress !== false;
 
-            if (label) {
-                label.textContent = state.label || "";
-                label.hidden = !state.label;
-            }
+            labelText = state.label || "";
             render();
         };
 
@@ -152,13 +202,17 @@
             const seconds = numberValue(fieldValue(form, "duration_seconds_part", 0));
             const nextDuration = Math.max(1, (hours * 3600) + (minutes * 60) + seconds);
 
-            if (nextMode !== mode || nextDuration !== durationSeconds) {
+            if (nextMode !== mode || nextDuration !== configuredSeconds) {
                 mode = nextMode;
-                durationSeconds = nextDuration;
+                configuredSeconds = nextDuration;
+                durationSeconds = Math.max(nextDuration + bonusSeconds, 1);
                 baseSeconds = mode === "countdown" ? durationSeconds : 0;
                 baselineAt = Date.now();
                 running = false;
             }
+
+            endText = fieldValue(form, "end_text", "").trim();
+            endEffect = fieldValue(form, "end_effect", "none");
 
             const backgroundColor = fieldValue(form, "background_color", "#111827");
             const opacity = Math.min(Math.max(numberValue(fieldValue(form, "background_opacity", 86)), 0), 100);
@@ -185,8 +239,14 @@
             render();
         };
 
+        const previewEnd = () => {
+            wasEnded = false;
+            previewUntil = Date.now() + 4000;
+            render();
+        };
+
         render();
-        return {applyForm, applyState, render};
+        return {applyForm, applyState, previewEnd, render};
     };
 
     const controllers = new Map();
@@ -229,6 +289,8 @@
             form.addEventListener("nexora:editor-restore", updatePreview);
             updatePreview();
         }
+
+        editor.querySelector("[data-timer-preview-end]")?.addEventListener("click", () => controller?.previewEnd());
 
         controls?.addEventListener("click", async (event) => {
             const button = event.target.closest("[data-timer-action]");

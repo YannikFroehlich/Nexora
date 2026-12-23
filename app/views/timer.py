@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from app import overlay_transfer, overlay_versions
+from app import overlay_transfer, overlay_versions, twitch_api
 from app.forms import OverlayAssetUploadForm, TimerOverlayForm
 from app.models import OverlayVersion, TimerOverlay
 from app.views.common import (
@@ -44,6 +44,9 @@ def timer_control_rows(request, timer):
                     ("start", _("Start")),
                     ("pause", _("Pause")),
                     ("reset", _("Reset")),
+                    ("add1", _("+1 minute")),
+                    ("add5", _("+5 minutes")),
+                    ("sub1", _("-1 minute")),
                 )
             ],
         }
@@ -62,6 +65,7 @@ def timer_editor_context(request, form, timer, is_create):
     if not is_create:
         context.update(overlay_versions.editor_version_context(timer))
         context["style_presets"] = manageable_presets(request)
+        context.update(twitch_api.events_context(request))
     return context
 
 
@@ -143,7 +147,8 @@ def timer_autosave(request, pk):
     return JsonResponse({"ok": True, "updated_at": timer.updated_at.isoformat()})
 
 
-TIMER_ACTIONS = {"start", "pause", "reset", "toggle"}
+TIMER_ADJUSTMENTS = {"add1": 60, "add5": 300, "sub1": -60}
+TIMER_ACTIONS = {"start", "pause", "reset", "toggle", *TIMER_ADJUSTMENTS}
 
 
 def run_timer_action(timers, action):
@@ -151,17 +156,25 @@ def run_timer_action(timers, action):
         timer = get_object_or_404(timers.select_for_update())
         now = timezone.now()
         elapsed = timer.elapsed_seconds(now)
-        limit = (
-            timer.duration_seconds
-            if timer.mode == TimerOverlay.MODE_COUNTDOWN
-            else TimerOverlay.MAX_SECONDS
-        )
+        limit = timer.limit_seconds
+        update_fields = ["accumulated_seconds", "started_at", "is_running", "updated_at"]
 
         if action == "toggle":
             action = "pause" if timer.is_running and elapsed < limit else "start"
 
-        if action == "reset":
+        if action in TIMER_ADJUSTMENTS:
+            if timer.mode == TimerOverlay.MODE_COUNTDOWN:
+                # Freeze the elapsed time first: a finished countdown continues with exactly
+                # the added time, however long ago it ended.
+                timer.accumulated_seconds = elapsed
+                timer.started_at = now if timer.is_running else None
+                total = min(max(limit + TIMER_ADJUSTMENTS[action], elapsed), timer.MAX_SECONDS)
+                timer.bonus_seconds = total - timer.duration_seconds
+                update_fields.append("bonus_seconds")
+        elif action == "reset":
             timer.accumulated_seconds = 0
+            timer.bonus_seconds = 0
+            update_fields.append("bonus_seconds")
             timer.started_at = None
             timer.is_running = False
         elif action == "pause":
@@ -171,18 +184,13 @@ def run_timer_action(timers, action):
         else:
             if elapsed >= limit:
                 elapsed = 0
+                timer.bonus_seconds = 0
+                update_fields.append("bonus_seconds")
             timer.accumulated_seconds = elapsed
             timer.started_at = now
             timer.is_running = True
 
-        timer.save(
-            update_fields=(
-                "accumulated_seconds",
-                "started_at",
-                "is_running",
-                "updated_at",
-            )
-        )
+        timer.save(update_fields=update_fields)
 
     return no_store(JsonResponse(timer.state_payload()))
 

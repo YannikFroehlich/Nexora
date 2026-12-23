@@ -1529,6 +1529,12 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
             "duration_hours",
             "duration_minutes",
             "duration_seconds_part",
+            "subathon_enabled",
+            "subscription_seconds",
+            "gift_seconds",
+            "bits_seconds",
+            "end_text",
+            "end_effect",
             "design_template",
             "background_color",
             "background_opacity",
@@ -1554,6 +1560,12 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
             "name": _("Overlay name"),
             "label": _("Label"),
             "mode": _("Timer type"),
+            "subathon_enabled": _("Twitch events extend the countdown"),
+            "subscription_seconds": _("Seconds per subscription"),
+            "gift_seconds": _("Seconds per gifted sub"),
+            "bits_seconds": _("Seconds per 100 bits"),
+            "end_text": _("Text at the end"),
+            "end_effect": _("Effect at the end"),
             "design_template": _("Design template"),
             "background_color": _("Background color"),
             "background_opacity": _("Background opacity"),
@@ -1572,6 +1584,7 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
         help_texts = {
             "background_opacity": _("0 is transparent, 100 is fully opaque."),
             "label": _("Optional text displayed above the time."),
+            "end_text": _("Replaces the label when the countdown reaches zero."),
         }
         widgets = {
             "name": forms.TextInput(
@@ -1581,6 +1594,19 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
                 attrs={"class": BASE_INPUT_CLASS, "placeholder": _("Starting soon")}
             ),
             "mode": forms.Select(attrs={"class": SELECT_CLASS}),
+            **{
+                name: forms.NumberInput(
+                    attrs={
+                        "class": BASE_INPUT_CLASS,
+                        "min": 0,
+                        "max": TimerOverlay.MAX_EVENT_SECONDS,
+                        "step": 1,
+                    }
+                )
+                for name in ("subscription_seconds", "gift_seconds", "bits_seconds")
+            },
+            "end_text": forms.TextInput(attrs={"class": BASE_INPUT_CLASS}),
+            "end_effect": forms.Select(attrs={"class": SELECT_CLASS}),
             "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
             "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
@@ -1616,6 +1642,9 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
         self._configure_layout_fields()
         self.fields["name"].required = False
         self.fields["label"].required = False
+        for name in ("subscription_seconds", "gift_seconds", "bits_seconds", "end_effect"):
+            # Drafts saved before these fields existed do not send them.
+            self.fields[name].required = False
 
         if not self.is_bound:
             hours, remainder = divmod(self.instance.duration_seconds, 3600)
@@ -1642,6 +1671,15 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
+        for name, empty in (
+            ("subscription_seconds", 0),
+            ("gift_seconds", 0),
+            ("bits_seconds", 0),
+            ("end_effect", TimerOverlay.END_NONE),
+        ):
+            if name in cleaned_data and cleaned_data[name] in (None, ""):
+                sent = self.add_prefix(name) in self.data
+                cleaned_data[name] = empty if sent else getattr(self.instance, name)
         duration_parts = (
             cleaned_data.get("duration_hours"),
             cleaned_data.get("duration_minutes"),
@@ -1672,11 +1710,7 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
     def save(self, commit=True):
         instance = super().save(commit=False)
         instance.duration_seconds = self.cleaned_data["duration_total_seconds"]
-        limit = (
-            instance.duration_seconds
-            if instance.mode == TimerOverlay.MODE_COUNTDOWN
-            else TimerOverlay.MAX_SECONDS
-        )
+        limit = instance.limit_seconds
         elapsed = instance.elapsed_seconds()
 
         if elapsed >= limit:
@@ -1687,7 +1721,15 @@ class TimerOverlayForm(OverlayLayoutFormMixin, forms.ModelForm):
             instance.accumulated_seconds = limit
 
         if commit:
-            instance.save()
+            update_fields = None
+            if instance.pk:
+                # Leave out the added time: a Twitch event may have extended it since the load.
+                update_fields = [
+                    field.name
+                    for field in instance._meta.concrete_fields
+                    if field.name not in {"id", "bonus_seconds"}
+                ]
+            instance.save(update_fields=update_fields)
             self._save_m2m()
 
         return instance
