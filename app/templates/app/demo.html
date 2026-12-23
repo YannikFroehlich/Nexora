@@ -28,10 +28,10 @@
 
     <div class="demo-page" data-demo-page>
         <section class="demo-hero" aria-labelledby="demo-title">
-            <p class="demo-label yf-rise">{% translate "Try Nexora before you sign up" %}</p>
+            <p class="demo-label yf-rise">{% if SIGNUP_ENABLED %}{% translate "Try Nexora before you sign up" %}{% else %}{% translate "Try Nexora without an account" %}{% endif %}</p>
             <h1 id="demo-title" class="yf-rise" style="--i: 1">{% translate "Build a sample overlay in seconds" %}</h1>
             <p class="demo-hero__description yf-rise" style="--i: 2">
-                {% translate "Change the content, color and style below. Nothing is saved until you create an account." %}
+                {% if SIGNUP_ENABLED %}{% translate "Change the content, color and style below. Nothing is saved until you create an account." %}{% else %}{% translate "Change the content, color and style below. Nothing is saved in the demo." %}{% endif %}
             </p>
             <div class="demo-hero__actions yf-rise" style="--i: 3">
                 <a class="btn action-button" href="#demo-studio">{% translate "Try the live demo" %}</a>

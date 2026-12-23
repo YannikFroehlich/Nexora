@@ -9,6 +9,7 @@ from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views import defaults
 
 from app import oidc, spotify_api
 from app.forms import SignUpForm
@@ -26,6 +27,19 @@ def demo(request):
 
 def about(request):
     return render(request, "app/about.html")
+
+
+def page_not_found(request, exception):
+    # An OBS source with a dead link stays empty instead of showing a page on stream.
+    if request.path.startswith("/overlays/"):
+        return HttpResponse(status=404)
+    return defaults.page_not_found(request, exception)
+
+
+def server_error(request):
+    if request.path.startswith("/overlays/"):
+        return HttpResponse(status=500)
+    return defaults.server_error(request)
 
 
 def imprint(request):

@@ -4,8 +4,9 @@ import hashlib
 import json
 import re
 import struct
+import uuid
 import zlib
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -138,6 +139,7 @@ class HomeViewTests(TestCase):
             "winchallenge_create",
             "timer_create",
             "twitch_goal_create",
+            "twitch_alert_create",
             "chat_create",
             "score_create",
             "scene_create",
@@ -248,6 +250,51 @@ class HomeViewTests(TestCase):
         response = self.client.get(reverse("home"))
 
         self.assertContains(response, "Version 9.8.7-test")
+
+    def test_closed_sign_up_is_announced_as_invitation_only(self):
+        with self.settings(SIGNUP_ENABLED=False):
+            home = self.client.get(reverse("home"))
+            demo = self.client.get(reverse("demo"))
+
+        self.assertContains(home, "auf Einladung")
+        self.assertNotContains(home, "Kostenloses Konto")
+        self.assertNotContains(home, "Registriere dich")
+        self.assertContains(demo, "Teste Nexora ohne Konto")
+
+    def test_times_are_shown_in_german_time(self):
+        user = User.objects.create_user(username="clock-user")
+        self.client.force_login(user)
+        timer = TimerOverlay.objects.create(owner=user, name="Clock")
+        for month, expected in ((7, "01.07.2026 12:00"), (12, "01.12.2026 11:00")):
+            with self.subTest(month=month):
+                TimerOverlay.objects.filter(pk=timer.pk).update(
+                    updated_at=datetime(2026, month, 1, 10, tzinfo=UTC)
+                )
+                self.assertContains(self.client.get(reverse("overlay_dashboard")), expected)
+
+
+class ErrorPageTests(TestCase):
+    def test_unknown_page_uses_the_nexora_design(self):
+        response = self.client.get("/does-not-exist/")
+
+        self.assertContains(response, "Seite nicht gefunden", status_code=404)
+        self.assertContains(response, 'class="yf-page yf-auth"', status_code=404)
+
+    def test_dead_obs_link_stays_empty(self):
+        response = self.client.get(reverse("timer_overlay", args=[uuid.uuid4()]))
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.content, b"")
+
+    def test_server_error_page_is_empty_for_obs(self):
+        self.client.raise_request_exception = False
+        with patch("app.views.pages.render", side_effect=RuntimeError("boom")):
+            page = self.client.get(reverse("about"))
+        with patch("app.views.timer.get_object_or_404", side_effect=RuntimeError("boom")):
+            overlay = self.client.get(reverse("timer_overlay", args=[uuid.uuid4()]))
+
+        self.assertContains(page, "Etwas ist schiefgelaufen", status_code=500)
+        self.assertEqual((overlay.status_code, overlay.content), (500, b""))
 
 
 class LegalPagesTests(TestCase):
@@ -413,7 +460,7 @@ class AboutViewTests(TestCase):
         response = self.client.get(reverse("about"))
 
         self.assertContains(response, "Tools für Streams mit deiner Handschrift")
-        self.assertContains(response, "Sieben Tools, ein einheitlicher Workflow")
+        self.assertContains(response, "Acht Tools, ein einheitlicher Workflow")
         dashboard_url = reverse("overlay_dashboard")
         for anchor in (
             "spotify",

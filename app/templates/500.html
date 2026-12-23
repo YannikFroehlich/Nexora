@@ -1,0 +1,29 @@
+{% load i18n %}{% get_current_language as CURRENT_LANGUAGE %}<!DOCTYPE html>
+{# Rendered without a request context while something is broken: no base template, no static files. #}
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light dark">
+    <title>{% translate "Something went wrong" %} • Nexora</title>
+    <style>
+        body {
+            display: grid;
+            place-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>{% translate "Something went wrong" %}</h1>
+    <p>{% translate "Nexora could not load this page. Please try again in a moment." %}</p>
+    <p><a href="/">{% translate "Go to the start page" %}</a></p>
+</body>
+</html>
