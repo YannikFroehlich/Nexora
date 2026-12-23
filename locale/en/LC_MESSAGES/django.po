@@ -5189,9 +5189,6 @@ msgstr ""
 msgid "Game name is required."
 msgstr ""
 
-#, fuzzy
-#~| msgid "Spotify Overlay"
-
 #: app/forms.py
 msgid "Type your username to confirm"
 msgstr ""
@@ -5272,6 +5269,8 @@ msgstr ""
 msgid "Open Twitch alerts"
 msgstr ""
 
+#, fuzzy
+#~| msgid "Spotify Overlay"
 #~ msgid "Spotify Overlays"
 #~ msgstr "Spotify Overlay"
 
