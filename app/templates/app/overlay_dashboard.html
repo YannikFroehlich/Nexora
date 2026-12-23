@@ -201,11 +201,13 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ overlay.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=overlay %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'spotify_manage' overlay.pk %}">{% translate "Edit" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -214,9 +216,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'spotify_export' overlay.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'spotify_renew_obs_link' overlay.pk %}"
@@ -308,12 +307,14 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ challenge.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=challenge %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'winchallenge_manage' challenge.pk %}">{% translate "Manage" %}</a>
                                     <a class="btn glass-design" href="{% url 'winchallenge_manage' challenge.pk %}#design">{% translate "Design" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -322,9 +323,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'winchallenge_export' challenge.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'winchallenge_renew_obs_link' challenge.pk %}"
@@ -407,11 +405,13 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ overlay.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=overlay %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'score_manage' overlay.pk %}">{% translate "Manage" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -420,9 +420,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'score_export' overlay.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'score_renew_obs_link' overlay.pk %}"
@@ -489,15 +486,16 @@
                                     <div><dt>{% translate "Mode" %}</dt><dd>{{ overlay.get_progress_mode_display }}</dd></div>
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ overlay.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
+                                {% include "app/partials/_obs_status.html" with overlay=overlay %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'twitch_goal_manage' overlay.pk %}">{% translate "Manage" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">{% translate "Preview" %}</a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
                                             <form class="dashboard-card__action-form" action="{% url 'twitch_goal_duplicate' overlay.pk %}" method="post">{% csrf_token %}<button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button></form>
                                             <a class="btn glass-design" href="{% url 'twitch_goal_export' overlay.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                             <form class="dashboard-card__action-form" action="{% url 'twitch_goal_renew_obs_link' overlay.pk %}" method="post" data-confirm-action="{% translate 'The previous OBS link will stop working immediately. Continue?' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'overlay_dashboard' %}#twitch-goal-overlays"><button class="btn glass-design" type="submit">{% translate "Renew OBS link" %}</button></form>
                                             <form class="dashboard-card__delete" action="{% url 'twitch_goal_delete' overlay.pk %}" method="post" data-confirm-delete="{% translate 'Delete this Twitch goal overlay?' %}">{% csrf_token %}<button class="btn dashboard-danger-button" type="submit">{% translate "Delete" %}</button></form>
                                         </div>
@@ -564,11 +562,13 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ timer.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=timer %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'timer_manage' timer.pk %}">{% translate "Control" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -577,9 +577,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'timer_export' timer.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'timer_renew_obs_link' timer.pk %}"
@@ -655,11 +652,13 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ scene.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=scene %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'scene_manage' scene.pk %}">{% translate "Control" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -668,9 +667,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'scene_export' scene.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'scene_renew_obs_link' scene.pk %}"
@@ -749,11 +745,13 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ chat.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=chat %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'chat_manage' chat.pk %}">{% translate "Edit" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -762,9 +760,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'chat_export' chat.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'chat_renew_obs_link' chat.pk %}"
@@ -838,11 +833,13 @@
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ alert.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
 
+                                {% include "app/partials/_obs_status.html" with overlay=alert %}
                                 <div class="dashboard-card__actions">
                                     <a class="btn action-button" href="{% url 'twitch_alert_manage' alert.pk %}">{% translate "Edit" %}</a>
                                     <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
                                         {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
                                     </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
                                     <details class="dashboard-card__menu">
                                         <summary class="btn glass-design">{% translate "More" %}</summary>
                                         <div class="dashboard-card__menu-panel">
@@ -851,9 +848,6 @@
                                                 <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
                                             </form>
                                             <a class="btn glass-design" href="{% url 'twitch_alert_export' alert.pk %}">{% translate "Export" %}</a>
-                                            <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">
-                                                {% translate "Copy OBS link" %}
-                                            </button>
                                             <form
                                                 class="dashboard-card__action-form"
                                                 action="{% url 'twitch_alert_renew_obs_link' alert.pk %}"

@@ -146,9 +146,25 @@ class OverlayBrandingMixin(models.Model):
         null=True,
         limit_choices_to={"kind": OverlayAsset.KIND_IMAGE},
     )
+    # Last time an OBS browser source polled this overlay; written at most once a minute.
+    obs_seen_at = models.DateTimeField(blank=True, null=True, editable=False)
+
+    OBS_SEEN_INTERVAL = timedelta(minutes=1)
+    # Longer than the write interval plus the slowest polling back-off (30 s).
+    OBS_LIVE_WINDOW = timedelta(minutes=2)
 
     class Meta:
         abstract = True
+
+    def mark_obs_seen(self):
+        now = timezone.now()
+        if self.obs_seen_at is None or now - self.obs_seen_at >= self.OBS_SEEN_INTERVAL:
+            # update() leaves updated_at alone, which is the version for conditional requests.
+            type(self).objects.filter(pk=self.pk).update(obs_seen_at=now)
+
+    @property
+    def is_live_in_obs(self):
+        return bool(self.obs_seen_at) and (timezone.now() - self.obs_seen_at < self.OBS_LIVE_WINDOW)
 
     @property
     def font_css_stack(self):

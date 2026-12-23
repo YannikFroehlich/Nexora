@@ -419,6 +419,7 @@ def winchallenge_overlay_state(request, public_token):
     )
     return conditional_state_response(
         request,
+        challenge,
         challenge.state_payload(),
         challenge.updated_at.isoformat(),
     )

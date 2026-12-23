@@ -233,6 +233,7 @@ def scene_overlay_state(request, public_token):
     scene = public_scene(public_token)
     return conditional_state_response(
         request,
+        scene,
         scene.state_payload(),
         scene.updated_at.isoformat(),
     )

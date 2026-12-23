@@ -54,6 +54,30 @@
         }
     });
 
+    // Refresh the OBS status of every card from a fresh copy of this page.
+    if (document.querySelector("[data-obs-status]")) {
+        window.setInterval(async () => {
+            if (document.hidden) {
+                return;
+            }
+            try {
+                const response = await fetch(window.location.pathname);
+                if (!response.ok || response.redirected) {
+                    return;
+                }
+                const page = new DOMParser().parseFromString(await response.text(), "text/html");
+                document.querySelectorAll("[data-obs-status]").forEach((status) => {
+                    const fresh = page.querySelector(`[data-obs-status="${status.dataset.obsStatus}"]`);
+                    if (fresh) {
+                        status.replaceWith(fresh);
+                    }
+                });
+            } catch {
+                // Offline: the next run tries again.
+            }
+        }, 30000);
+    }
+
     const searchInput = document.querySelector("[data-dashboard-search-input]");
     const filterChips = document.querySelectorAll("[data-filter-type]");
     const sections = document.querySelectorAll("[data-dashboard-section]");

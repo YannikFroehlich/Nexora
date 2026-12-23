@@ -308,6 +308,7 @@ def spotify_overlay_state(request, public_token):
 
     return conditional_state_response(
         request,
+        overlay,
         payload,
         f"{overlay.updated_at.isoformat()}:{connection_version}",
     )
