@@ -56,6 +56,10 @@
                         {% translate "Twitch Alerts" %}
                         <span aria-label="{% blocktranslate count counter=twitch_alert_count %}{{ counter }} overlay{% plural %}{{ counter }} overlays{% endblocktranslate %}">{{ twitch_alert_count }}</span>
                     </a>
+                    <a href="#recent-events-overlays">
+                        {% translate "Latest events" %}
+                        <span aria-label="{% blocktranslate count counter=recent_events_count %}{{ counter }} overlay{% plural %}{{ counter }} overlays{% endblocktranslate %}">{{ recent_events_count }}</span>
+                    </a>
                     <a href="#twitch-goal-overlays">
                         {% translate "Twitch Goals" %}
                         <span aria-label="{% blocktranslate count counter=twitch_goal_count %}{{ counter }} overlay{% plural %}{{ counter }} overlays{% endblocktranslate %}">{{ twitch_goal_count }}</span>
@@ -87,6 +91,7 @@
                 <button type="button" class="dashboard-filter-chip" data-filter-type="scene" aria-pressed="false">{% translate "Scenes" %}</button>
                 <button type="button" class="dashboard-filter-chip" data-filter-type="chat" aria-pressed="false">{% translate "Chats" %}</button>
                 <button type="button" class="dashboard-filter-chip" data-filter-type="twitch-alert" aria-pressed="false">{% translate "Twitch Alerts" %}</button>
+                <button type="button" class="dashboard-filter-chip" data-filter-type="recent-events" aria-pressed="false">{% translate "Latest events" %}</button>
                 <button type="button" class="dashboard-filter-chip" data-filter-type="twitch-goal" aria-pressed="false">{% translate "Twitch Goals" %}</button>
             </div>
             <p
@@ -876,6 +881,94 @@
                     <div>
                         <h3>{% translate "No alert overlays yet" %}</h3>
                         <p>{% translate "Celebrate follows, subs, gifted subs, cheers and raids on stream with an animated alert and sound." %}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="dashboard-collection" id="recent-events-overlays" aria-labelledby="recent-events-overlays-title" data-dashboard-section="recent-events">
+            <div class="dashboard-collection__header">
+                <div class="dashboard-collection__title">
+                    <span class="dashboard-collection__icon dashboard-collection__icon--twitch" aria-hidden="true">&#9733;</span>
+                    <div>
+                        <p class="dashboard-label">{% translate "Live events" %}</p>
+                        <h2 id="recent-events-overlays-title">{% translate "Latest events" %}</h2>
+                    </div>
+                </div>
+                <a class="btn action-button" href="{% url 'recent_events_create' %}">{% translate "Create latest events overlay" %}</a>
+            </div>
+
+            {% if recent_events_overlays %}
+                <div class="dashboard-grid">
+                    {% for recent in recent_events_overlays %}
+                        {% url 'recent_events_overlay' recent.public_token as overlay_path %}
+                        <article class="dashboard-card yf-app" data-dashboard-name="{{ recent.display_name|lower }}">
+                            <div class="dashboard-card__preview dashboard-card__preview--timer" aria-label="{% translate 'Preview' %}">
+                                <div
+                                    class="timer-dashboard-preview timer-dashboard-preview--{{ recent.design_template }}"
+                                    style="--preview-background: {{ recent.background_rgba }}; --preview-accent: {{ recent.accent_color }}; --preview-text: {{ recent.text_color }}; --preview-border: {{ recent.border_color }}; --preview-radius: {{ recent.corner_radius }}px;"
+                                >
+                                    <div><small>{% translate "Latest events" %}</small></div>
+                                    <strong>{% blocktranslate count counter=recent.enabled_event_types|length %}{{ counter }} event type{% plural %}{{ counter }} event types{% endblocktranslate %}</strong>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-card__content">
+                                <div class="dashboard-card__heading">
+                                    <div>
+                                        <p class="dashboard-card__type">{% translate "Latest events" %}</p>
+                                        <h3>{{ recent.display_name }}</h3>
+                                    </div>
+                                </div>
+
+                                <dl class="dashboard-card__stats">
+                                    <div><dt>{% translate "Design" %}</dt><dd>{{ recent.get_design_template_display }}</dd></div>
+                                    <div><dt>{% translate "Updated" %}</dt><dd>{{ recent.updated_at|date:"d.m.Y H:i" }}</dd></div>
+                                </dl>
+
+                                {% include "app/partials/_obs_status.html" with overlay=recent %}
+                                <div class="dashboard-card__actions">
+                                    <a class="btn action-button" href="{% url 'recent_events_manage' recent.pk %}">{% translate "Edit" %}</a>
+                                    <a class="btn glass-design" href="{{ overlay_path }}" target="_blank" rel="noopener">
+                                        {% translate "Preview" %}<span class="sr-only"> ({% translate "opens in a new tab" %})</span>
+                                    </a>
+                                    <button class="btn glass-design" type="button" data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ overlay_path }}">{% translate "Copy OBS link" %}</button>
+                                    <details class="dashboard-card__menu">
+                                        <summary class="btn glass-design">{% translate "More" %}</summary>
+                                        <div class="dashboard-card__menu-panel">
+                                            <form class="dashboard-card__action-form" action="{% url 'recent_events_duplicate' recent.pk %}" method="post">
+                                                {% csrf_token %}
+                                                <button class="btn glass-design" type="submit">{% translate "Duplicate" %}</button>
+                                            </form>
+                                            <a class="btn glass-design" href="{% url 'recent_events_export' recent.pk %}">{% translate "Export" %}</a>
+                                            <form
+                                                class="dashboard-card__action-form"
+                                                action="{% url 'recent_events_renew_obs_link' recent.pk %}"
+                                                method="post"
+                                                data-confirm-action="{% translate 'The previous OBS link will stop working immediately. Continue?' %}"
+                                            >
+                                                {% csrf_token %}
+                                                <input type="hidden" name="next" value="{% url 'overlay_dashboard' %}#recent-events-overlays">
+                                                <button class="btn glass-design" type="submit">{% translate "Renew OBS link" %}</button>
+                                            </form>
+                                            <form class="dashboard-card__delete" action="{% url 'recent_events_delete' recent.pk %}" method="post" data-confirm-delete="{% translate 'Delete this latest events overlay?' %}">
+                                                {% csrf_token %}
+                                                <button class="btn dashboard-danger-button" type="submit">{% translate "Delete" %}</button>
+                                            </form>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+                <p class="dashboard-no-matches" data-no-matches hidden>{% translate "No overlays match your search." %}</p>
+            {% else %}
+                <div class="dashboard-empty">
+                    <span class="dashboard-empty__icon" aria-hidden="true">&#9733;</span>
+                    <div>
+                        <h3>{% translate "No latest events overlay yet" %}</h3>
+                        <p>{% translate "Shows who followed, subscribed, cheered or raided last. The names stay until the next event of the same kind." %}</p>
                     </div>
                 </div>
             {% endif %}

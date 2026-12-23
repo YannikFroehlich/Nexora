@@ -250,6 +250,30 @@ urlpatterns = [
         views.timer_remote_control,
         name="timer_remote_control",
     ),
+    path("events/", views.recent_events_list, name="recent_events_list"),
+    path("events/new/", views.recent_events_create, name="recent_events_create"),
+    path("events/<int:pk>/", views.recent_events_manage, name="recent_events_manage"),
+    path("events/<int:pk>/autosave/", views.recent_events_autosave, name="recent_events_autosave"),
+    path(
+        "events/<int:pk>/duplicate/", views.recent_events_duplicate, name="recent_events_duplicate"
+    ),
+    path("events/<int:pk>/export/", views.recent_events_export, name="recent_events_export"),
+    path("events/<int:pk>/delete/", views.recent_events_delete, name="recent_events_delete"),
+    path(
+        "events/<int:pk>/renew-obs-link/",
+        views.recent_events_renew_obs_link,
+        name="recent_events_renew_obs_link",
+    ),
+    path(
+        "overlays/events/<uuid:public_token>/",
+        views.recent_events_overlay,
+        name="recent_events_overlay",
+    ),
+    path(
+        "overlays/events/<uuid:public_token>/state/",
+        views.recent_events_overlay_state,
+        name="recent_events_overlay_state",
+    ),
     path("alerts/", views.twitch_alert_list, name="twitch_alert_list"),
     path("alerts/new/", views.twitch_alert_create, name="twitch_alert_create"),
     path("alerts/<int:pk>/", views.twitch_alert_manage, name="twitch_alert_manage"),

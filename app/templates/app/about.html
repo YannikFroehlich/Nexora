@@ -155,6 +155,18 @@
                     </div>
                 </article>
 
+                <article class="about-tool about-tool--goal">
+                    <div class="about-tool__icon" aria-hidden="true">&#9733;</div>
+                    <div class="about-tool__content">
+                        <p class="about-tool__type">{% translate "Community" %}</p>
+                        <h3>{% translate "Latest events" %}</h3>
+                        <p>{% translate "Shows who followed, subscribed, cheered or raided last. The names stay until the next event of the same kind." %}</p>
+                        <a href="{% url 'overlay_dashboard' %}#recent-events-overlays">
+                            {% translate "Open latest events" %}<span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+
                 <article class="about-tool about-tool--chat">
                     <div class="about-tool__icon" aria-hidden="true">&#128172;</div>
                     <div class="about-tool__content">

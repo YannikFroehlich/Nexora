@@ -115,6 +115,7 @@ def disconnect(owner):
     if connection is None:
         return
     delete_alert_subscriptions(connection)
+    TwitchAlertEvent.objects.filter(owner=owner).delete()
     token = connection.access_token
     if token and settings.TWITCH_CLIENT_ID:
         request = urlrequest.Request(
@@ -624,9 +625,12 @@ def prune_alert_events():
     """Delete expired alert events of all owners, at most once per prune interval."""
     if not cache.add(ALERT_PRUNE_CACHE_KEY, True, ALERT_PRUNE_INTERVAL_SECONDS):
         return
-    TwitchAlertEvent.objects.filter(
+    expired = TwitchAlertEvent.objects.filter(
         created_at__lt=timezone.now() - timedelta(hours=TwitchAlertEvent.RETENTION_HOURS)
-    ).delete()
+    )
+    expired.exclude(pk__in=TwitchAlertEvent.latest_ids()).delete()
+    # The newest event per type stays for the "Latest events" overlay, without the message.
+    expired.exclude(message="").update(message="")
 
 
 def forget_alert_subscription(subscription_id):

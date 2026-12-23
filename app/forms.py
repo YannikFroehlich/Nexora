@@ -19,6 +19,7 @@ from app.models import (
     GOAL_LAYOUT_DIMENSIONS,
     ChatOverlay,
     OverlayAsset,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     ScoreParticipant,
@@ -2064,6 +2065,107 @@ class ChatOverlayForm(forms.ModelForm):
             if login not in logins:
                 logins.append(login)
         return ", ".join(logins)
+
+    def clean_font_family(self):
+        return _selected_font_family(self)
+
+
+class RecentEventsOverlayForm(forms.ModelForm):
+    """Shown event types, labels, layout and design of the "Latest events" overlay."""
+
+    class Meta:
+        model = RecentEventsOverlay
+        fields = (
+            "name",
+            "show_follow",
+            "show_subscription",
+            "show_gift",
+            "show_cheer",
+            "show_raid",
+            "follow_label",
+            "subscription_label",
+            "gift_label",
+            "cheer_label",
+            "raid_label",
+            "show_icons",
+            "layout",
+            "design_template",
+            "background_color",
+            "background_opacity",
+            "text_color",
+            "accent_color",
+            "border_color",
+            "border_width",
+            "corner_radius",
+            "font_size",
+            "shadow_enabled",
+            "font_family",
+            "font_asset",
+            "logo_asset",
+            "background_asset",
+        )
+        labels = {
+            "name": _("Overlay name"),
+            "show_follow": _("Follows"),
+            "show_subscription": _("Subscriptions and resubs"),
+            "show_gift": _("Gifted subs"),
+            "show_cheer": _("Cheers"),
+            "show_raid": _("Raids"),
+            "follow_label": _("Label for follows"),
+            "subscription_label": _("Label for subscriptions"),
+            "gift_label": _("Label for gifted subs"),
+            "cheer_label": _("Label for cheers"),
+            "raid_label": _("Label for raids"),
+            "show_icons": _("Show icons"),
+            "layout": _("Layout"),
+            "design_template": _("Design template"),
+            "background_color": _("Background color"),
+            "background_opacity": _("Background opacity"),
+            "text_color": _("Text color"),
+            "accent_color": _("Accent color"),
+            "border_color": _("Border color"),
+            "border_width": _("Border width"),
+            "corner_radius": _("Corner radius"),
+            "font_size": _("Text size"),
+            "shadow_enabled": _("Text shadow"),
+        }
+        widgets = {
+            "name": forms.TextInput(
+                attrs={"class": BASE_INPUT_CLASS, "placeholder": _("Latest events")}
+            ),
+            "layout": forms.Select(attrs={"class": SELECT_CLASS}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "background_color": ColorInput(),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "border_color": ColorInput(),
+            **{
+                name: forms.NumberInput(
+                    attrs={"class": BASE_INPUT_CLASS, "min": minimum, "max": maximum, "step": 1}
+                )
+                for name, minimum, maximum in (
+                    ("background_opacity", 0, 100),
+                    ("border_width", 0, 8),
+                    ("corner_radius", 0, 48),
+                    ("font_size", 12, 60),
+                )
+            },
+        }
+
+    def __init__(self, *args, **kwargs):
+        asset_owner = kwargs.pop("asset_owner", None)
+        super().__init__(*args, **kwargs)
+        _configure_branding_fields(self, asset_owner)
+        self.fields["name"].required = False
+        for kind, label in RecentEventsOverlay.DEFAULT_LABELS.items():
+            self.fields[f"{kind}_label"].widget = forms.TextInput(
+                attrs={"class": BASE_INPUT_CLASS, "maxlength": 40, "placeholder": label}
+            )
+        if not self.is_bound and self.instance.pk is None:
+            self.initial["name"] = _("Latest events")
+
+    def clean_name(self):
+        return self.cleaned_data["name"].strip() or "Latest events"
 
     def clean_font_family(self):
         return _selected_font_family(self)

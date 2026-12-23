@@ -53,9 +53,9 @@ Hourly production job for Twitch token validation: `python manage.py validate_tw
 
 ### Overlay types
 
-Eight parallel overlay families, each an independent model + editor + public page:
+Nine parallel overlay families, each an independent model + editor + public page:
 `SpotifyOverlay` (`/spotify/`), `TwitchGoalOverlay` (`/goals/`), `TwitchAlertOverlay`
-(`/alerts/`), `ScoreOverlay` (`/scores/`), `TimerOverlay` (`/timers/`), `SceneOverlay`
+(`/alerts/`), `RecentEventsOverlay` (`/events/`), `ScoreOverlay` (`/scores/`), `TimerOverlay` (`/timers/`), `SceneOverlay`
 (`/scenes/`), `ChatOverlay` (`/chats/`), `WinChallenge` (+ `WinChallengeGame`, `/winchallenges/`). `SceneOverlay` is a full-screen
 1920 × 1080 Starting soon / BRB / Ending scene; it and `ChatOverlay` reuse the `timer-*` editor
 layout classes from `timer.css`. `ChatOverlay` stores only channel, filters and design: the OBS
@@ -64,7 +64,9 @@ FrankerFaceZ emotes and badge images (via `api.ivr.fi`) client-side, so no Twitc
 `TwitchAlertOverlay` is fed by Twitch EventSub webhooks: `POST /twitch/eventsub/`
 (`twitch_eventsub_callback`) verifies the HMAC signature with `twitch_api.eventsub_secret()`
 (derived from `SECRET_KEY`) and stores `TwitchAlertEvent` rows per owner; every alert overlay of
-that owner polls them and plays events newer than the last one it saw. Subscriptions are created
+that owner polls them and plays events newer than the last one it saw. `RecentEventsOverlay` shows the
+newest real event per type; `prune_alert_events()` keeps exactly those rows (without the message) and
+deletes the rest after 24 hours. Subscriptions are created
 with an app access token by `sync_alert_subscriptions()` and tracked in
 `TwitchConnection.eventsub_subscriptions`. Twitch only delivers to a public HTTPS callback, which is
 derived from `TWITCH_REDIRECT_URI`'s origin; locally, use the editor's test alerts.

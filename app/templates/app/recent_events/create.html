@@ -1,0 +1,259 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% if is_create %}{% translate "Create latest events overlay" %}{% else %}{{ overlay.display_name }}{% endif %} • Nexora{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/timer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/recent-events.css' %}">
+    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+    <nav class="breadcrumbs" aria-label="{% translate 'Breadcrumb' %}">
+        <ol>
+            <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+            <li><a href="{% url 'overlay_dashboard' %}#recent-events-overlays">{% translate "My overlays" %}</a></li>
+            <li aria-current="page">{% if is_create %}{% translate "Create" %}{% else %}{% translate "Edit" %}{% endif %}</li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <div
+        class="timer-page page-enter"
+        data-events-editor
+        data-overlay-branding-editor
+        data-editor-state
+        data-editor-create="{{ is_create|yesno:'true,false' }}"
+        data-editor-draft-key="nexora:draft:recent-events:{{ user.pk }}:{% if is_create %}new{% else %}{{ overlay.pk }}{% endif %}"
+        data-status-saved="{% if is_create %}{% translate 'No unsaved changes' %}{% else %}{% translate 'All changes saved' %}{% endif %}"
+        data-status-unsaved="{% translate 'Unsaved changes' %}"
+        data-status-saving="{% translate 'Saving changes...' %}"
+        data-status-failed="{% translate 'Autosave failed. Use the save button to try again.' %}"
+        data-status-draft-saved="{% translate 'Draft saved locally' %}"
+        data-status-draft-restored="{% translate 'Local draft restored' %}"
+    >
+        <section class="timer-hero" aria-labelledby="events-editor-title">
+            <div>
+                <p class="timer-kicker"><span>Nexora</span> {% translate "Latest events" %}</p>
+                <h1 id="events-editor-title">
+                    {% if is_create %}{% translate "Create latest events overlay" %}{% else %}{% translate "Edit latest events overlay" %}{% endif %}
+                </h1>
+                <p>{% translate "Shows who followed, subscribed, cheered or raided last. The names stay until the next event of the same kind." %}</p>
+            </div>
+            <a class="btn glass-design" href="{% url 'overlay_dashboard' %}#recent-events-overlays">{% translate "Back to my overlays" %}</a>
+        </section>
+
+        {% include "app/partials/_editor_state_toolbar.html" %}
+
+        {% if messages %}
+            <div class="timer-messages" role="status" aria-live="polite" aria-atomic="true">
+                {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="timer-editor-layout">
+            <div class="timer-editor-sidebar">
+                {% if not is_create %}
+                    <section class="timer-panel alert-connection" aria-labelledby="events-connection-title">
+                        <div class="timer-panel__heading">
+                            <span aria-hidden="true">01</span>
+                            <div>
+                                <p class="timer-kicker">{% translate "Twitch" %}</p>
+                                <h2 id="events-connection-title">{% translate "Connection" %}</h2>
+                            </div>
+                        </div>
+                        {% include "app/partials/_twitch_events_connection.html" %}
+                    </section>
+                {% endif %}
+
+                <form
+                    class="timer-form"
+                    method="post"
+                    novalidate
+                    data-events-form
+                    data-editor-state-form
+                    data-editor-form-key="recent-events"
+                    {% if not is_create %}data-autosave-url="{% url 'recent_events_autosave' overlay.pk %}"{% endif %}
+                >
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}<div class="timer-form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+                    <section class="timer-panel" aria-labelledby="events-content-title">
+                        <div class="timer-panel__heading">
+                            <span aria-hidden="true">{% if is_create %}01{% else %}02{% endif %}</span>
+                            <div>
+                                <p class="timer-kicker">{% translate "Content" %}</p>
+                                <h2 id="events-content-title">{% translate "Events and labels" %}</h2>
+                            </div>
+                        </div>
+
+                        <div class="timer-field">
+                            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                            {{ form.name }}{{ form.name.errors }}
+                        </div>
+
+                        <fieldset class="alert-fieldset">
+                            <legend>{% translate "Show" %}</legend>
+                            <div class="timer-toggles">
+                                {% for field in form %}
+                                    {% if field.name == "show_follow" or field.name == "show_subscription" or field.name == "show_gift" or field.name == "show_cheer" or field.name == "show_raid" %}
+                                        <label class="yf-switch" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+
+                        <div class="timer-field-grid">
+                            {% for field in form %}
+                                {% if field.name == "follow_label" or field.name == "subscription_label" or field.name == "gift_label" or field.name == "cheer_label" or field.name == "raid_label" %}
+                                    <div class="timer-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                        {{ field }}{{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class="timer-toggles">
+                            <label class="yf-switch" for="{{ form.show_icons.id_for_label }}">{{ form.show_icons }}<span>{{ form.show_icons.label }}</span></label>
+                        </div>
+                    </section>
+
+                    <section class="timer-panel" aria-labelledby="events-design-title">
+                        <div class="timer-panel__heading">
+                            <span aria-hidden="true">{% if is_create %}02{% else %}03{% endif %}</span>
+                            <div>
+                                <p class="timer-kicker">{% translate "Appearance" %}</p>
+                                <h2 id="events-design-title">{% translate "Overlay design" %}</h2>
+                            </div>
+                        </div>
+
+                        <div class="timer-field-grid">
+                            {% for field in form %}
+                                {% if field.name == "layout" or field.name == "design_template" %}
+                                    <div class="timer-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                        {{ field }}{{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <div class="timer-field-grid timer-field-grid--colors">
+                            {% for field in form %}
+                                {% if field.name == "background_color" or field.name == "text_color" or field.name == "accent_color" or field.name == "border_color" %}
+                                    <div class="timer-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                        {{ field }}{{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <div class="timer-field-grid">
+                            {% for field in form %}
+                                {% if field.name == "background_opacity" or field.name == "border_width" or field.name == "corner_radius" or field.name == "font_size" %}
+                                    <div class="timer-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                        {{ field }}{{ field.errors }}
+                                        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <div class="timer-toggles">
+                            <label class="yf-switch" for="{{ form.shadow_enabled.id_for_label }}">{{ form.shadow_enabled }}<span>{{ form.shadow_enabled.label }}</span></label>
+                        </div>
+
+                        {% include "app/partials/_overlay_branding_controls.html" with branding_form=form overlay=overlay overlay_type="recent_events" %}
+
+                        <button class="btn action-button timer-save" type="submit">
+                            {% if is_create %}{% translate "Create latest events overlay" %}{% else %}{% translate "Save latest events overlay" %}{% endif %}
+                        </button>
+                    </section>
+                </form>
+
+                <form id="overlay-asset-upload-form" action="{% url 'overlay_asset_upload' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                </form>
+
+                {% if not is_create %}
+                    <section class="timer-panel" aria-labelledby="events-obs-title">
+                        <div class="timer-panel__heading">
+                            <span aria-hidden="true">04</span>
+                            <div>
+                                <p class="timer-kicker">{% translate "Browser source" %}</p>
+                                <h2 id="events-obs-title">{% translate "OBS Link" %}</h2>
+                            </div>
+                        </div>
+                        <div class="timer-obs-copy">
+                            <input class="yf-input" type="text" value="{{ obs_url }}" readonly data-obs-url>
+                            <button class="btn action-button" type="button" data-copy-url="{{ obs_url }}">{% translate "Copy OBS Link" %}</button>
+                        </div>
+                        <form
+                            class="obs-link-renew-form"
+                            action="{% url 'recent_events_renew_obs_link' overlay.pk %}"
+                            method="post"
+                            data-confirm-action="{% translate 'The previous OBS link will stop working immediately. Continue?' %}"
+                        >
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{% url 'recent_events_manage' overlay.pk %}">
+                            <button class="btn glass-design" type="submit">{% translate "Renew OBS link" %}</button>
+                        </form>
+                        <p>{% blocktranslate with width=1920 height=120 %}Recommended browser-source size: {{ width }} × {{ height }} pixels.{% endblocktranslate %}</p>
+                        <div class="timer-danger-zone">
+                            <a class="btn glass-design" href="{% url 'recent_events_overlay' overlay.public_token %}" target="_blank" rel="noopener">{% translate "Open preview" %}</a>
+                            <form action="{% url 'recent_events_delete' overlay.pk %}" method="post" data-confirm-delete="{% translate 'Delete this latest events overlay?' %}">
+                                {% csrf_token %}
+                                <button class="btn timer-danger-button" type="submit">{% translate "Delete" %}</button>
+                            </form>
+                        </div>
+                    </section>
+                    <form id="overlay-preset-save-form" action="{% url 'preset_save' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="overlay_type" value="recent_events">
+                        <input type="hidden" name="pk" value="{{ overlay.pk }}">
+                    </form>
+                    <form
+                        id="overlay-preset-apply-form"
+                        action="{% url 'preset_apply' overlay_type='recent_events' pk=overlay.pk %}"
+                        method="post"
+                        data-confirm-action="{% translate 'This replaces the current font, images, colors, border and corner radius. Continue?' %}"
+                    >
+                        {% csrf_token %}
+                    </form>
+                {% endif %}
+            </div>
+
+            <aside class="timer-preview-panel" aria-labelledby="events-preview-title">
+                <div class="timer-preview-panel__heading">
+                    <div>
+                        <p class="timer-kicker">{% translate "Live preview" %}</p>
+                        <h2 id="events-preview-title">{% translate "Overlay preview" %}</h2>
+                    </div>
+                </div>
+                <div class="timer-preview-stage">
+                    {% include "app/partials/_recent_events_overlay.html" with overlay=overlay %}
+                </div>
+            </aside>
+        </div>
+
+        {% if not is_create %}
+            {% include "app/partials/_overlay_version_history.html" with overlay=overlay %}
+        {% endif %}
+
+        <p class="timer-toast" data-copy-toast role="status" aria-live="polite" aria-atomic="true" hidden>{% translate "OBS link copied" %}</p>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/overlay-branding.js' %}"></script>
+    <script src="{% static 'js/recent-events.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/editor-state.js' %}"></script>
+{% endblock %}

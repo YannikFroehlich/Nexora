@@ -8,6 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from app.models import (
     ChatOverlay,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     SpotifyOverlay,
@@ -61,6 +62,10 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         self.alerts = TwitchAlertOverlay.objects.create(
             owner=self.user,
             name="Browser Alerts",
+        )
+        self.recent_events = RecentEventsOverlay.objects.create(
+            owner=self.user,
+            name="Browser Events",
         )
 
         self.client.force_login(self.user)
@@ -205,6 +210,11 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
                 reverse("twitch_alert_overlay", args=[self.alerts.public_token]),
                 "[data-alert-source]",
                 "[data-alert-overlay]",
+            ),
+            (
+                reverse("recent_events_overlay", args=[self.recent_events.public_token]),
+                "[data-events-source]",
+                "[data-events-overlay]",
             ),
         )
 

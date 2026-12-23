@@ -1,0 +1,15 @@
+{% load i18n %}
+
+{% if overlay.font_asset_id %}
+    <style>@font-face { font-family: "NexoraUploadedOverlayFont"; src: url("{{ overlay.font_asset.public_url }}"); font-display: swap; }</style>
+{% endif %}
+{{ overlay.state_payload|json_script:"recent-events-initial-state" }}
+
+<section
+    class="events-overlay"
+    data-events-overlay
+    data-overlay-branding-root
+    aria-label="{% translate 'Latest events' %}"
+>
+    <div class="events-overlay__entries" data-events-entries></div>
+</section>
