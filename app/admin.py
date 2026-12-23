@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
     ModeratorAccess,
     OverlayAsset,
@@ -288,6 +289,14 @@ class ModeratorAccessAdmin(admin.ModelAdmin):
 @admin.register(RecentEventsOverlay)
 class RecentEventsOverlayAdmin(admin.ModelAdmin):
     list_display = ("display_name", "owner", "layout", "design_template", "updated_at")
+    list_filter = ("design_template", "owner")
+    search_fields = ("name", "public_token", "owner__username")
+    readonly_fields = ("public_token", "created_at", "updated_at")
+
+
+@admin.register(ChatGameOverlay)
+class ChatGameOverlayAdmin(admin.ModelAdmin):
+    list_display = ("display_name", "owner", "mode", "design_template", "updated_at")
     list_filter = ("design_template", "owner")
     search_fields = ("name", "public_token", "owner__username")
     readonly_fields = ("public_token", "created_at", "updated_at")

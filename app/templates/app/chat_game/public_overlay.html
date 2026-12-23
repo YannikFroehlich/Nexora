@@ -1,0 +1,27 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'de' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="{% static 'css/chat-game.css' %}">
+    <link rel="stylesheet" href="{% static 'css/overlay-shared.css' %}">
+    <title>{{ overlay.display_name }}</title>
+</head>
+<body
+    class="game-overlay-source"
+    data-game-source
+    data-command-url="{% url 'chat_game_command' overlay.public_token %}"
+    data-storage-key="nexora:chat-game:{{ overlay.pk }}"
+    data-state-url="{% url 'chat_game_overlay_state' overlay.public_token %}"
+>
+    {% include "app/partials/_chat_game_overlay.html" with overlay=overlay %}
+    <script src="{% static 'js/polling.js' %}"></script>
+    <script src="{% static 'js/twitch-irc.js' %}"></script>
+    <script src="{% static 'js/overlay-branding.js' %}"></script>
+    <script src="{% static 'js/chat-game.js' %}"></script>
+</body>
+</html>

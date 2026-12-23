@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 from app import overlay_transfer
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
     RecentEventsOverlay,
     SceneOverlay,
@@ -34,6 +35,7 @@ MODEL_BY_TYPE = {
     overlay_transfer.CHAT_TYPE: ChatOverlay,
     overlay_transfer.TWITCH_ALERT_TYPE: TwitchAlertOverlay,
     overlay_transfer.RECENT_EVENTS_TYPE: RecentEventsOverlay,
+    overlay_transfer.CHAT_GAME_TYPE: ChatGameOverlay,
 }
 
 
@@ -47,6 +49,7 @@ TYPE_LABELS = {
     overlay_transfer.CHAT_TYPE: _("Chats"),
     overlay_transfer.TWITCH_ALERT_TYPE: _("Twitch Alerts"),
     overlay_transfer.RECENT_EVENTS_TYPE: _("Latest events"),
+    overlay_transfer.CHAT_GAME_TYPE: _("Chat games"),
 }
 
 

@@ -157,6 +157,15 @@ Show who followed, subscribed, cheered or raided last.
 - Side by side, as a list, or one after another
 - Uses the same EventSub webhooks as the alerts; the newest event of each type stays after the 24-hour cleanup, without its message
 
+### 🎡 Chat Games overlay
+
+Let viewers join a wheel of fortune or a raffle in chat, and let moderators control overlays with commands.
+
+- Viewers join with `!join`; you or a moderator draw with `!draw` and start over with `!reset` (all commands can be changed)
+- Up to six own commands such as `!win` or `!death` that count wins and scores, control timers or switch scenes
+- Reads the chat anonymously in OBS; the names of the entrants stay in OBS
+- The OBS link can run the configured commands, so keep it private and renew it if it leaks
+
 ### 🛡️ Moderator access
 
 Let moderators control chosen score, timer, scene and Win Challenge overlays without an account.
@@ -510,6 +519,7 @@ Nexora/
 │   ├── views/               # Feature-oriented HTTP views
 │   │   ├── account.py       # Account settings and deletion
 │   │   ├── chat.py          # Twitch Chat editor and public overlay views
+│   │   ├── chat_game.py     # Wheel, raffle, and chat command endpoint
 │   │   ├── common.py        # Shared OBS, ETag, export, and response helpers
 │   │   ├── dashboard.py     # Shared overlay dashboard and imports
 │   │   ├── moderators.py    # Moderator links and their control page

@@ -1,0 +1,22 @@
+{% load i18n %}
+
+{% if overlay.font_asset_id %}
+    <style>@font-face { font-family: "NexoraUploadedOverlayFont"; src: url("{{ overlay.font_asset.public_url }}"); font-display: swap; }</style>
+{% endif %}
+{{ overlay.state_payload|json_script:"chat-game-initial-state" }}
+
+<section
+    class="game-overlay"
+    data-game-overlay
+    data-overlay-branding-root
+    data-mode="{{ overlay.mode }}"
+    aria-label="{% translate 'Chat games' %}"
+>
+    <p class="game-title" data-game-title></p>
+    <div class="game-wheel" data-game-wheel>
+        <canvas width="800" height="800" data-game-canvas></canvas>
+    </div>
+    <p class="game-slot" data-game-slot>?</p>
+    <p class="game-winner" data-game-winner role="status" hidden><span>{% translate "Winner" %}</span><strong></strong></p>
+    <p class="game-count"><strong data-game-count>0</strong> {% translate "entrants" %}</p>
+</section>

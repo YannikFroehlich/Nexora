@@ -167,6 +167,18 @@
                     </div>
                 </article>
 
+                <article class="about-tool about-tool--goal">
+                    <div class="about-tool__icon" aria-hidden="true">&#9733;</div>
+                    <div class="about-tool__content">
+                        <p class="about-tool__type">{% translate "Community" %}</p>
+                        <h3>{% translate "Chat games" %}</h3>
+                        <p>{% translate "Viewers join a wheel of fortune or a raffle in chat, and moderators control your other overlays with commands." %}</p>
+                        <a href="{% url 'overlay_dashboard' %}#chat-game-overlays">
+                            {% translate "Open chat games" %}<span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+
                 <article class="about-tool about-tool--chat">
                     <div class="about-tool__icon" aria-hidden="true">&#128172;</div>
                     <div class="about-tool__content">

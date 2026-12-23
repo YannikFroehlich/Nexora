@@ -2523,6 +2523,10 @@ class SceneOverlay(OverlayBrandingMixin, models.Model):
         }
 
 
+chat_command_validator = RegexValidator(
+    r"^!?\w{1,24}$",
+    _("Use one word, for example !join."),
+)
 twitch_login_validator = RegexValidator(
     regex=r"^[a-z0-9_]{0,25}$",
     message=_("Enter a Twitch channel name: letters, digits and underscores only."),
@@ -3090,6 +3094,144 @@ class RecentEventsOverlay(OverlayBrandingMixin, models.Model):
                 "layout": self.layout,
                 "template": self.design_template,
                 "show_icons": self.show_icons,
+                "background_rgba": self.background_rgba,
+                "text_color": self.text_color,
+                "accent_color": self.accent_color,
+                "border_color": self.border_color,
+                "border_width": self.border_width,
+                "corner_radius": self.corner_radius,
+                "font_size": self.font_size,
+                "shadow_enabled": self.shadow_enabled,
+                **self.branding_payload(),
+            },
+        }
+
+
+class ChatGameOverlay(OverlayBrandingMixin, models.Model):
+    """Wheel or raffle that viewers join in chat, plus chat commands for moderators.
+
+    The OBS page reads the chat itself and keeps the entrants in its browser; the server never
+    stores viewer names. `commands` maps chat commands to control actions of other overlays, so
+    the OBS link can run exactly those actions.
+    """
+
+    DEFAULT_NAME = _("Chat games")
+    MAX_COMMANDS = 6
+    KEPT_COMMAND_IDS = 50
+
+    TEMPLATE_MINIMAL = "minimal"
+    TEMPLATE_GLASS = "glass"
+    TEMPLATE_NEON = "neon"
+    DESIGN_TEMPLATE_CHOICES = (
+        (TEMPLATE_MINIMAL, _("Minimal")),
+        (TEMPLATE_GLASS, _("Glass")),
+        (TEMPLATE_NEON, _("Neon")),
+    )
+
+    MODE_WHEEL = "wheel"
+    MODE_RAFFLE = "raffle"
+    MODE_COMMANDS = "commands"
+    MODE_CHOICES = (
+        (MODE_WHEEL, _("Wheel of fortune")),
+        (MODE_RAFFLE, _("Raffle")),
+        (MODE_COMMANDS, _("Chat commands only (nothing visible)")),
+    )
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="chat_game_overlays",
+        blank=True,
+        null=True,
+    )
+    public_token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True, db_index=True)
+    name = models.CharField(max_length=120, default="Chat games", blank=True)
+    channel = models.CharField(max_length=25, blank=True, validators=[twitch_login_validator])
+
+    mode = models.CharField(max_length=20, choices=MODE_CHOICES, default=MODE_WHEEL)
+    title = models.CharField(max_length=80, blank=True)
+    join_command = models.CharField(
+        max_length=25, default="!join", validators=[chat_command_validator]
+    )
+    draw_command = models.CharField(
+        max_length=25, default="!draw", validators=[chat_command_validator]
+    )
+    reset_command = models.CharField(
+        max_length=25, default="!reset", validators=[chat_command_validator]
+    )
+    max_entries = models.PositiveSmallIntegerField(
+        default=200, validators=[MinValueValidator(2), MaxValueValidator(1000)]
+    )
+    spin_seconds = models.PositiveSmallIntegerField(
+        default=8, validators=[MinValueValidator(2), MaxValueValidator(20)]
+    )
+    remove_winner = models.BooleanField(default=True)
+    commands = models.JSONField(default=list, blank=True)
+    recent_command_ids = models.JSONField(default=list, blank=True, editable=False)
+
+    design_template = models.CharField(
+        max_length=20, choices=DESIGN_TEMPLATE_CHOICES, default=TEMPLATE_GLASS
+    )
+    background_color = models.CharField(
+        max_length=7, default="#0b1020", validators=[hex_color_validator]
+    )
+    background_opacity = models.PositiveSmallIntegerField(
+        default=86, validators=[MinValueValidator(0), MaxValueValidator(100)]
+    )
+    text_color = models.CharField(max_length=7, default="#f8fafc", validators=[hex_color_validator])
+    accent_color = models.CharField(
+        max_length=7, default="#9146ff", validators=[hex_color_validator]
+    )
+    border_color = models.CharField(
+        max_length=7, default="#a78bfa", validators=[hex_color_validator]
+    )
+    border_width = models.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(0), MaxValueValidator(8)]
+    )
+    corner_radius = models.PositiveSmallIntegerField(
+        default=18, validators=[MinValueValidator(0), MaxValueValidator(48)]
+    )
+    font_size = models.PositiveSmallIntegerField(
+        default=24, validators=[MinValueValidator(12), MaxValueValidator(60)]
+    )
+    shadow_enabled = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-updated_at", "-created_at")
+
+    def __str__(self):
+        return str(self.display_name)
+
+    @property
+    def display_name(self):
+        return self.name or self.DEFAULT_NAME
+
+    @property
+    def background_rgba(self):
+        return hex_color_rgba(self.background_color, self.background_opacity)
+
+    def state_payload(self):
+        return {
+            "name": self.display_name,
+            "channel": self.channel,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else "",
+            "settings": {
+                "mode": self.mode,
+                "title": self.title.strip()
+                or _("Write %(command)s in chat to join") % {"command": self.join_command},
+                "join_command": self.join_command,
+                "draw_command": self.draw_command,
+                "reset_command": self.reset_command,
+                "max_entries": self.max_entries,
+                "spin_seconds": self.spin_seconds,
+                "remove_winner": self.remove_winner,
+                "commands": [command["text"] for command in self.commands],
+            },
+            "design": {
+                "template": self.design_template,
                 "background_rgba": self.background_rgba,
                 "text_color": self.text_color,
                 "accent_color": self.accent_color,
