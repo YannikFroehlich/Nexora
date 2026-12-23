@@ -57,12 +57,14 @@ from app.models import (
     SpotifyConnection,
     SpotifyOverlay,
     TimerOverlay,
+    TwitchAlertOverlay,
     TwitchConnection,
     TwitchGoalOverlay,
     WinChallenge,
     WinChallengeGame,
     score_elements_for_layout,
 )
+from app.views import presets as preset_views
 
 User = get_user_model()
 
@@ -522,8 +524,8 @@ class OverlayDashboardTests(TestCase):
         content = response.content.decode()
 
         self.assertNotContains(response, 'class="dashboard-starter"')
-        self.assertContains(response, "data-dashboard-section", count=8)
-        self.assertContains(response, 'class="dashboard-empty"', count=7)
+        self.assertContains(response, "data-dashboard-section", count=10)
+        self.assertContains(response, 'class="dashboard-empty"', count=9)
         self.assertContains(response, 'class="dashboard-jumps"')
         for url_name in self.CREATE_URL_NAMES:
             self.assertEqual(content.count(f'href="{reverse(url_name)}"'), 1)
@@ -1560,6 +1562,63 @@ class OverlayPresetTests(TestCase):
         # Score allows up to 24/80, so the TwitchGoal source values fit unclamped.
         self.assertEqual(score.border_width, 24)
         self.assertEqual(score.corner_radius, 80)
+
+    def test_every_look_is_valid_for_every_overlay_type(self):
+        overlays = [
+            model.objects.create(owner=self.user)
+            for overlay_type, model in overlay_presets.MODEL_BY_TYPE.items()
+            if overlay_type != overlay_transfer.SCORE_TYPE
+        ]
+        overlays.append(self.score_with_participants())
+        for look in overlay_presets.LOOKS:
+            for overlay in overlays:
+                with self.subTest(look=look.slug, overlay=type(overlay).__name__):
+                    self.assertTrue(preset_views.apply_with_history(overlay, look))
+                    # The restored version must pass the overlay's own form as well.
+                    version = overlay_versions.versions_for(overlay).first()
+                    overlay_versions.restore_version(overlay, version)
+
+    def test_look_applies_to_all_overlays_and_can_be_undone(self):
+        logo = OverlayAsset.objects.create(
+            owner=self.user, name="Logo", kind=OverlayAsset.KIND_IMAGE, file=uploaded_png()
+        )
+        spotify = SpotifyOverlay.objects.create(owner=self.user, logo_asset=logo)
+        foreign = TimerOverlay.objects.create(owner=self.other_user)
+        score = self.score_with_participants()
+        before = spotify.elements
+
+        response = self.client.post(
+            reverse("preset_use"), {"look": "retro", "target": "all"}, follow=True
+        )
+
+        self.assertContains(response, "auf 3 Overlays angewendet")
+        for overlay in (spotify, score, self.goal, foreign):
+            overlay.refresh_from_db()
+        self.assertEqual({spotify.background_color, score.background_color}, {"#1c1206"})
+        self.assertEqual((self.goal.text_color, spotify.font_family), ("#ffd9a0", "courier"))
+        self.assertEqual(spotify.logo_asset, logo)
+        self.assertNotEqual(foreign.background_color, "#1c1206")
+        progress = next(item for item in spotify.elements if item["type"] == "progress")
+        self.assertEqual(progress["color"], "#ff9d2e")
+
+        original = overlay_versions.versions_for(spotify).last()
+        overlay_versions.restore_version(spotify, original)
+        spotify.refresh_from_db()
+        self.assertEqual(spotify.elements, before)
+
+    def test_template_use_rejects_unknown_and_foreign_targets(self):
+        foreign = TimerOverlay.objects.create(owner=self.other_user)
+        foreign_preset = OverlayPreset.objects.create(owner=self.other_user, name="X", style={})
+        goal = f"twitch_goal:{self.goal.pk}"
+        for data in (
+            {"look": "nope", "target": "all"},
+            {"look": "neon", "target": f"timer:{foreign.pk}"},
+            {"look": "neon"},
+            {"preset_id": foreign_preset.pk, "target": goal},
+            {"target": goal},
+        ):
+            with self.subTest(data=data):
+                self.assertEqual(self.client.post(reverse("preset_use"), data).status_code, 404)
 
     def test_apply_clamps_values_to_the_target_types_own_bounds(self):
         preset = OverlayPreset.objects.create(
@@ -2712,6 +2771,42 @@ class SpotifyOverlayEndpointTests(TestCase):
         data.update(updates)
         return data
 
+    def test_effect_settings_reach_the_public_state_and_survive_transfer(self):
+        self.client.post(
+            reverse("spotify_autosave", args=[self.overlay.pk]),
+            self.spotify_form_data(
+                accent_from_cover="on",
+                scroll_long_text="on",
+                show_only_on_change="on",
+                visible_seconds=15,
+            ),
+        )
+        self.overlay.refresh_from_db()
+        state = self.client.get(
+            reverse("spotify_overlay_state", args=[self.overlay.public_token])
+        ).json()
+        self.assertTrue(state["accent_from_cover"] and state["show_only_on_change"])
+        self.assertEqual((state["visible_seconds"], state["hide_when_paused"]), (15, False))
+        page = self.client.get(reverse("spotify_overlay", args=[self.overlay.public_token]))
+        self.assertContains(page, "spotify-overlay-canvas is-hidden")
+
+        payload = overlay_transfer.spotify_export_payload(self.overlay)
+        self.assertEqual(
+            overlay_transfer.import_payload(payload, self.overlay.owner).visible_seconds, 15
+        )
+        for name in overlay_transfer.SPOTIFY_ADDED_FIELDS:
+            del payload["overlay"][name]
+        old = overlay_transfer.import_payload(payload, self.overlay.owner)
+        self.assertEqual((old.visible_seconds, old.accent_from_cover), (10, False))
+
+    def test_visible_seconds_are_limited(self):
+        response = self.client.post(
+            reverse("spotify_autosave", args=[self.overlay.pk]),
+            self.spotify_form_data(visible_seconds=600),
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("visible_seconds", response.json()["errors"])
+
     @override_settings(SPOTIFY_CLIENT_ID="client-id", SPOTIFY_CLIENT_SECRET="client-secret")
     def test_list_and_manage_pages_show_saved_overlay(self):
         list_response = self.client.get(reverse("overlay_dashboard"))
@@ -3689,6 +3784,70 @@ class TimerOverlayEndpointTests(TestCase):
         self.assertEqual(reset_response.status_code, 200)
         self.assertEqual(self.timer.accumulated_seconds, 0)
         self.assertIsNone(self.timer.started_at)
+
+    def control(self, action):
+        response = self.client.post(
+            reverse("timer_control", args=[self.timer.pk]), {"action": action}
+        )
+        self.timer.refresh_from_db()
+        return response.json()
+
+    def test_minutes_can_be_added_and_removed_live(self):
+        self.assertEqual(self.control("add5")["display_seconds"], 600)
+        self.assertEqual(self.control("sub1")["display_seconds"], 540)
+        self.assertEqual(self.timer.duration_seconds, 300)
+        for _index in range(12):
+            state = self.control("sub1")
+        self.assertLessEqual(state["display_seconds"], 1)
+        self.assertEqual(self.control("reset")["display_seconds"], 300)
+
+    def test_finished_countdown_continues_with_exactly_the_added_time(self):
+        TimerOverlay.objects.filter(pk=self.timer.pk).update(
+            is_running=True, started_at=timezone.now() - timedelta(hours=2)
+        )
+
+        state = self.control("add1")
+
+        self.assertEqual(state["display_seconds"], 60)
+        self.assertTrue(state["is_running"])
+        self.assertEqual(state["duration_seconds"], 360)
+
+    def test_saving_the_editor_keeps_time_added_in_the_meantime(self):
+        stale = TimerOverlay.objects.get(pk=self.timer.pk)
+        TimerOverlay.objects.filter(pk=self.timer.pk).update(bonus_seconds=300)
+        form = TimerOverlayForm(data=self.timer_form_data(name="Renamed"), instance=stale)
+        self.assertTrue(form.is_valid(), form.errors)
+
+        form.save()
+
+        self.timer.refresh_from_db()
+        self.assertEqual((self.timer.name, self.timer.bonus_seconds), ("Renamed", 300))
+
+    def test_subathon_settings_survive_versions_and_transfer_and_old_files_get_defaults(self):
+        self.client.post(
+            reverse("timer_autosave", args=[self.timer.pk]),
+            self.timer_form_data(
+                subathon_enabled="on",
+                subscription_seconds=120,
+                gift_seconds="",
+                bits_seconds=30,
+                end_text="Danke!",
+                end_effect="confetti",
+            ),
+        )
+        self.timer.refresh_from_db()
+        self.assertEqual((self.timer.subscription_seconds, self.timer.gift_seconds), (120, 0))
+
+        payload = overlay_transfer.timer_export_payload(self.timer)
+        imported = overlay_transfer.import_payload(payload, self.user)
+        self.assertTrue(imported.subathon_enabled)
+        self.assertEqual((imported.end_text, imported.end_effect), ("Danke!", "confetti"))
+
+        for name in ("subathon_enabled", "gift_seconds", "end_text", "end_effect"):
+            del payload["overlay"][name]
+        old = overlay_transfer.import_payload(payload, self.user)
+        self.assertFalse(old.subathon_enabled)
+        self.assertEqual((old.gift_seconds, old.end_effect), (300, "none"))
 
     def test_public_state_does_not_expose_owner_or_public_token(self):
         self.client.logout()
@@ -4870,6 +5029,52 @@ class PublicStateConditionalRequestTests(TestCase):
                 self.assertEqual(first_response.status_code, 200)
                 self.assertEqual(conditional_response.status_code, 304)
                 self.assertEqual(conditional_response.content, b"")
+
+    def test_only_obs_polls_mark_every_overlay_type_as_live(self):
+        overlays = [
+            model.objects.create(owner=self.timer.owner)
+            for model in (
+                SpotifyOverlay,
+                TwitchGoalOverlay,
+                TwitchAlertOverlay,
+                ScoreOverlay,
+                TimerOverlay,
+                SceneOverlay,
+                ChatOverlay,
+                WinChallenge,
+            )
+        ]
+        for overlay in overlays:
+            name = f"{overlay_versions.overlay_type_for(overlay).replace('-', '_')}_overlay_state"
+            url = reverse(name, args=[overlay.public_token])
+            with self.subTest(url=url):
+                self.client.get(url, HTTP_USER_AGENT="Mozilla/5.0 Chrome/140")
+                overlay.refresh_from_db()
+                self.assertFalse(overlay.is_live_in_obs)
+
+                updated_at = overlay.updated_at
+                self.client.get(url, HTTP_USER_AGENT="Mozilla/5.0 Chrome/127 OBS/31.0.1")
+                overlay.refresh_from_db()
+                self.assertTrue(overlay.is_live_in_obs)
+                self.assertEqual(overlay.updated_at, updated_at)
+
+    def test_obs_polls_write_once_a_minute_and_the_dashboard_shows_the_status(self):
+        url = reverse("timer_overlay_state", args=[self.timer.public_token])
+        self.client.force_login(self.timer.owner)
+        dashboard = reverse("overlay_dashboard")
+        self.assertContains(self.client.get(dashboard), "Noch nicht in OBS genutzt")
+
+        self.client.get(url, HTTP_USER_AGENT="OBS/31.0.1")
+        self.timer.refresh_from_db()
+        first = self.timer.obs_seen_at
+        self.client.get(url, HTTP_USER_AGENT="OBS/31.0.1")
+        self.timer.refresh_from_db()
+        self.assertEqual(self.timer.obs_seen_at, first)
+        self.assertContains(self.client.get(dashboard), "Aktiv in OBS")
+
+        self.timer.obs_seen_at = timezone.now() - timedelta(minutes=5)
+        self.timer.save(update_fields=("obs_seen_at",))
+        self.assertContains(self.client.get(dashboard), "Zuletzt aktiv in OBS:")
 
     def test_changed_state_invalidates_the_previous_etag(self):
         state_url = reverse("timer_overlay_state", args=[self.timer.public_token])

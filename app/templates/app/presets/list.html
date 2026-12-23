@@ -37,11 +37,45 @@
             </div>
         {% endif %}
 
+        <section class="dashboard-collection" aria-labelledby="look-collection-title">
+            <div class="dashboard-collection__header">
+                <div class="dashboard-collection__title">
+                    <div>
+                        <p class="dashboard-label">{% translate "Ready to use" %}</p>
+                        <h2 id="look-collection-title">{% translate "Starter looks" %}</h2>
+                    </div>
+                </div>
+            </div>
+            {% if not overlay_groups %}
+                <p>{% translate "Create your first overlay, then apply a look to it here." %} <a href="{% url 'overlay_dashboard' %}">{% translate "My overlays" %}</a></p>
+            {% endif %}
+            <div class="look-grid">
+                {% for look in looks %}
+                    <article class="dashboard-card yf-app">
+                        <div class="look-preview" aria-hidden="true">
+                            <div
+                                class="look-sample look-sample--{{ look.style.design_template }} look-sample--{{ look.style.font_family }}"
+                                style="--look-background: {{ look.style.background_color }}; --look-border: {{ look.style.border_color }}; --look-border-width: {{ look.style.border_width }}px; --look-radius: {{ look.style.corner_radius }}px; --look-text: {{ look.style.text }}; --look-muted: {{ look.style.muted }}; --look-accent: {{ look.style.accent }}; --look-second: {{ look.style.second }}; --look-track: {{ look.style.track }};"
+                            >
+                                <strong>Midnight Drive</strong>
+                                <span>Nova Waves</span>
+                                <i><b></b></i>
+                            </div>
+                        </div>
+                        <div class="dashboard-card__content">
+                            <h3>{{ look.name }}</h3>
+                            {% if overlay_groups %}{% include "app/partials/_preset_use_form.html" %}{% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
         <section class="dashboard-collection" aria-labelledby="preset-collection-title">
             <div class="dashboard-collection__header">
                 <div class="dashboard-collection__title">
                     <div>
-                        <h2 id="preset-collection-title" class="sr-only">{% translate "Templates" %}</h2>
+                        <h2 id="preset-collection-title">{% translate "Your templates" %}</h2>
                     </div>
                 </div>
             </div>
@@ -67,6 +101,8 @@
                                     <div><dt>{% translate "Font" %}</dt><dd>{{ preset.style.font_family }}</dd></div>
                                     <div><dt>{% translate "Updated" %}</dt><dd>{{ preset.updated_at|date:"d.m.Y H:i" }}</dd></div>
                                 </dl>
+
+                                {% if overlay_groups %}{% include "app/partials/_preset_use_form.html" with look=None %}{% endif %}
 
                                 <div class="dashboard-card__actions">
                                     <form

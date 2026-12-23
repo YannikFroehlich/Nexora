@@ -13,8 +13,9 @@ URLs, WSGI/ASGI). `app/` is the only application: models, forms, admin, migratio
 `app/static/css/`, `app/static/js/`, and `app/static/imgs/`, translations under `locale/de` and
 `locale/en`.
 
-Eight parallel overlay families, each an independent model + editor + public page: `SpotifyOverlay`
-(`/spotify/`), `TwitchGoalOverlay` (`/goals/`), `TwitchAlertOverlay` (`/alerts/`), `ScoreOverlay`
+Ten parallel overlay families, each an independent model + editor + public page: `SpotifyOverlay`
+(`/spotify/`), `TwitchGoalOverlay` (`/goals/`), `TwitchAlertOverlay` (`/alerts/`),
+`RecentEventsOverlay` (`/events/`, newest event per type), `ChatGameOverlay` (`/games/`, wheel, raffle and chat commands), `ScoreOverlay`
 (`/scores/`), `TimerOverlay`
 (`/timers/`), `SceneOverlay` (`/scenes/`), `ChatOverlay` (`/chats/`), `WinChallenge` plus
 `WinChallengeGame` (`/winchallenges/`). Each has a view module in `app/views/`, a template directory

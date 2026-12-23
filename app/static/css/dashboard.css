@@ -674,6 +674,32 @@
     white-space: nowrap;
 }
 
+.obs-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--yf-muted);
+    font-size: 13px;
+}
+
+.obs-status::before {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--yf-faint);
+    content: "";
+}
+
+.obs-status[data-state="live"] {
+    color: var(--yf-text);
+}
+
+.obs-status[data-state="live"]::before {
+    background: var(--yf-ok);
+}
+
 .status-badge {
     --c: var(--yf-faint);
     display: inline-flex;
@@ -742,6 +768,80 @@
     flex-wrap: wrap;
     gap: 9px;
     margin-top: auto;
+}
+
+.look-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+}
+
+/* The cards must not clip the open select menu. */
+.look-grid .dashboard-card {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.look-grid h3 {
+    margin: 0;
+}
+
+.look-preview {
+    display: grid;
+    padding: 28px 22px;
+    place-items: center;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(135deg, #334155, #64748b);
+}
+
+.look-sample {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    padding: 18px 20px;
+    border: var(--look-border-width) solid var(--look-border);
+    border-radius: var(--look-radius);
+    color: var(--look-text);
+    background: var(--look-background);
+}
+
+.look-sample--neon {
+    box-shadow: 0 0 26px color-mix(in srgb, var(--look-accent) 55%, transparent);
+}
+
+.look-sample--courier { font-family: "Courier New", monospace; }
+.look-sample--trebuchet { font-family: "Trebuchet MS", sans-serif; }
+.look-sample--verdana { font-family: Verdana, sans-serif; }
+
+.look-sample span {
+    color: var(--look-muted);
+    font-size: 0.82rem;
+}
+
+.look-sample i {
+    height: 7px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--look-track);
+}
+
+.look-sample b {
+    display: block;
+    width: 58%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--look-accent), var(--look-second));
+}
+
+.look-use {
+    display: flex;
+    gap: 9px;
+    margin: 0;
+}
+
+.look-use > :first-of-type {
+    min-width: 0;
 }
 
 .preset-swatches {

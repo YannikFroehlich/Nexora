@@ -1,10 +1,13 @@
 from django.contrib import admin
 
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
+    ModeratorAccess,
     OverlayAsset,
     OverlayPreset,
     OverlayVersion,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     ScoreParticipant,
@@ -271,6 +274,29 @@ class ChatOverlayAdmin(admin.ModelAdmin):
 @admin.register(TwitchAlertOverlay)
 class TwitchAlertOverlayAdmin(admin.ModelAdmin):
     list_display = ("display_name", "owner", "design_template", "updated_at")
+    list_filter = ("design_template", "owner")
+    search_fields = ("name", "public_token", "owner__username")
+    readonly_fields = ("public_token", "created_at", "updated_at")
+
+
+@admin.register(ModeratorAccess)
+class ModeratorAccessAdmin(admin.ModelAdmin):
+    list_display = ("name", "owner", "last_used_at", "created_at")
+    search_fields = ("name", "owner__username")
+    readonly_fields = ("created_at", "last_used_at")
+
+
+@admin.register(RecentEventsOverlay)
+class RecentEventsOverlayAdmin(admin.ModelAdmin):
+    list_display = ("display_name", "owner", "layout", "design_template", "updated_at")
+    list_filter = ("design_template", "owner")
+    search_fields = ("name", "public_token", "owner__username")
+    readonly_fields = ("public_token", "created_at", "updated_at")
+
+
+@admin.register(ChatGameOverlay)
+class ChatGameOverlayAdmin(admin.ModelAdmin):
+    list_display = ("display_name", "owner", "mode", "design_template", "updated_at")
     list_filter = ("design_template", "owner")
     search_fields = ("name", "public_token", "owner__username")
     readonly_fields = ("public_token", "created_at", "updated_at")

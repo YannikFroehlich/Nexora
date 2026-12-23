@@ -72,7 +72,9 @@
                 <p>
                     {% translate "If you choose to connect a Twitch account to a Twitch Goal overlay, Nexora requests permission to read your follower and/or subscriber counts and receives an access and refresh token, which we store encrypted, along with your Twitch user ID, login name, display name, profile image and cached follower/subscriber counts. This processing is based on your consent (Art. 6(1)(a) GDPR). Disconnecting Twitch, or deleting your account, revokes the token directly with Twitch." %}
                 </p>
+                <p>{% translate "Alert overlays, latest events overlays and subathon timers receive Twitch events. For them Nexora stores the event type, the viewer's display name, the amount and, for alerts, the viewer's message. Events are deleted after 24 hours. Only the newest event of each type is kept without its message, until a newer one arrives or you disconnect Twitch. The legal basis is Art. 6(1)(b) GDPR." %}</p>
                 <p>{% translate "The chat overlay loads its content directly in the browser that displays it, for example in OBS. Twitch delivers the chat messages and emotes, api.ivr.fi the badges and, if switched on in the overlay, 7TV, BetterTTV and FrankerFaceZ additional emotes. These services receive the IP address of that browser and the Twitch channel. Nexora does not store the chat messages. The legal basis is Art. 6(1)(b) GDPR." %}</p>
+                <p>{% translate "The chat game overlay also reads the public Twitch chat directly in that browser. The names of the entrants are stored only there, for up to 12 hours, and are not sent to Nexora." %}</p>
             </div>
 
             <div class="legal-section">

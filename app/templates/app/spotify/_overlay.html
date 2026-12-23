@@ -6,7 +6,7 @@
 {% endif %}
 
 <div
-    class="spotify-overlay-canvas{% if is_editor %} spotify-overlay-canvas--editor{% endif %}"
+    class="spotify-overlay-canvas{% if is_editor %} spotify-overlay-canvas--editor{% elif start_hidden %} is-hidden{% endif %}"
     data-spotify-canvas
     data-overlay-branding-root
     data-fallback-image="{% static 'imgs/icons/spotify.webp' %}"

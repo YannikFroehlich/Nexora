@@ -19,7 +19,7 @@
     data-source-height="{{ overlay.browser_source_height }}"
 >
     <main class="spotify-overlay-source__frame">
-        {% include "app/spotify/_overlay.html" with playback=sample_playback %}
+        {% include "app/spotify/_overlay.html" with playback=sample_playback start_hidden=start_hidden %}
     </main>
     <script src="{% static 'js/polling.js' %}"></script>
     <script src="{% static 'js/overlay-branding.js' %}"></script>

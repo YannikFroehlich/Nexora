@@ -146,9 +146,25 @@ class OverlayBrandingMixin(models.Model):
         null=True,
         limit_choices_to={"kind": OverlayAsset.KIND_IMAGE},
     )
+    # Last time an OBS browser source polled this overlay; written at most once a minute.
+    obs_seen_at = models.DateTimeField(blank=True, null=True, editable=False)
+
+    OBS_SEEN_INTERVAL = timedelta(minutes=1)
+    # Longer than the write interval plus the slowest polling back-off (30 s).
+    OBS_LIVE_WINDOW = timedelta(minutes=2)
 
     class Meta:
         abstract = True
+
+    def mark_obs_seen(self):
+        now = timezone.now()
+        if self.obs_seen_at is None or now - self.obs_seen_at >= self.OBS_SEEN_INTERVAL:
+            # update() leaves updated_at alone, which is the version for conditional requests.
+            type(self).objects.filter(pk=self.pk).update(obs_seen_at=now)
+
+    @property
+    def is_live_in_obs(self):
+        return bool(self.obs_seen_at) and (timezone.now() - self.obs_seen_at < self.OBS_LIVE_WINDOW)
 
     @property
     def font_css_stack(self):
@@ -291,6 +307,31 @@ class OverlayPreset(models.Model):
 
     class Meta:
         ordering = ("name",)
+
+    def __str__(self):
+        return self.name
+
+
+class ModeratorAccess(models.Model):
+    """Revocable link that lets moderators control chosen overlays without an account.
+
+    `targets` lists "<overlay type>:<pk>" entries. They are always resolved within the owner's
+    overlays, so entries of deleted overlays simply disappear.
+    """
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="moderator_accesses",
+    )
+    token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    name = models.CharField(max_length=80)
+    targets = models.JSONField(default=list)
+    last_used_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("name", "pk")
 
     def __str__(self):
         return self.name
@@ -1347,6 +1388,14 @@ class SpotifyOverlay(OverlayBrandingMixin, models.Model):
         validators=[MinValueValidator(0), MaxValueValidator(80)],
     )
     elements = models.JSONField(default=default_spotify_elements)
+    accent_from_cover = models.BooleanField(default=False)
+    scroll_long_text = models.BooleanField(default=False)
+    hide_when_paused = models.BooleanField(default=False)
+    show_only_on_change = models.BooleanField(default=False)
+    visible_seconds = models.PositiveSmallIntegerField(
+        default=10,
+        validators=[MinValueValidator(3), MaxValueValidator(60)],
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -1397,6 +1446,11 @@ class SpotifyOverlay(OverlayBrandingMixin, models.Model):
             "border_width": self.border_width,
             "corner_radius": self.corner_radius,
             "elements": self.elements,
+            "accent_from_cover": self.accent_from_cover,
+            "scroll_long_text": self.scroll_long_text,
+            "hide_when_paused": self.hide_when_paused,
+            "show_only_on_change": self.show_only_on_change,
+            "visible_seconds": self.visible_seconds,
             "updated_at": self.updated_at.isoformat() if self.updated_at else "",
             **self.branding_payload(),
         }
@@ -2034,6 +2088,16 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
         (TEMPLATE_NEON, _("Neon")),
     )
 
+    END_NONE = "none"
+    END_PULSE = "pulse"
+    END_CONFETTI = "confetti"
+    END_EFFECT_CHOICES = (
+        (END_NONE, _("None")),
+        (END_PULSE, _("Pulse")),
+        (END_CONFETTI, _("Confetti")),
+    )
+    MAX_EVENT_SECONDS = 24 * 60 * 60
+
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -2061,6 +2125,22 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
     )
     is_running = models.BooleanField(default=False)
     started_at = models.DateTimeField(blank=True, null=True)
+    # Time added live, by hand or by Twitch events. Kept apart from duration_seconds, so
+    # saving the editor form cannot overwrite it.
+    bonus_seconds = models.IntegerField(default=0)
+
+    subathon_enabled = models.BooleanField(default=False)
+    subscription_seconds = models.PositiveIntegerField(
+        default=300, validators=[MaxValueValidator(MAX_EVENT_SECONDS)]
+    )
+    gift_seconds = models.PositiveIntegerField(
+        default=300, validators=[MaxValueValidator(MAX_EVENT_SECONDS)]
+    )
+    bits_seconds = models.PositiveIntegerField(
+        default=60, validators=[MaxValueValidator(MAX_EVENT_SECONDS)]
+    )
+    end_text = models.CharField(max_length=120, blank=True)
+    end_effect = models.CharField(max_length=20, choices=END_EFFECT_CHOICES, default=END_NONE)
 
     design_template = models.CharField(
         max_length=20,
@@ -2145,37 +2225,74 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
             return "none"
         return "0 20px 52px rgba(0, 0, 0, 0.38)"
 
+    @property
+    def total_seconds(self):
+        """Configured duration plus the time added live."""
+        return min(max(self.duration_seconds + self.bonus_seconds, 1), self.MAX_SECONDS)
+
+    @property
+    def limit_seconds(self):
+        return self.total_seconds if self.mode == self.MODE_COUNTDOWN else self.MAX_SECONDS
+
     def elapsed_seconds(self, now=None):
         elapsed = self.accumulated_seconds
         if self.is_running and self.started_at:
             now = now or timezone.now()
             elapsed += max(0, int((now - self.started_at).total_seconds()))
 
-        limit = self.duration_seconds if self.mode == self.MODE_COUNTDOWN else self.MAX_SECONDS
-        return min(elapsed, limit)
+        return min(elapsed, self.limit_seconds)
 
     def display_seconds(self, now=None):
         elapsed = self.elapsed_seconds(now)
         if self.mode == self.MODE_COUNTDOWN:
-            return max(self.duration_seconds - elapsed, 0)
+            return max(self.total_seconds - elapsed, 0)
         return elapsed
+
+    def event_seconds(self, event_type, amount):
+        """Seconds one Twitch event adds; 0 for events that do not count."""
+        if event_type == TwitchAlertEvent.TYPE_SUBSCRIPTION:
+            return self.subscription_seconds
+        if event_type == TwitchAlertEvent.TYPE_GIFT:
+            return self.gift_seconds * amount
+        if event_type == TwitchAlertEvent.TYPE_CHEER:
+            return self.bits_seconds * amount // 100
+        return 0
+
+    @classmethod
+    def extend_for_event(cls, owner_id, event_type, amount):
+        """Add the time of one Twitch event to the owner's started, unfinished subathons."""
+        now = timezone.now()
+        timers = cls.objects.filter(
+            owner_id=owner_id, subathon_enabled=True, mode=cls.MODE_COUNTDOWN
+        )
+        for timer in timers:
+            started = timer.is_running or timer.accumulated_seconds > 0
+            if not started or not timer.display_seconds(now):
+                continue
+            seconds = min(
+                timer.event_seconds(event_type, amount), cls.MAX_SECONDS - timer.total_seconds
+            )
+            if seconds > 0:
+                # F() keeps every event when several arrive at the same moment.
+                cls.objects.filter(pk=timer.pk).update(
+                    bonus_seconds=models.F("bonus_seconds") + seconds, updated_at=now
+                )
 
     def effective_is_running(self, now=None):
         if not self.is_running or not self.started_at:
             return False
-        limit = self.duration_seconds if self.mode == self.MODE_COUNTDOWN else self.MAX_SECONDS
-        return self.elapsed_seconds(now) < limit
+        return self.elapsed_seconds(now) < self.limit_seconds
 
     def progress_percent(self, now=None):
-        if self.mode != self.MODE_COUNTDOWN or self.duration_seconds <= 0:
+        if self.mode != self.MODE_COUNTDOWN:
             return 0
-        return min(round((self.elapsed_seconds(now) / self.duration_seconds) * 100), 100)
+        return min(round((self.elapsed_seconds(now) / self.total_seconds) * 100), 100)
 
     def formatted_time(self, now=None):
         seconds = self.display_seconds(now)
         hours, remainder = divmod(seconds, 3600)
         minutes, seconds = divmod(remainder, 60)
-        if hours or self.duration_seconds >= 3600:
+        if hours or self.total_seconds >= 3600:
             return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
         return f"{minutes:02d}:{seconds:02d}"
 
@@ -2185,7 +2302,10 @@ class TimerOverlay(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
             "name": self.display_name,
             "label": self.display_label,
             "mode": self.mode,
-            "duration_seconds": self.duration_seconds,
+            "duration_seconds": self.total_seconds,
+            "bonus_seconds": self.bonus_seconds,
+            "end_text": self.end_text,
+            "end_effect": self.end_effect,
             "display_seconds": self.display_seconds(now),
             "is_running": self.effective_is_running(now),
             "is_complete": (self.mode == self.MODE_COUNTDOWN and self.display_seconds(now) == 0),
@@ -2403,6 +2523,10 @@ class SceneOverlay(OverlayBrandingMixin, models.Model):
         }
 
 
+chat_command_validator = RegexValidator(
+    r"^!?\w{1,24}$",
+    _("Use one word, for example !join."),
+)
 twitch_login_validator = RegexValidator(
     regex=r"^[a-z0-9_]{0,25}$",
     message=_("Enter a Twitch channel name: letters, digits and underscores only."),
@@ -2837,6 +2961,290 @@ class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
         }
 
 
+class RecentEventsOverlay(OverlayBrandingMixin, models.Model):
+    """The newest follower, subscription, gift, cheer and raid, kept until the next one."""
+
+    DEFAULT_NAME = _("Latest events")
+
+    TEMPLATE_MINIMAL = "minimal"
+    TEMPLATE_GLASS = "glass"
+    TEMPLATE_NEON = "neon"
+    DESIGN_TEMPLATE_CHOICES = (
+        (TEMPLATE_MINIMAL, _("Minimal")),
+        (TEMPLATE_GLASS, _("Glass")),
+        (TEMPLATE_NEON, _("Neon")),
+    )
+
+    LAYOUT_BAR = "bar"
+    LAYOUT_LIST = "list"
+    LAYOUT_ROTATE = "rotate"
+    LAYOUT_CHOICES = (
+        (LAYOUT_BAR, _("Side by side")),
+        (LAYOUT_LIST, _("List")),
+        (LAYOUT_ROTATE, _("One after another")),
+    )
+
+    DEFAULT_LABELS = {
+        "follow": _("Latest follower"),
+        "subscription": _("Latest sub"),
+        "gift": _("Latest gifted subs"),
+        "cheer": _("Latest cheer"),
+        "raid": _("Latest raid"),
+    }
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="recent_events_overlays",
+        blank=True,
+        null=True,
+    )
+    public_token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True, db_index=True)
+    name = models.CharField(max_length=120, default="Latest events", blank=True)
+
+    show_follow = models.BooleanField(default=True)
+    show_subscription = models.BooleanField(default=True)
+    show_gift = models.BooleanField(default=False)
+    show_cheer = models.BooleanField(default=True)
+    show_raid = models.BooleanField(default=True)
+    follow_label = models.CharField(max_length=40, blank=True)
+    subscription_label = models.CharField(max_length=40, blank=True)
+    gift_label = models.CharField(max_length=40, blank=True)
+    cheer_label = models.CharField(max_length=40, blank=True)
+    raid_label = models.CharField(max_length=40, blank=True)
+    show_icons = models.BooleanField(default=True)
+
+    layout = models.CharField(max_length=20, choices=LAYOUT_CHOICES, default=LAYOUT_BAR)
+    design_template = models.CharField(
+        max_length=20, choices=DESIGN_TEMPLATE_CHOICES, default=TEMPLATE_GLASS
+    )
+    background_color = models.CharField(
+        max_length=7, default="#0b1020", validators=[hex_color_validator]
+    )
+    background_opacity = models.PositiveSmallIntegerField(
+        default=86, validators=[MinValueValidator(0), MaxValueValidator(100)]
+    )
+    text_color = models.CharField(max_length=7, default="#f8fafc", validators=[hex_color_validator])
+    accent_color = models.CharField(
+        max_length=7, default="#9146ff", validators=[hex_color_validator]
+    )
+    border_color = models.CharField(
+        max_length=7, default="#a78bfa", validators=[hex_color_validator]
+    )
+    border_width = models.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(0), MaxValueValidator(8)]
+    )
+    corner_radius = models.PositiveSmallIntegerField(
+        default=18, validators=[MinValueValidator(0), MaxValueValidator(48)]
+    )
+    font_size = models.PositiveSmallIntegerField(
+        default=22, validators=[MinValueValidator(12), MaxValueValidator(60)]
+    )
+    shadow_enabled = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-updated_at", "-created_at")
+
+    def __str__(self):
+        return str(self.display_name)
+
+    @property
+    def display_name(self):
+        return self.name or self.DEFAULT_NAME
+
+    @property
+    def background_rgba(self):
+        return hex_color_rgba(self.background_color, self.background_opacity)
+
+    @property
+    def enabled_event_types(self):
+        return [kind for kind in self.DEFAULT_LABELS if getattr(self, f"show_{kind}")]
+
+    def entries(self):
+        latest = {
+            event.event_type: event
+            for event in TwitchAlertEvent.objects.filter(
+                pk__in=TwitchAlertEvent.latest_ids().filter(owner_id=self.owner_id)
+            )
+        }
+        entries = []
+        for kind in self.enabled_event_types:
+            event = latest.get(kind)
+            entries.append(
+                {
+                    "type": kind,
+                    "label": getattr(self, f"{kind}_label").strip()
+                    or str(self.DEFAULT_LABELS[kind]),
+                    "id": event.pk if event else 0,
+                    "name": event.payload()["name"] if event else "",
+                    "amount": event.amount if event else 0,
+                }
+            )
+        return entries
+
+    def state_payload(self):
+        return {
+            "name": self.display_name,
+            "entries": self.entries(),
+            "updated_at": self.updated_at.isoformat() if self.updated_at else "",
+            "design": {
+                "layout": self.layout,
+                "template": self.design_template,
+                "show_icons": self.show_icons,
+                "background_rgba": self.background_rgba,
+                "text_color": self.text_color,
+                "accent_color": self.accent_color,
+                "border_color": self.border_color,
+                "border_width": self.border_width,
+                "corner_radius": self.corner_radius,
+                "font_size": self.font_size,
+                "shadow_enabled": self.shadow_enabled,
+                **self.branding_payload(),
+            },
+        }
+
+
+class ChatGameOverlay(OverlayBrandingMixin, models.Model):
+    """Wheel or raffle that viewers join in chat, plus chat commands for moderators.
+
+    The OBS page reads the chat itself and keeps the entrants in its browser; the server never
+    stores viewer names. `commands` maps chat commands to control actions of other overlays, so
+    the OBS link can run exactly those actions.
+    """
+
+    DEFAULT_NAME = _("Chat games")
+    MAX_COMMANDS = 6
+    KEPT_COMMAND_IDS = 50
+
+    TEMPLATE_MINIMAL = "minimal"
+    TEMPLATE_GLASS = "glass"
+    TEMPLATE_NEON = "neon"
+    DESIGN_TEMPLATE_CHOICES = (
+        (TEMPLATE_MINIMAL, _("Minimal")),
+        (TEMPLATE_GLASS, _("Glass")),
+        (TEMPLATE_NEON, _("Neon")),
+    )
+
+    MODE_WHEEL = "wheel"
+    MODE_RAFFLE = "raffle"
+    MODE_COMMANDS = "commands"
+    MODE_CHOICES = (
+        (MODE_WHEEL, _("Wheel of fortune")),
+        (MODE_RAFFLE, _("Raffle")),
+        (MODE_COMMANDS, _("Chat commands only (nothing visible)")),
+    )
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="chat_game_overlays",
+        blank=True,
+        null=True,
+    )
+    public_token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True, db_index=True)
+    name = models.CharField(max_length=120, default="Chat games", blank=True)
+    channel = models.CharField(max_length=25, blank=True, validators=[twitch_login_validator])
+
+    mode = models.CharField(max_length=20, choices=MODE_CHOICES, default=MODE_WHEEL)
+    title = models.CharField(max_length=80, blank=True)
+    join_command = models.CharField(
+        max_length=25, default="!join", validators=[chat_command_validator]
+    )
+    draw_command = models.CharField(
+        max_length=25, default="!draw", validators=[chat_command_validator]
+    )
+    reset_command = models.CharField(
+        max_length=25, default="!reset", validators=[chat_command_validator]
+    )
+    max_entries = models.PositiveSmallIntegerField(
+        default=200, validators=[MinValueValidator(2), MaxValueValidator(1000)]
+    )
+    spin_seconds = models.PositiveSmallIntegerField(
+        default=8, validators=[MinValueValidator(2), MaxValueValidator(20)]
+    )
+    remove_winner = models.BooleanField(default=True)
+    commands = models.JSONField(default=list, blank=True)
+    recent_command_ids = models.JSONField(default=list, blank=True, editable=False)
+
+    design_template = models.CharField(
+        max_length=20, choices=DESIGN_TEMPLATE_CHOICES, default=TEMPLATE_GLASS
+    )
+    background_color = models.CharField(
+        max_length=7, default="#0b1020", validators=[hex_color_validator]
+    )
+    background_opacity = models.PositiveSmallIntegerField(
+        default=86, validators=[MinValueValidator(0), MaxValueValidator(100)]
+    )
+    text_color = models.CharField(max_length=7, default="#f8fafc", validators=[hex_color_validator])
+    accent_color = models.CharField(
+        max_length=7, default="#9146ff", validators=[hex_color_validator]
+    )
+    border_color = models.CharField(
+        max_length=7, default="#a78bfa", validators=[hex_color_validator]
+    )
+    border_width = models.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(0), MaxValueValidator(8)]
+    )
+    corner_radius = models.PositiveSmallIntegerField(
+        default=18, validators=[MinValueValidator(0), MaxValueValidator(48)]
+    )
+    font_size = models.PositiveSmallIntegerField(
+        default=24, validators=[MinValueValidator(12), MaxValueValidator(60)]
+    )
+    shadow_enabled = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-updated_at", "-created_at")
+
+    def __str__(self):
+        return str(self.display_name)
+
+    @property
+    def display_name(self):
+        return self.name or self.DEFAULT_NAME
+
+    @property
+    def background_rgba(self):
+        return hex_color_rgba(self.background_color, self.background_opacity)
+
+    def state_payload(self):
+        return {
+            "name": self.display_name,
+            "channel": self.channel,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else "",
+            "settings": {
+                "mode": self.mode,
+                "title": self.title.strip()
+                or _("Write %(command)s in chat to join") % {"command": self.join_command},
+                "join_command": self.join_command,
+                "draw_command": self.draw_command,
+                "reset_command": self.reset_command,
+                "max_entries": self.max_entries,
+                "spin_seconds": self.spin_seconds,
+                "remove_winner": self.remove_winner,
+                "commands": [command["text"] for command in self.commands],
+            },
+            "design": {
+                "template": self.design_template,
+                "background_rgba": self.background_rgba,
+                "text_color": self.text_color,
+                "accent_color": self.accent_color,
+                "border_color": self.border_color,
+                "border_width": self.border_width,
+                "corner_radius": self.corner_radius,
+                "font_size": self.font_size,
+                "shadow_enabled": self.shadow_enabled,
+                **self.branding_payload(),
+            },
+        }
+
+
 class TwitchAlertEvent(models.Model):
     """One Twitch event or test alert that every alert overlay of its owner can play."""
 
@@ -2874,6 +3282,17 @@ class TwitchAlertEvent(models.Model):
 
     def __str__(self):
         return f"{self.event_type}: {self.user_name or '-'}"
+
+    @classmethod
+    def latest_ids(cls):
+        """Newest real event per owner and type; these outlive the retention time."""
+        return (
+            cls.objects.filter(is_test=False)
+            .order_by()
+            .values("owner_id", "event_type")
+            .annotate(latest=models.Max("pk"))
+            .values("latest")
+        )
 
     def payload(self):
         return {

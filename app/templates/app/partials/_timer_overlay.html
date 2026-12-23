@@ -9,7 +9,11 @@
     data-timer-overlay
     data-overlay-branding-root
     data-mode="{{ timer.mode }}"
-    data-duration-seconds="{{ timer.duration_seconds }}"
+    data-duration-seconds="{{ timer.total_seconds }}"
+    data-configured-seconds="{{ timer.duration_seconds }}"
+    data-bonus-seconds="{{ timer.bonus_seconds }}"
+    data-end-text="{{ timer.end_text }}"
+    data-end-effect="{{ timer.end_effect }}"
     data-display-seconds="{{ timer.display_seconds }}"
     data-running="{{ timer.effective_is_running|yesno:'true,false' }}"
     data-layout-mode="{{ timer.layout_mode }}"

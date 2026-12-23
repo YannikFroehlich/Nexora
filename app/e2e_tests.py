@@ -1,4 +1,6 @@
 import json
+import re
+import uuid
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -7,7 +9,9 @@ from django.urls import reverse
 from playwright.sync_api import expect, sync_playwright
 
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     SpotifyOverlay,
@@ -61,6 +65,21 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         self.alerts = TwitchAlertOverlay.objects.create(
             owner=self.user,
             name="Browser Alerts",
+        )
+        self.recent_events = RecentEventsOverlay.objects.create(
+            owner=self.user,
+            name="Browser Events",
+        )
+
+        self.chat_wins = WinChallenge.objects.create(owner=self.user, title="Chat Wins")
+        chess = WinChallengeGame.objects.create(challenge=self.chat_wins, name="Chess")
+        self.chat_game = ChatGameOverlay.objects.create(
+            owner=self.user,
+            channel="nexora",
+            spin_seconds=2,
+            commands=[
+                {"text": "!win", "action": f"winchallenge:{self.chat_wins.pk}|plus|{chess.pk}"},
+            ],
         )
 
         self.client.force_login(self.user)
@@ -205,6 +224,16 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
                 reverse("twitch_alert_overlay", args=[self.alerts.public_token]),
                 "[data-alert-source]",
                 "[data-alert-overlay]",
+            ),
+            (
+                reverse("chat_game_overlay", args=[self.chat_game.public_token]),
+                "[data-game-source]",
+                "[data-game-overlay]",
+            ),
+            (
+                reverse("recent_events_overlay", args=[self.recent_events.public_token]),
+                "[data-events-source]",
+                "[data-events-overlay]",
             ),
         )
 
@@ -698,4 +727,56 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         page.locator("[data-editor-undo]").click()
         expect(label).to_have_text(old_hex)
         self.assertEqual(page_errors, [])
+        page.close()
+
+    def test_chat_game_draws_a_winner_and_runs_moderator_commands(self):
+        chat = []
+        page = self.context.new_page()
+        # Stands in for the Twitch chat server.
+        page.route_web_socket(
+            "wss://irc-ws.chat.twitch.tv/**",
+            lambda socket: socket.on_message(
+                lambda text: chat.append(socket) if text.startswith("JOIN #nexora") else None
+            ),
+        )
+        url = self.live_server_url + reverse(
+            "chat_game_overlay", args=[self.chat_game.public_token]
+        )
+        page.goto(url)
+        for _attempt in range(50):
+            if chat:
+                break
+            page.wait_for_timeout(100)
+
+        def say(login, text, badges=""):
+            tags = f"@badges={badges};display-name={login.title()};id={uuid.uuid4()};mod=0"
+            chat[-1].send(f"{tags} :{login}!{login}@x.tmi.twitch.tv PRIVMSG #nexora :{text}\r\n")
+
+        count = page.locator("[data-game-count]")
+        winner = page.locator("[data-game-winner] strong")
+        for login in ("anna", "ben", "cleo", "anna"):
+            say(login, "!join")
+        expect(count).to_have_text("3")
+
+        # Viewers can neither draw nor run commands.
+        say("ben", "!draw")
+        say("ben", "!win")
+        page.wait_for_timeout(2500)
+        expect(page.locator("[data-game-winner]")).to_be_hidden()
+
+        with page.expect_response("**/command/") as command:
+            say("mod", "!win", badges="moderator/1")
+        self.assertEqual(command.value.status, 200)
+        say("nexora", "!draw", badges="broadcaster/1")
+        expect(winner).to_have_text(re.compile("Anna|Ben|Cleo"), timeout=6000)
+
+        # The entrants survive a reload of the browser source, the winner is out.
+        page.reload()
+        expect(count).not_to_have_text("0")
+
+        state = page.request.get(
+            self.live_server_url
+            + reverse("winchallenge_overlay_state", args=[self.chat_wins.public_token])
+        )
+        self.assertIn('"wins": 1', state.text())
         page.close()

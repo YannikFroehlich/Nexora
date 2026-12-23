@@ -1,0 +1,102 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% translate "Moderator access" %} • Nexora{% endblock %}
+
+{% block meta_description %}{% translate "Let your moderators control chosen overlays without access to your account." %}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/moderators.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+    <nav class="breadcrumbs" aria-label="{% translate 'Breadcrumb' %}">
+        <ol>
+            <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+            <li><a href="{% url 'overlay_dashboard' %}">{% translate "My overlays" %}</a></li>
+            <li aria-current="page">{% translate "Moderator access" %}</li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard-page page-enter">
+        <section class="dashboard-hero" aria-labelledby="moderator-list-title">
+            <div class="dashboard-hero__copy">
+                <p class="dashboard-label"><span>Nexora</span> {% translate "Moderator access" %}</p>
+                <h1 id="moderator-list-title">{% translate "Moderator access" %}</h1>
+                <p>{% translate "Let your moderators control chosen overlays without access to your account." %} {% translate "Anyone with the link can use it. Revoke it at any time and it stops working immediately." %}</p>
+            </div>
+        </section>
+
+        {% if messages %}
+            <div class="dashboard-messages" role="status" aria-live="polite" aria-atomic="true">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="dashboard-collection" aria-labelledby="moderator-new-title">
+            <div class="dashboard-collection__header">
+                <h2 id="moderator-new-title">{% translate "New link" %}</h2>
+            </div>
+            {% if overlay_groups %}
+                <article class="dashboard-card yf-app">
+                    <div class="dashboard-card__content">{% include "app/partials/_moderator_form.html" with access=None %}</div>
+                </article>
+            {% else %}
+                <div class="dashboard-empty">
+                    <span class="dashboard-empty__icon" aria-hidden="true">#</span>
+                    <div>
+                        <h3>{% translate "Nothing to share yet" %}</h3>
+                        <p>{% translate "Moderators can control scores, timers, scenes and Win Challenges. Create one of them first." %} <a href="{% url 'overlay_dashboard' %}">{% translate "My overlays" %}</a></p>
+                    </div>
+                </div>
+            {% endif %}
+        </section>
+
+        {% if accesses %}
+            <section class="dashboard-collection" aria-labelledby="moderator-links-title">
+                <div class="dashboard-collection__header">
+                    <h2 id="moderator-links-title">{% translate "Active links" %}</h2>
+                </div>
+                <div class="dashboard-grid">
+                    {% for access in accesses %}
+                        <article class="dashboard-card yf-app">
+                            <div class="dashboard-card__content">
+                                <h3>{{ access.name }}</h3>
+                                <p>{% if access.last_used_at %}{% blocktranslate with when=access.last_used_at|date:"d.m.Y H:i" %}Last used: {{ when }}{% endblocktranslate %}{% else %}{% translate "Not used yet" %}{% endif %}</p>
+                                <div class="dashboard-card__actions">
+                                    <button class="btn action-button" type="button" data-copy-url="{{ access.url }}">{% translate "Copy link" %}</button>
+                                    <a class="btn glass-design" href="{{ access.url }}" target="_blank" rel="noopener">{% translate "Open" %}</a>
+                                    <form
+                                        class="dashboard-card__delete"
+                                        action="{% url 'moderator_delete' access.pk %}"
+                                        method="post"
+                                        data-confirm-action="{% translate 'Revoke this link? It stops working immediately.' %}"
+                                    >
+                                        {% csrf_token %}
+                                        <button class="btn dashboard-danger-button" type="submit">{% translate "Revoke" %}</button>
+                                    </form>
+                                </div>
+                                <details class="moderator-edit">
+                                    <summary>{% translate "Change name and overlays" %}</summary>
+                                    {% include "app/partials/_moderator_form.html" %}
+                                </details>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <p class="dashboard-toast" data-copy-toast role="status" aria-live="polite" aria-atomic="true" hidden>{% translate "Link copied" %}</p>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

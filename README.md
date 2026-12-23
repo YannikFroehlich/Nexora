@@ -94,6 +94,9 @@ Create a persistent countdown or stopwatch and control it live without replacing
 - Server-persisted runtime that survives browser reloads
 - Hours, minutes, and seconds configuration
 - Optional label and progress bar
+- Add or remove minutes live, in the editor or from a Stream Deck
+- Subathon mode: Twitch subs, gifted subs and bits extend a running countdown
+- End text plus pulse or confetti effect when the countdown reaches zero
 - Three design presets:
   - Minimal
   - Glass
@@ -145,6 +148,31 @@ Play follow, subscription, gift, cheer and raid alerts as they happen on your ch
 - Minimal, glass and neon designs with pop, slide or fade animation
 - Built-in alert sounds with adjustable volume and alert duration
 - Test alerts in the editor, so the design can be tried without a live event
+
+### 🏅 Latest Events overlay
+
+Show who followed, subscribed, cheered or raided last.
+
+- Latest follower, sub, gifted subs, cheer and raid, each switchable with its own label
+- Side by side, as a list, or one after another
+- Uses the same EventSub webhooks as the alerts; the newest event of each type stays after the 24-hour cleanup, without its message
+
+### 🎡 Chat Games overlay
+
+Let viewers join a wheel of fortune or a raffle in chat, and let moderators control overlays with commands.
+
+- Viewers join with `!join`; you or a moderator draw with `!draw` and start over with `!reset` (all commands can be changed)
+- Up to six own commands such as `!win` or `!death` that count wins and scores, control timers or switch scenes
+- Reads the chat anonymously in OBS; the names of the entrants stay in OBS
+- The OBS link can run the configured commands, so keep it private and renew it if it leaks
+
+### 🛡️ Moderator access
+
+Let moderators control chosen score, timer, scene and Win Challenge overlays without an account.
+
+- One link per person or group, with exactly the overlays you pick
+- Works on phones and shows the live state
+- Revoke a link at any time; it stops working immediately
 
 ### 🎬 Stream Scenes overlay
 
@@ -370,7 +398,7 @@ The editor also validates actively used connections at least hourly. Revoked or
 invalid credentials are marked for reconnection; public overlays never expose
 tokens, scopes or internal Twitch errors.
 
-Twitch Alert overlays additionally need the `bits:read` scope for cheers and a
+Twitch Alert and Latest Events overlays and the subathon timer additionally need the `bits:read` scope for cheers and a
 public HTTPS address: Twitch only delivers EventSub webhooks to
 `https://<your-host>/twitch/eventsub/`, derived from the origin of
 `TWITCH_REDIRECT_URI`. Locally, use the test alerts in the editor instead.
@@ -491,11 +519,14 @@ Nexora/
 │   ├── views/               # Feature-oriented HTTP views
 │   │   ├── account.py       # Account settings and deletion
 │   │   ├── chat.py          # Twitch Chat editor and public overlay views
+│   │   ├── chat_game.py     # Wheel, raffle, and chat command endpoint
 │   │   ├── common.py        # Shared OBS, ETag, export, and response helpers
 │   │   ├── dashboard.py     # Shared overlay dashboard and imports
+│   │   ├── moderators.py    # Moderator links and their control page
 │   │   ├── oidc.py          # Keycloak login, callback, and logout views
 │   │   ├── pages.py         # Public pages and authentication
 │   │   ├── presets.py       # Template gallery views
+│   │   ├── recent_events.py # Latest Events editor and public views
 │   │   ├── scene.py         # Stream Scenes editor, control, and public views
 │   │   ├── score.py         # Score HUD management and overlay views
 │   │   ├── spotify.py       # Spotify management and public overlay views

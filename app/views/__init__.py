@@ -22,6 +22,19 @@ from app.views.chat import (
     chat_overlay_state,
     chat_renew_obs_link,
 )
+from app.views.chat_game import (
+    chat_game_autosave,
+    chat_game_command,
+    chat_game_create,
+    chat_game_delete,
+    chat_game_duplicate,
+    chat_game_export,
+    chat_game_list,
+    chat_game_manage,
+    chat_game_overlay,
+    chat_game_overlay_state,
+    chat_game_renew_obs_link,
+)
 from app.views.common import overlay_asset_file
 from app.views.dashboard import (
     overlay_asset_upload,
@@ -29,6 +42,13 @@ from app.views.dashboard import (
     overlay_import,
     overlay_renew_control_link,
     overlay_version_restore,
+)
+from app.views.moderators import (
+    moderator_control,
+    moderator_control_state,
+    moderator_delete,
+    moderator_list,
+    moderator_save,
 )
 from app.views.oidc import LogoutView, oidc_backchannel_logout, oidc_callback, oidc_login
 from app.views.pages import (
@@ -45,7 +65,19 @@ from app.views.pages import (
     site_icon,
     sitemap,
 )
-from app.views.presets import preset_apply, preset_delete, preset_list, preset_save
+from app.views.presets import preset_apply, preset_delete, preset_list, preset_save, preset_use
+from app.views.recent_events import (
+    recent_events_autosave,
+    recent_events_create,
+    recent_events_delete,
+    recent_events_duplicate,
+    recent_events_export,
+    recent_events_list,
+    recent_events_manage,
+    recent_events_overlay,
+    recent_events_overlay_state,
+    recent_events_renew_obs_link,
+)
 from app.views.scene import (
     scene_autosave,
     scene_control,
@@ -109,9 +141,7 @@ from app.views.timer import (
     timer_renew_obs_link,
 )
 from app.views.twitch_alert import (
-    twitch_alert_activate,
     twitch_alert_autosave,
-    twitch_alert_connect,
     twitch_alert_create,
     twitch_alert_delete,
     twitch_alert_duplicate,
@@ -122,6 +152,8 @@ from app.views.twitch_alert import (
     twitch_alert_overlay_state,
     twitch_alert_renew_obs_link,
     twitch_alert_test,
+    twitch_events_activate,
+    twitch_events_connect,
     twitch_eventsub_callback,
 )
 from app.views.twitch_goal import (
@@ -160,13 +192,39 @@ from app.views.winchallenge import (
 )
 
 __all__ = [
+    "chat_game_autosave",
+    "chat_game_command",
+    "chat_game_create",
+    "chat_game_delete",
+    "chat_game_duplicate",
+    "chat_game_export",
+    "chat_game_list",
+    "chat_game_manage",
+    "chat_game_overlay",
+    "chat_game_overlay_state",
+    "chat_game_renew_obs_link",
+    "moderator_control",
+    "moderator_control_state",
+    "moderator_delete",
+    "moderator_list",
+    "moderator_save",
+    "recent_events_autosave",
+    "recent_events_create",
+    "recent_events_delete",
+    "recent_events_duplicate",
+    "recent_events_export",
+    "recent_events_list",
+    "recent_events_manage",
+    "recent_events_overlay",
+    "recent_events_overlay_state",
+    "recent_events_renew_obs_link",
     "LogoutView",
     "oidc_backchannel_logout",
     "oidc_callback",
     "oidc_login",
-    "twitch_alert_activate",
+    "twitch_events_activate",
     "twitch_alert_autosave",
-    "twitch_alert_connect",
+    "twitch_events_connect",
     "twitch_alert_create",
     "twitch_alert_delete",
     "twitch_alert_duplicate",
@@ -207,6 +265,7 @@ __all__ = [
     "preset_delete",
     "preset_list",
     "preset_save",
+    "preset_use",
     "page_not_found",
     "privacy_policy",
     "server_error",

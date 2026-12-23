@@ -45,7 +45,7 @@ def winchallenge_obs_url(request, challenge):
 
 def touch_challenge(challenge):
     WinChallenge.objects.filter(pk=challenge.pk).update(updated_at=timezone.now())
-    challenge._prefetched_objects_cache.pop("games", None)
+    getattr(challenge, "_prefetched_objects_cache", {}).pop("games", None)
 
 
 def fresh_challenge(challenge):
@@ -419,6 +419,7 @@ def winchallenge_overlay_state(request, public_token):
     )
     return conditional_state_response(
         request,
+        challenge,
         challenge.state_payload(),
         challenge.updated_at.isoformat(),
     )

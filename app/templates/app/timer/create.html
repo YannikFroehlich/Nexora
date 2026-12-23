@@ -80,6 +80,11 @@
                             <button class="btn action-button" type="button" data-timer-action="start">{% translate "Start" %}</button>
                             <button class="btn glass-design" type="button" data-timer-action="pause">{% translate "Pause" %}</button>
                             <button class="btn glass-design" type="button" data-timer-action="reset">{% translate "Reset" %}</button>
+                            {% if timer.mode == "countdown" %}
+                                <button class="btn glass-design" type="button" data-timer-action="add1">{% translate "+1 minute" %}</button>
+                                <button class="btn glass-design" type="button" data-timer-action="add5">{% translate "+5 minutes" %}</button>
+                                <button class="btn glass-design" type="button" data-timer-action="sub1">{% translate "-1 minute" %}</button>
+                            {% endif %}
                         </form>
                         <p class="timer-control-status" data-control-status role="status" aria-live="polite"></p>
                     </section>
@@ -136,6 +141,43 @@
                                 {{ form.duration_seconds_part }}{{ form.duration_seconds_part.errors }}
                             </div>
                         </fieldset>
+
+                        <div class="timer-field-grid">
+                            <div class="timer-field">
+                                <label for="{{ form.end_text.id_for_label }}">{{ form.end_text.label }}</label>
+                                {{ form.end_text }}{{ form.end_text.errors }}
+                                <small>{{ form.end_text.help_text }}</small>
+                            </div>
+                            <div class="timer-field">
+                                <label for="{{ form.end_effect.id_for_label }}">{{ form.end_effect.label }}</label>
+                                {{ form.end_effect }}{{ form.end_effect.errors }}
+                                <button class="btn glass-design" type="button" data-timer-preview-end>{% translate "Preview the end" %}</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="timer-panel" aria-labelledby="timer-subathon-title">
+                        <div class="timer-panel__heading">
+                            <span aria-hidden="true">+</span>
+                            <div>
+                                <p class="timer-kicker">{% translate "Twitch" %}</p>
+                                <h2 id="timer-subathon-title">{% translate "Subathon" %}</h2>
+                            </div>
+                        </div>
+                        <p>{% translate "Subs, gifted subs and bits add time to a countdown that has been started and has not ended. 0 seconds turns an event off." %}</p>
+                        <div class="timer-toggles">
+                            <label class="yf-switch" for="{{ form.subathon_enabled.id_for_label }}">{{ form.subathon_enabled }}<span>{{ form.subathon_enabled.label }}</span></label>
+                        </div>
+                        <div class="timer-field-grid">
+                            {% for field in form %}
+                                {% if field.name == "subscription_seconds" or field.name == "gift_seconds" or field.name == "bits_seconds" %}
+                                    <div class="timer-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                        {{ field }}{{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
                     </section>
 
                     <section class="timer-panel" aria-labelledby="timer-design-title">
@@ -189,6 +231,19 @@
                         </button>
                     </section>
                 </form>
+
+                {% if not is_create %}
+                    <section class="timer-panel alert-connection" aria-labelledby="timer-twitch-title">
+                        <div class="timer-panel__heading">
+                            <span aria-hidden="true">+</span>
+                            <div>
+                                <p class="timer-kicker">{% translate "Subathon" %}</p>
+                                <h2 id="timer-twitch-title">{% translate "Twitch connection" %}</h2>
+                            </div>
+                        </div>
+                        {% include "app/partials/_twitch_events_connection.html" %}
+                    </section>
+                {% endif %}
 
                 <form id="overlay-asset-upload-form" action="{% url 'overlay_asset_upload' %}" method="post" enctype="multipart/form-data">
                     {% csrf_token %}

@@ -7,7 +7,9 @@ from django.db import transaction
 
 from app import overlay_transfer
 from app.forms import (
+    ChatGameOverlayForm,
     ChatOverlayForm,
+    RecentEventsOverlayForm,
     SceneOverlayForm,
     ScoreOverlayForm,
     SpotifyOverlayForm,
@@ -16,9 +18,11 @@ from app.forms import (
     TwitchGoalOverlayForm,
 )
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
     OverlayAsset,
     OverlayVersion,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     ScoreParticipant,
@@ -55,6 +59,10 @@ def overlay_type_for(overlay):
         return overlay_transfer.CHAT_TYPE
     if isinstance(overlay, TwitchAlertOverlay):
         return overlay_transfer.TWITCH_ALERT_TYPE
+    if isinstance(overlay, RecentEventsOverlay):
+        return overlay_transfer.RECENT_EVENTS_TYPE
+    if isinstance(overlay, ChatGameOverlay):
+        return overlay_transfer.CHAT_GAME_TYPE
     raise TypeError("Unsupported overlay model")
 
 
@@ -174,7 +182,7 @@ def _branding_data(owner, assets):
 
 
 def _restore_spotify(overlay, payload, assets):
-    form_data = copy.deepcopy(payload["overlay"])
+    form_data = overlay_transfer.spotify_data_with_defaults(payload["overlay"])
     form_data.setdefault("font_family", overlay.FONT_SYSTEM)
     form_data["elements"] = json.dumps(
         form_data["elements"],
@@ -193,7 +201,7 @@ def _restore_spotify(overlay, payload, assets):
 
 
 def _restore_timer(overlay, payload, assets):
-    form_data = copy.deepcopy(payload["overlay"])
+    form_data = overlay_transfer.timer_data_with_defaults(payload["overlay"])
     form_data.setdefault("font_family", overlay.FONT_SYSTEM)
     duration_seconds = form_data.pop("duration_seconds")
     hours, remainder = divmod(duration_seconds, 3600)
@@ -393,6 +401,34 @@ def _restore_twitch_alert(overlay, payload, assets):
     return form.save()
 
 
+def _restore_recent_events(overlay, payload, assets):
+    form_data = copy.deepcopy(payload["overlay"])
+    form_data.setdefault("font_family", overlay.FONT_SYSTEM)
+    form_data.update(_branding_data(overlay.owner, assets))
+    form = RecentEventsOverlayForm(
+        data=form_data,
+        instance=overlay,
+        asset_owner=overlay.owner,
+    )
+    if not form.is_valid():
+        raise OverlayVersionError("Invalid latest events version")
+    return form.save()
+
+
+def _restore_chat_game(overlay, payload, assets):
+    form_data = copy.deepcopy(payload["overlay"])
+    form_data.setdefault("font_family", overlay.FONT_SYSTEM)
+    form_data.update(_branding_data(overlay.owner, assets))
+    form = ChatGameOverlayForm(
+        data=form_data,
+        instance=overlay,
+        asset_owner=overlay.owner,
+    )
+    if not form.is_valid():
+        raise OverlayVersionError("Invalid chat game version")
+    return form.save()
+
+
 @transaction.atomic
 def restore_version(overlay, version):
     overlay_type = overlay_type_for(overlay)
@@ -425,6 +461,10 @@ def restore_version(overlay, version):
         restored = _restore_chat(overlay, payload, assets)
     elif isinstance(overlay, TwitchAlertOverlay):
         restored = _restore_twitch_alert(overlay, payload, assets)
+    elif isinstance(overlay, RecentEventsOverlay):
+        restored = _restore_recent_events(overlay, payload, assets)
+    elif isinstance(overlay, ChatGameOverlay):
+        restored = _restore_chat_game(overlay, payload, assets)
     else:
         restored = _restore_score(overlay, payload, assets)
 

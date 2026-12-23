@@ -280,6 +280,7 @@ def spotify_overlay(request, public_token):
         {
             "overlay": overlay,
             "sample_playback": spotify_api.empty_playback(),
+            "start_hidden": overlay.hide_when_paused or overlay.show_only_on_change,
         },
     )
     return no_store(response)
@@ -308,6 +309,7 @@ def spotify_overlay_state(request, public_token):
 
     return conditional_state_response(
         request,
+        overlay,
         payload,
         f"{overlay.updated_at.isoformat()}:{connection_version}",
     )

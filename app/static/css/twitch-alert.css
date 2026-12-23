@@ -183,56 +183,6 @@
     background-color: #111113;
 }
 
-.alert-fieldset {
-    margin: 16px 0;
-    padding: 16px 16px 4px;
-    border: 1px solid var(--yf-line);
-    border-radius: 16px;
-}
-
-.alert-fieldset legend {
-    padding: 0 7px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.alert-connection p {
-    margin: 0 0 12px;
-}
-
-.alert-connection__status {
-    font-weight: 600;
-}
-
-.alert-connection__status::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: var(--yf-faint);
-}
-
-.alert-connection__status[data-state="live"]::before {
-    background: var(--yf-ok);
-}
-
-.alert-connection__error {
-    color: var(--yf-down);
-}
-
-.alert-connection__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.alert-connection__actions form {
-    margin: 0;
-}
-
 .alert-test {
     margin-top: 14px;
 }

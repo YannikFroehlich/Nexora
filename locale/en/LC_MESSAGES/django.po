@@ -5269,6 +5269,533 @@ msgstr ""
 msgid "Open Twitch alerts"
 msgstr ""
 
+#: app/forms.py
+msgid "Twitch events extend the countdown"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds per subscription"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds per gifted sub"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds per 100 bits"
+msgstr ""
+
+#: app/forms.py
+msgid "Text at the end"
+msgstr ""
+
+#: app/forms.py
+msgid "Effect at the end"
+msgstr ""
+
+#: app/forms.py
+msgid "Replaces the label when the countdown reaches zero."
+msgstr ""
+
+#: app/views/timer.py
+msgid "+1 minute"
+msgstr ""
+
+#: app/views/timer.py
+msgid "+5 minutes"
+msgstr ""
+
+#: app/views/timer.py
+msgid "-1 minute"
+msgstr ""
+
+#: app/templates/app/timer/create.html
+msgid "Preview the end"
+msgstr ""
+
+#: app/templates/app/timer/create.html
+msgid "Subathon"
+msgstr ""
+
+#: app/templates/app/timer/create.html
+msgid "Subs, gifted subs and bits add time to a countdown that has been started and has not ended. 0 seconds turns an event off."
+msgstr ""
+
+#: app/templates/app/partials/_obs_status.html
+msgid "Active in OBS"
+msgstr ""
+
+#: app/templates/app/partials/_obs_status.html
+#, python-format
+msgid "Last active in OBS: %(date)s"
+msgstr ""
+
+#: app/templates/app/partials/_obs_status.html
+msgid "Not used in OBS yet"
+msgstr ""
+
+#: app/forms.py
+msgid "Take the accent color from the cover"
+msgstr ""
+
+#: app/forms.py
+msgid "Scroll long titles"
+msgstr ""
+
+#: app/forms.py
+msgid "Show only when the song changes"
+msgstr ""
+
+#: app/forms.py
+msgid "Visible for (seconds)"
+msgstr ""
+
+#: app/forms.py
+msgid "Hide while paused"
+msgstr ""
+
+#: app/forms.py
+msgid "Colors the progress bar, status and border."
+msgstr ""
+
+#: app/templates/app/spotify/create.html
+msgid "Behavior"
+msgstr ""
+
+#: app/templates/app/spotify/create.html
+msgid "Effects"
+msgstr ""
+
+#: app/templates/app/spotify/create.html
+msgid "Only used when the overlay appears on song changes."
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Clean"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Paper"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Retro"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Forest"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Sunset"
+msgstr ""
+
+#: app/views/presets.py
+#, python-format
+msgid "%(name)s applied to %(count)s overlay. Undo it in the overlay's version history."
+msgid_plural "%(name)s applied to %(count)s overlays. Undo it in each overlay's version history."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/templates/app/presets/list.html
+msgid "Apply to"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "All overlays"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Apply"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Ready to use"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Starter looks"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Create your first overlay, then apply a look to it here."
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Your templates"
+msgstr ""
+
+#: app/models.py
+msgid "Latest events"
+msgstr ""
+
+#: app/models.py
+msgid "List"
+msgstr ""
+
+#: app/models.py
+msgid "One after another"
+msgstr ""
+
+#: app/models.py
+msgid "Latest follower"
+msgstr ""
+
+#: app/models.py
+msgid "Latest sub"
+msgstr ""
+
+#: app/models.py
+msgid "Latest gifted subs"
+msgstr ""
+
+#: app/models.py
+msgid "Latest cheer"
+msgstr ""
+
+#: app/models.py
+msgid "Latest raid"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for follows"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for subscriptions"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for gifted subs"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for cheers"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for raids"
+msgstr ""
+
+#: app/forms.py
+msgid "Show icons"
+msgstr ""
+
+#: app/overlay_transfer.py
+msgid "The latest events overlay data is invalid."
+msgstr ""
+
+#: app/views/recent_events.py
+msgid "Latest events overlay created."
+msgstr ""
+
+#: app/views/recent_events.py
+#, python-format
+msgid "Overlay deleted: %(name)s"
+msgstr ""
+
+#: app/views/recent_events.py
+#, python-format
+msgid "Overlay duplicated: %(name)s"
+msgstr ""
+
+#: app/views/recent_events.py
+msgid "Latest events overlay saved."
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Create latest events overlay"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Edit latest events overlay"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Save latest events overlay"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Shows who followed, subscribed, cheered or raided last. The names stay until the next event of the same kind."
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Events and labels"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Show"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Delete this latest events overlay?"
+msgstr ""
+
+#: app/templates/app/overlay_dashboard.html
+msgid "No latest events overlay yet"
+msgstr ""
+
+#: app/templates/app/about.html
+msgid "Open latest events"
+msgstr ""
+
+#: app/templates/app/privacy.html
+msgid "Alert overlays, latest events overlays and subathon timers receive Twitch events. For them Nexora stores the event type, the viewer's display name, the amount and, for alerts, the viewer's message. Events are deleted after 24 hours. Only the newest event of each type is kept without its message, until a newer one arrives or you disconnect Twitch. The legal basis is Art. 6(1)(b) GDPR."
+msgstr ""
+
+#: app/models.py
+msgid "Side by side"
+msgstr ""
+
+#: app/views/moderators.py
+#, python-format
+msgid "Moderator access saved: %(name)s"
+msgstr ""
+
+#: app/views/moderators.py
+msgid "Enter a name and choose at least one overlay."
+msgstr ""
+
+#: app/views/moderators.py
+#, python-format
+msgid "Moderator access revoked: %(name)s"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Moderator access"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Let your moderators control chosen overlays without access to your account."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Anyone with the link can use it. Revoke it at any time and it stops working immediately."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "New link"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Nothing to share yet"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Moderators can control scores, timers, scenes and Win Challenges. Create one of them first."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Active links"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+#, python-format
+msgid "Last used: %(when)s"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Not used yet"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Open"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Revoke this link? It stops working immediately."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Revoke"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Change name and overlays"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Link copied"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_form.html
+msgid "For example: evening mods"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_form.html
+msgid "Save"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_form.html
+msgid "Create link"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_panels.html
+msgid "No overlays are shared with this link right now."
+msgstr ""
+
+#: app/templates/app/moderators/control.html
+msgid "Overlay control"
+msgstr ""
+
+#: app/templates/app/moderators/control.html
+msgid "Connection lost. Trying again…"
+msgstr ""
+
+#: app/templates/app/moderators/control.html
+msgid "This link was revoked."
+msgstr ""
+
+#: app/models.py
+msgid "Chat games"
+msgstr ""
+
+#: app/models.py
+msgid "Wheel of fortune"
+msgstr ""
+
+#: app/models.py
+msgid "Raffle"
+msgstr ""
+
+#: app/models.py
+msgid "Chat commands only (nothing visible)"
+msgstr ""
+
+#: app/models.py
+msgid "Use one word, for example !join."
+msgstr ""
+
+#: app/models.py
+#, python-format
+msgid "Write %(command)s in chat to join"
+msgstr ""
+
+#: app/forms.py
+msgid "Game"
+msgstr ""
+
+#: app/forms.py
+msgid "Command to join"
+msgstr ""
+
+#: app/forms.py
+msgid "Command to draw (moderators)"
+msgstr ""
+
+#: app/forms.py
+msgid "Command to reset (moderators)"
+msgstr ""
+
+#: app/forms.py
+msgid "Maximum number of entrants"
+msgstr ""
+
+#: app/forms.py
+msgid "Seconds until the winner appears"
+msgstr ""
+
+#: app/forms.py
+msgid "Winners cannot win again until the reset"
+msgstr ""
+
+#: app/forms.py
+msgid "Command"
+msgstr ""
+
+#: app/forms.py
+msgid "Action"
+msgstr ""
+
+#: app/forms.py
+msgid "No action"
+msgstr ""
+
+#: app/forms.py
+msgid "This command is already used."
+msgstr ""
+
+#: app/overlay_transfer.py
+msgid "The chat game overlay data is invalid."
+msgstr ""
+
+#: app/views/chat_game.py
+msgid "Chat game created."
+msgstr ""
+
+#: app/views/chat_game.py
+msgid "Chat game saved."
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Create chat game"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Edit chat game"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Save chat game"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Viewers join a wheel of fortune or a raffle in chat, and moderators control your other overlays with commands."
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Game and commands"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Delete this chat game?"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "The chat is read without a Twitch login while the browser source is open in OBS. The names of the entrants stay in OBS and are never sent to Nexora."
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Moderators"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Chat commands"
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "When you or a moderator write one of these commands in chat, the chosen overlay changes, for example !win for one more win."
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Keep the OBS link of this chat game private: whoever has it can run these commands. If it leaks, renew it."
+msgstr ""
+
+#: app/templates/app/chat_game/create.html
+msgid "Try a draw"
+msgstr ""
+
+#: app/templates/app/partials/_chat_game_overlay.html
+msgid "Winner"
+msgstr ""
+
+#: app/templates/app/partials/_chat_game_overlay.html
+msgid "entrants"
+msgstr ""
+
+#: app/templates/app/overlay_dashboard.html
+msgid "No chat game yet"
+msgstr ""
+
+#: app/templates/app/about.html
+msgid "Open chat games"
+msgstr ""
+
+#: app/templates/app/privacy.html
+msgid "The chat game overlay also reads the public Twitch chat directly in that browser. The names of the entrants are stored only there, for up to 12 hours, and are not sent to Nexora."
+msgstr ""
+
+
 #, fuzzy
 #~| msgid "Spotify Overlay"
 #~ msgid "Spotify Overlays"

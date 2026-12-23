@@ -174,6 +174,26 @@
                     </div>
                 </section>
 
+                <section class="spotify-panel" aria-labelledby="spotify-effects-title">
+                    <div class="panel-heading">
+                        <p class="section-label">{% translate "Behavior" %}</p>
+                        <h2 id="spotify-effects-title">{% translate "Effects" %}</h2>
+                    </div>
+                    <div class="spotify-effects">
+                        {% for field in form %}
+                            {% if field.name == "accent_from_cover" or field.name == "scroll_long_text" or field.name == "hide_when_paused" or field.name == "show_only_on_change" %}
+                                <label class="yf-switch" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</span></label>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="form-field">
+                        <label for="{{ form.visible_seconds.id_for_label }}">{{ form.visible_seconds.label }}</label>
+                        {{ form.visible_seconds }}
+                        {{ form.visible_seconds.errors }}
+                        <small>{% translate "Only used when the overlay appears on song changes." %}</small>
+                    </div>
+                </section>
+
                 {% include "app/partials/_overlay_branding_controls.html" with branding_form=form overlay_type="spotify" %}
 
                 <section class="spotify-panel" aria-labelledby="spotify-elements-title">

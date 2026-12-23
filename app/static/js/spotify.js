@@ -28,6 +28,95 @@
         return duration ? Math.min(progress, duration) : progress;
     };
 
+    const setText = (node, text, scroll) => {
+        if (node.textContent === text && node.dataset.scroll === String(scroll)) return;
+        node.textContent = text;
+        node.dataset.scroll = String(scroll);
+        node.classList.remove("is-scrolling");
+        if (!scroll) return;
+
+        const overflow = node.offsetWidth - node.parentElement.clientWidth;
+        if (overflow > 1) {
+            node.style.setProperty("--spotify-scroll-distance", `${-overflow}px`);
+            node.style.setProperty("--spotify-scroll-time", `${Math.max(overflow / 28, 4)}s`);
+            node.classList.add("is-scrolling");
+        }
+    };
+
+    // The strongest hue of the cover, light enough to read on a dark overlay.
+    const accentFromPixels = (pixels) => {
+        const buckets = Array.from({length: 12}, () => ({weight: 0, red: 0, green: 0, blue: 0}));
+        for (let index = 0; index < pixels.length; index += 4) {
+            const [red, green, blue] = [pixels[index], pixels[index + 1], pixels[index + 2]];
+            const maximum = Math.max(red, green, blue);
+            const range = maximum - Math.min(red, green, blue);
+            if (range < 25) continue;
+            let hue;
+            if (maximum === red) hue = ((green - blue) / range + 6) % 6;
+            else if (maximum === green) hue = ((blue - red) / range) + 2;
+            else hue = ((red - green) / range) + 4;
+            const bucket = buckets[Math.floor(hue * 2) % 12];
+            bucket.weight += range;
+            bucket.red += red * range;
+            bucket.green += green * range;
+            bucket.blue += blue * range;
+        }
+        const best = buckets.reduce((left, right) => (right.weight > left.weight ? right : left));
+        if (!best.weight) return "";
+        const color = [best.red, best.green, best.blue].map((sum) => sum / best.weight);
+        const lift = Math.max(...color) < 200 ? 200 / Math.max(...color) : 1;
+        return `rgb(${color.map((part) => Math.min(Math.round(part * lift), 255)).join(", ")})`;
+    };
+
+    const applyAccent = (canvas) => {
+        const accent = canvas._spotifyOptions?.accent_from_cover ? canvas._spotifyAccent : "";
+        if (!accent) return;
+        canvas.style.setProperty("--spotify-canvas-border-color", accent);
+        canvas.querySelectorAll('[data-element-type="progress"], [data-element-type="status"]').forEach((node) => {
+            node.style.color = accent;
+            node.style.setProperty("--spotify-element-color", accent);
+        });
+    };
+
+    const loadAccent = (canvas, imageUrl) => {
+        if (!canvas._spotifyOptions?.accent_from_cover || canvas._spotifyAccentUrl === imageUrl) return;
+        canvas._spotifyAccentUrl = imageUrl;
+        canvas._spotifyAccent = "";
+        // Start from the configured colors again; the new cover may have no usable one.
+        canvas._spotifyDesign = null;
+        if (!imageUrl) return;
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.addEventListener("load", () => {
+            if (canvas._spotifyAccentUrl !== imageUrl) return;
+            try {
+                const sample = document.createElement("canvas");
+                sample.width = 32;
+                sample.height = 32;
+                const context = sample.getContext("2d");
+                context.drawImage(image, 0, 0, 32, 32);
+                canvas._spotifyAccent = accentFromPixels(context.getImageData(0, 0, 32, 32).data);
+                applyAccent(canvas);
+            } catch {
+                // Without CORS access to the image the configured colors stay.
+            }
+        });
+        image.src = imageUrl;
+    };
+
+    const updateVisibility = (canvas, playback) => {
+        const options = canvas._spotifyOptions || {};
+        const playing = Boolean(playback?.is_playing);
+        const track = playing ? `${playback.title}\n${playback.artist}` : "";
+        if (track && track !== canvas._spotifyTrack) {
+            canvas._spotifyTrack = track;
+            canvas._spotifyShownUntil = Date.now() + (number(options.visible_seconds, 10) * 1000);
+        }
+        const hidden = (options.hide_when_paused && !playing)
+            || (options.show_only_on_change && Date.now() >= (canvas._spotifyShownUntil || 0));
+        canvas.classList.toggle("is-hidden", Boolean(hidden));
+    };
+
     const createElementContent = (node, element, playback, canvas) => {
         const value = (key, fallback = "") => playback?.[key] || fallback;
 
@@ -86,16 +175,17 @@
     const updatePlaybackContent = (canvas, playback) => {
         const progress = effectiveProgress(playback);
         const duration = Math.max(number(playback?.duration_ms), 0);
+        const scroll = Boolean(canvas._spotifyOptions?.scroll_long_text);
         const progressPercent = duration ? clamp((progress / duration) * 100, 0, 100) : 0;
 
         canvas.querySelectorAll("[data-playback-title]").forEach((node) => {
-            node.textContent = playback?.title || "";
+            setText(node, playback?.title || "", scroll);
         });
         canvas.querySelectorAll("[data-playback-artist]").forEach((node) => {
-            node.textContent = playback?.artist || "";
+            setText(node, playback?.artist || "", scroll);
         });
         canvas.querySelectorAll("[data-playback-album]").forEach((node) => {
-            node.textContent = playback?.album || "";
+            setText(node, playback?.album || "", scroll);
         });
         canvas.querySelectorAll("[data-playback-image]").forEach((node) => {
             node.src = playback?.image_url || canvas.dataset.fallbackImage;
@@ -143,7 +233,8 @@
     };
 
     const renderElements = (canvas, elements, playback, editor = false, selectedId = null) => {
-        canvas.replaceChildren();
+        // Keeps the custom logo, which is no canvas element.
+        canvas.querySelectorAll(":scope > [data-spotify-element]").forEach((node) => node.remove());
 
         elements.forEach((element) => {
             const node = document.createElement("div");
@@ -178,6 +269,7 @@
         });
 
         updatePlaybackContent(canvas, playback);
+        applyAccent(canvas);
     };
 
     const applyCanvasDesign = (canvas, design) => {
@@ -426,6 +518,7 @@
         const render = () => {
             const currentDesign = design();
             elements.forEach(fitElementToCanvas);
+            canvas._spotifyOptions = {scroll_long_text: form.elements.scroll_long_text?.checked};
             applyCanvasDesign(canvas, currentDesign);
             applyGridState();
             renderElements(canvas, elements, samplePlayback, true, selectedId);
@@ -556,6 +649,8 @@
             render();
         });
 
+        form.elements.scroll_long_text?.addEventListener("change", render);
+
         gridToggle.addEventListener("change", () => {
             gridEnabled = gridToggle.checked;
             applyGridState();
@@ -675,19 +770,37 @@
         const stateUrl = body.dataset.stateUrl;
         if (!canvas || !stateUrl || !window.NexoraPolling) return;
 
+        // A late web font changes the text width: measure again.
+        document.fonts?.addEventListener("loadingdone", () => {
+            canvas.querySelectorAll("[data-scroll]").forEach((node) => delete node.dataset.scroll);
+        });
+
         window.NexoraPolling.start({
             url: stateUrl,
             interval: 5000,
             hiddenInterval: 15000,
             onData: (state) => {
+                const playback = state.playback || {};
+                canvas._spotifyOptions = state;
+                loadAccent(canvas, playback.image_url || "");
+                updateVisibility(canvas, playback);
+                // Rebuild only after a design change, so scrolling text does not restart.
+                if (canvas._spotifyDesign === state.updated_at) {
+                    updatePlaybackContent(canvas, playback);
+                    applyAccent(canvas);
+                    return;
+                }
+                canvas._spotifyDesign = state.updated_at;
                 applyCanvasDesign(canvas, state);
                 window.NexoraBranding?.apply(canvas, state);
-                renderElements(canvas, state.elements || [], state.playback || {}, false);
+                renderElements(canvas, state.elements || [], playback, false);
             },
         });
 
         window.setInterval(() => {
-            if (canvas._spotifyPlayback) updatePlaybackContent(canvas, canvas._spotifyPlayback);
+            if (!canvas._spotifyPlayback) return;
+            updatePlaybackContent(canvas, canvas._spotifyPlayback);
+            updateVisibility(canvas, canvas._spotifyPlayback);
         }, 250);
     };
 

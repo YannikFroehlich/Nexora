@@ -1034,6 +1034,8 @@
     border-radius: 999px;
     color: var(--wc-accent);
     background: rgba(0, 0, 0, 0.3);
+    /* Fades with a dark text color, so the plate stays readable on light designs. */
+    background: rgb(from var(--wc-text) 0 0 0 / calc(0.3 * r / 255));
     font-size: var(--wc-total-font-size, 14px);
     font-weight: 900;
     line-height: 1;
@@ -1112,6 +1114,7 @@
     border-radius: 999px;
     color: var(--wc-accent);
     background: rgba(0, 0, 0, 0.5);
+    background: rgb(from var(--wc-text) 0 0 0 / calc(0.5 * r / 255));
     font-size: var(--wc-game-score-font-size, 12px);
     font-weight: 900;
 }
@@ -1268,6 +1271,7 @@
     border-radius: 999px;
     color: var(--wc-accent);
     background: rgba(0, 0, 0, 0.34);
+    background: rgb(from var(--wc-text) 0 0 0 / calc(0.34 * r / 255));
     font-size: var(--wc-pager-font-size, 12px);
     font-weight: 900;
 }

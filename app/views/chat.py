@@ -177,6 +177,7 @@ def chat_overlay_state(request, public_token):
     chat = public_chat(public_token)
     return conditional_state_response(
         request,
+        chat,
         chat.state_payload(),
         chat.updated_at.isoformat(),
     )

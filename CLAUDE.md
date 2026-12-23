@@ -53,18 +53,25 @@ Hourly production job for Twitch token validation: `python manage.py validate_tw
 
 ### Overlay types
 
-Eight parallel overlay families, each an independent model + editor + public page:
+Ten parallel overlay families, each an independent model + editor + public page:
 `SpotifyOverlay` (`/spotify/`), `TwitchGoalOverlay` (`/goals/`), `TwitchAlertOverlay`
-(`/alerts/`), `ScoreOverlay` (`/scores/`), `TimerOverlay` (`/timers/`), `SceneOverlay`
+(`/alerts/`), `RecentEventsOverlay` (`/events/`), `ChatGameOverlay` (`/games/`), `ScoreOverlay` (`/scores/`), `TimerOverlay` (`/timers/`), `SceneOverlay`
 (`/scenes/`), `ChatOverlay` (`/chats/`), `WinChallenge` (+ `WinChallengeGame`, `/winchallenges/`). `SceneOverlay` is a full-screen
 1920 × 1080 Starting soon / BRB / Ending scene; it and `ChatOverlay` reuse the `timer-*` editor
 layout classes from `timer.css`. `ChatOverlay` stores only channel, filters and design: the OBS
 page itself reads Twitch chat anonymously over IRC WebSocket and fetches 7TV / BetterTTV /
 FrankerFaceZ emotes and badge images (via `api.ivr.fi`) client-side, so no Twitch token is involved.
+`ChatGameOverlay` (wheel, raffle, moderator commands) uses the same chat client
+([twitch-irc.js](app/static/js/twitch-irc.js)). Entrants live only in the browser (`localStorage`). Its page checks the
+moderator badge and posts to `…/command/`, which runs one of the `commands` saved in the editor through
+`run_control()` in `views/moderators.py`, once per chat message id. So its `public_token` can trigger these
+actions; `commands` are left out of exports, copies and version snapshots.
 `TwitchAlertOverlay` is fed by Twitch EventSub webhooks: `POST /twitch/eventsub/`
 (`twitch_eventsub_callback`) verifies the HMAC signature with `twitch_api.eventsub_secret()`
 (derived from `SECRET_KEY`) and stores `TwitchAlertEvent` rows per owner; every alert overlay of
-that owner polls them and plays events newer than the last one it saw. Subscriptions are created
+that owner polls them and plays events newer than the last one it saw. `RecentEventsOverlay` shows the
+newest real event per type; `prune_alert_events()` keeps exactly those rows (without the message) and
+deletes the rest after 24 hours. Subscriptions are created
 with an app access token by `sync_alert_subscriptions()` and tracked in
 `TwitchConnection.eventsub_subscriptions`. Twitch only delivers to a public HTTPS callback, which is
 derived from `TWITCH_REDIRECT_URI`'s origin; locally, use the editor's test alerts.
@@ -104,6 +111,10 @@ Each has a view module in [app/views/](app/views/), a template dir under
   radius). `apply_style()` clamps numeric fields to the *target* type's own validators before
   saving, since max bounds differ per type (e.g. `corner_radius` maxes out at 64/80/100 depending on
   the overlay). Applying records a version snapshot first, so it stays reversible.
+- [app/views/moderators.py](app/views/moderators.py) — `ModeratorAccess`: revocable links (`/mod/<token>/`) to
+  control score, timer, scene and win challenge overlays without an account. Shared overlays are always
+  resolved within the owner's overlays, and the page must never contain a `control_token`: that one
+  would survive revoking the link.
 - [app/oidc.py](app/oidc.py) + [app/views/oidc.py](app/views/oidc.py) — optional sign-in through
   the central Keycloak realm (`OIDC_*` settings; code flow with PKCE over stdlib urllib). Users are
   matched by `OIDCIdentity.subject`, linked once by verified email, otherwise created. When the ID
