@@ -22,6 +22,8 @@ CURRENTLY_PLAYING_URL = "https://api.spotify.com/v1/me/player/currently-playing"
 QUEUE_URL = "https://api.spotify.com/v1/me/player/queue"
 SCOPES = "user-read-currently-playing user-read-playback-state"
 QUEUE_LIMIT = 3
+# How long an outage may keep showing the last known track before the overlay goes idle.
+LAST_PLAYBACK_MAX_AGE = timedelta(minutes=10)
 
 
 class SpotifyAPIError(Exception):
@@ -191,6 +193,8 @@ def overlay_state_payload(overlay):
 
 def cached_playback_state(connection):
     now = timezone.now()
+    # A token refresh clears the cache, so remember the last state before fetching.
+    previous_state = connection.playback_cache or {}
     cache_seconds = settings.SPOTIFY_PLAYBACK_CACHE_SECONDS
     stale_before = now - timedelta(seconds=cache_seconds)
 
@@ -233,10 +237,13 @@ def cached_playback_state(connection):
             "needs_reconnect": False,
         }
     except SpotifyAPIError as error:
+        needs_reconnect = error.status_code in {400, 401, 403}
         state = {
-            "playback": empty_playback(),
+            "playback": (
+                empty_playback() if needs_reconnect else _last_playback(previous_state, now)
+            ),
             "error": True,
-            "needs_reconnect": error.status_code in {400, 401, 403},
+            "needs_reconnect": needs_reconnect,
         }
 
     connection.playback_cache = state
@@ -251,6 +258,12 @@ def cached_playback_state(connection):
         )
     )
     return state
+
+
+def _last_playback(state, now):
+    playback = state.get("playback") or {}
+    oldest_allowed = int((now - LAST_PLAYBACK_MAX_AGE).timestamp() * 1000)
+    return playback if playback.get("fetched_at", 0) >= oldest_allowed else empty_playback()
 
 
 def current_playback(connection):

@@ -14,6 +14,7 @@ from django.contrib.auth.forms import (
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
+from app import oidc
 from app.models import (
     GOAL_LAYOUT_DIMENSIONS,
     ChatOverlay,
@@ -330,7 +331,12 @@ class AccountPasswordChangeForm(PasswordChangeForm):
 
 
 class AccountDeleteForm(forms.Form):
-    """Confirm the current password before permanently deleting an account."""
+    """Confirm with the password, or the username when the account signs in without one."""
+
+    username = forms.CharField(
+        label=_("Type your username to confirm"),
+        widget=forms.TextInput(attrs={"autocomplete": "off"}),
+    )
 
     password = forms.CharField(
         label=_("Password"),
@@ -345,7 +351,14 @@ class AccountDeleteForm(forms.Form):
     def __init__(self, user, *args, **kwargs):
         self.user = user
         super().__init__(*args, **kwargs)
+        del self.fields["username" if oidc.uses_password(user) else "password"]
         _prepare_accessible_auth_fields(self)
+
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+        if username != self.user.get_username():
+            raise forms.ValidationError(_("This is not your username."))
+        return username
 
     def clean_password(self):
         password = self.cleaned_data["password"]
