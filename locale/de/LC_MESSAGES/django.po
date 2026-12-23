@@ -5771,3 +5771,50 @@ msgstr "Effekte"
 #: app/templates/app/spotify/create.html
 msgid "Only used when the overlay appears on song changes."
 msgstr "Gilt nur, wenn das Overlay beim Songwechsel eingeblendet wird."
+
+#: app/overlay_presets.py
+msgid "Clean"
+msgstr "Clean"
+
+#: app/overlay_presets.py
+msgid "Paper"
+msgstr "Papier"
+
+#: app/overlay_presets.py
+msgid "Retro"
+msgstr "Retro"
+
+#: app/overlay_presets.py
+msgid "Forest"
+msgstr "Wald"
+
+#: app/overlay_presets.py
+msgid "Sunset"
+msgstr "Sonnenuntergang"
+
+#: app/views/presets.py
+#, python-format
+msgid "%(name)s applied to %(count)s overlay. Undo it in the overlay's version history."
+msgid_plural "%(name)s applied to %(count)s overlays. Undo it in each overlay's version history."
+msgstr[0] "%(name)s auf %(count)s Overlay angewendet. Rückgängig geht es im Versionsverlauf des Overlays."
+msgstr[1] "%(name)s auf %(count)s Overlays angewendet. Rückgängig geht es im Versionsverlauf jedes Overlays."
+
+#: app/templates/app/presets/list.html
+msgid "Apply to"
+msgstr "Anwenden auf"
+
+#: app/templates/app/presets/list.html
+msgid "Ready to use"
+msgstr "Sofort nutzbar"
+
+#: app/templates/app/presets/list.html
+msgid "Starter looks"
+msgstr "Fertige Looks"
+
+#: app/templates/app/presets/list.html
+msgid "Create your first overlay, then apply a look to it here."
+msgstr "Erstelle zuerst ein Overlay, dann kannst du hier einen Look anwenden."
+
+#: app/templates/app/presets/list.html
+msgid "Your templates"
+msgstr "Deine Vorlagen"
