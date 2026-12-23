@@ -6,3 +6,6 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("", include("app.urls")),
 ]
+
+handler404 = "app.views.page_not_found"
+handler500 = "app.views.server_error"
