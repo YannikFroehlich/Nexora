@@ -64,6 +64,7 @@ from app.models import (
     WinChallengeGame,
     score_elements_for_layout,
 )
+from app.views import presets as preset_views
 
 User = get_user_model()
 
@@ -1561,6 +1562,63 @@ class OverlayPresetTests(TestCase):
         # Score allows up to 24/80, so the TwitchGoal source values fit unclamped.
         self.assertEqual(score.border_width, 24)
         self.assertEqual(score.corner_radius, 80)
+
+    def test_every_look_is_valid_for_every_overlay_type(self):
+        overlays = [
+            model.objects.create(owner=self.user)
+            for overlay_type, model in overlay_presets.MODEL_BY_TYPE.items()
+            if overlay_type != overlay_transfer.SCORE_TYPE
+        ]
+        overlays.append(self.score_with_participants())
+        for look in overlay_presets.LOOKS:
+            for overlay in overlays:
+                with self.subTest(look=look.slug, overlay=type(overlay).__name__):
+                    self.assertTrue(preset_views.apply_with_history(overlay, look))
+                    # The restored version must pass the overlay's own form as well.
+                    version = overlay_versions.versions_for(overlay).first()
+                    overlay_versions.restore_version(overlay, version)
+
+    def test_look_applies_to_all_overlays_and_can_be_undone(self):
+        logo = OverlayAsset.objects.create(
+            owner=self.user, name="Logo", kind=OverlayAsset.KIND_IMAGE, file=uploaded_png()
+        )
+        spotify = SpotifyOverlay.objects.create(owner=self.user, logo_asset=logo)
+        foreign = TimerOverlay.objects.create(owner=self.other_user)
+        score = self.score_with_participants()
+        before = spotify.elements
+
+        response = self.client.post(
+            reverse("preset_use"), {"look": "retro", "target": "all"}, follow=True
+        )
+
+        self.assertContains(response, "auf 3 Overlays angewendet")
+        for overlay in (spotify, score, self.goal, foreign):
+            overlay.refresh_from_db()
+        self.assertEqual({spotify.background_color, score.background_color}, {"#1c1206"})
+        self.assertEqual((self.goal.text_color, spotify.font_family), ("#ffd9a0", "courier"))
+        self.assertEqual(spotify.logo_asset, logo)
+        self.assertNotEqual(foreign.background_color, "#1c1206")
+        progress = next(item for item in spotify.elements if item["type"] == "progress")
+        self.assertEqual(progress["color"], "#ff9d2e")
+
+        original = overlay_versions.versions_for(spotify).last()
+        overlay_versions.restore_version(spotify, original)
+        spotify.refresh_from_db()
+        self.assertEqual(spotify.elements, before)
+
+    def test_template_use_rejects_unknown_and_foreign_targets(self):
+        foreign = TimerOverlay.objects.create(owner=self.other_user)
+        foreign_preset = OverlayPreset.objects.create(owner=self.other_user, name="X", style={})
+        goal = f"twitch_goal:{self.goal.pk}"
+        for data in (
+            {"look": "nope", "target": "all"},
+            {"look": "neon", "target": f"timer:{foreign.pk}"},
+            {"look": "neon"},
+            {"preset_id": foreign_preset.pk, "target": goal},
+            {"target": goal},
+        ):
+            with self.subTest(data=data):
+                self.assertEqual(self.client.post(reverse("preset_use"), data).status_code, 404)
 
     def test_apply_clamps_values_to_the_target_types_own_bounds(self):
         preset = OverlayPreset.objects.create(

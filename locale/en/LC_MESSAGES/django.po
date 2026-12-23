@@ -5370,6 +5370,61 @@ msgstr ""
 msgid "Only used when the overlay appears on song changes."
 msgstr ""
 
+#: app/overlay_presets.py
+msgid "Clean"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Paper"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Retro"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Forest"
+msgstr ""
+
+#: app/overlay_presets.py
+msgid "Sunset"
+msgstr ""
+
+#: app/views/presets.py
+#, python-format
+msgid "%(name)s applied to %(count)s overlay. Undo it in the overlay's version history."
+msgid_plural "%(name)s applied to %(count)s overlays. Undo it in each overlay's version history."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/templates/app/presets/list.html
+msgid "Apply to"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "All overlays"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Apply"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Ready to use"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Starter looks"
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Create your first overlay, then apply a look to it here."
+msgstr ""
+
+#: app/templates/app/presets/list.html
+msgid "Your templates"
+msgstr ""
+
 
 #, fuzzy
 #~| msgid "Spotify Overlay"

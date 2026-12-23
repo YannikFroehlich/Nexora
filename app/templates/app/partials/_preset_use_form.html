@@ -1,0 +1,15 @@
+{% load i18n %}
+{# Context: overlay_groups, plus either look or preset. #}
+<form class="look-use" action="{% url 'preset_use' %}" method="post">
+    {% csrf_token %}
+    {% if look %}<input type="hidden" name="look" value="{{ look.slug }}">{% else %}<input type="hidden" name="preset_id" value="{{ preset.pk }}">{% endif %}
+    <select class="yf-select" name="target" aria-label="{% translate 'Apply to' %}">
+        <option value="all">{% translate "All overlays" %}</option>
+        {% for overlay_type, label, overlays in overlay_groups %}
+            <optgroup label="{{ label }}">
+                {% for overlay in overlays %}<option value="{{ overlay_type }}:{{ overlay.pk }}">{{ overlay }}</option>{% endfor %}
+            </optgroup>
+        {% endfor %}
+    </select>
+    <button class="btn action-button" type="submit">{% translate "Apply" %}</button>
+</form>

@@ -45,7 +45,7 @@ from app.views.pages import (
     site_icon,
     sitemap,
 )
-from app.views.presets import preset_apply, preset_delete, preset_list, preset_save
+from app.views.presets import preset_apply, preset_delete, preset_list, preset_save, preset_use
 from app.views.scene import (
     scene_autosave,
     scene_control,
@@ -207,6 +207,7 @@ __all__ = [
     "preset_delete",
     "preset_list",
     "preset_save",
+    "preset_use",
     "page_not_found",
     "privacy_policy",
     "server_error",

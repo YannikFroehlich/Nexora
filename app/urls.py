@@ -97,6 +97,7 @@ urlpatterns = [
         name="overlay_renew_control_link",
     ),
     path("presets/", views.preset_list, name="preset_list"),
+    path("presets/use/", views.preset_use, name="preset_use"),
     path("presets/save/", views.preset_save, name="preset_save"),
     path(
         "presets/apply/<str:overlay_type>/<int:pk>/",
