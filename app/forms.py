@@ -17,6 +17,7 @@ from django.utils.translation import gettext_lazy as _
 from app import oidc
 from app.models import (
     GOAL_LAYOUT_DIMENSIONS,
+    ChatGameOverlay,
     ChatOverlay,
     OverlayAsset,
     RecentEventsOverlay,
@@ -29,6 +30,7 @@ from app.models import (
     TwitchGoalOverlay,
     WinChallenge,
     WinChallengeGame,
+    chat_command_validator,
 )
 from app.rate_limit import register_attempt
 
@@ -2169,6 +2171,167 @@ class RecentEventsOverlayForm(forms.ModelForm):
 
     def clean_font_family(self):
         return _selected_font_family(self)
+
+
+class ChatGameOverlayForm(forms.ModelForm):
+    """Wheel, raffle and moderator commands. `command_choices` lists the owner's control actions."""
+
+    class Meta:
+        model = ChatGameOverlay
+        fields = (
+            "name",
+            "channel",
+            "mode",
+            "title",
+            "join_command",
+            "draw_command",
+            "reset_command",
+            "max_entries",
+            "spin_seconds",
+            "remove_winner",
+            "design_template",
+            "background_color",
+            "background_opacity",
+            "text_color",
+            "accent_color",
+            "border_color",
+            "border_width",
+            "corner_radius",
+            "font_size",
+            "shadow_enabled",
+            "font_family",
+            "font_asset",
+            "logo_asset",
+            "background_asset",
+        )
+        labels = {
+            "name": _("Overlay name"),
+            "channel": _("Twitch channel"),
+            "mode": _("Game"),
+            "title": _("Title"),
+            "join_command": _("Command to join"),
+            "draw_command": _("Command to draw (moderators)"),
+            "reset_command": _("Command to reset (moderators)"),
+            "max_entries": _("Maximum number of entrants"),
+            "spin_seconds": _("Seconds until the winner appears"),
+            "remove_winner": _("Winners cannot win again until the reset"),
+            "design_template": _("Design template"),
+            "background_color": _("Background color"),
+            "background_opacity": _("Background opacity"),
+            "text_color": _("Text color"),
+            "accent_color": _("Accent color"),
+            "border_color": _("Border color"),
+            "border_width": _("Border width"),
+            "corner_radius": _("Corner radius"),
+            "font_size": _("Text size"),
+            "shadow_enabled": _("Text shadow"),
+        }
+        widgets = {
+            **{
+                name: forms.TextInput(attrs={"class": BASE_INPUT_CLASS})
+                for name in (
+                    "name",
+                    "channel",
+                    "title",
+                    "join_command",
+                    "draw_command",
+                    "reset_command",
+                )
+            },
+            "mode": forms.Select(attrs={"class": SELECT_CLASS}),
+            "design_template": forms.Select(attrs={"class": SELECT_CLASS}),
+            "background_color": ColorInput(),
+            "text_color": ColorInput(),
+            "accent_color": ColorInput(),
+            "border_color": ColorInput(),
+            **{
+                name: forms.NumberInput(
+                    attrs={"class": BASE_INPUT_CLASS, "min": minimum, "max": maximum, "step": 1}
+                )
+                for name, minimum, maximum in (
+                    ("max_entries", 2, 1000),
+                    ("spin_seconds", 2, 20),
+                    ("background_opacity", 0, 100),
+                    ("border_width", 0, 8),
+                    ("corner_radius", 0, 48),
+                    ("font_size", 12, 60),
+                )
+            },
+        }
+
+    def __init__(self, *args, **kwargs):
+        asset_owner = kwargs.pop("asset_owner", None)
+        command_choices = kwargs.pop("command_choices", ())
+        super().__init__(*args, **kwargs)
+        _configure_branding_fields(self, asset_owner)
+        self.fields["name"].required = False
+        if not self.is_bound and self.instance.pk is None:
+            self.initial["name"] = _("Chat games")
+
+        known = {value for _label, options in command_choices for value, _text in options}
+        for index in range(ChatGameOverlay.MAX_COMMANDS):
+            saved = self.instance.commands[index : index + 1]
+            action = saved[0]["action"] if saved else ""
+            # An action of a deleted overlay, player or game is shown as empty.
+            usable = action in known
+            self.fields[f"command_text_{index}"] = forms.CharField(
+                label=_("Command"),
+                required=False,
+                max_length=25,
+                validators=[chat_command_validator],
+                initial=saved[0]["text"] if usable else "",
+                widget=forms.TextInput(
+                    attrs={"class": BASE_INPUT_CLASS, "placeholder": "" if index else "!win"}
+                ),
+            )
+            self.fields[f"command_action_{index}"] = forms.ChoiceField(
+                label=_("Action"),
+                required=False,
+                choices=[("", _("No action")), *command_choices],
+                initial=action if usable else "",
+                widget=forms.Select(attrs={"class": SELECT_CLASS}),
+            )
+
+    @property
+    def command_rows(self):
+        return [
+            (self[f"command_text_{index}"], self[f"command_action_{index}"])
+            for index in range(ChatGameOverlay.MAX_COMMANDS)
+        ]
+
+    def clean_name(self):
+        return self.cleaned_data["name"].strip() or "Chat games"
+
+    clean_channel = ChatOverlayForm.clean_channel
+
+    def clean_font_family(self):
+        return _selected_font_family(self)
+
+    def clean(self):
+        cleaned = super().clean()
+        taken = set()
+        for name in ("join_command", "draw_command", "reset_command"):
+            command = (cleaned.get(name) or "").lower()
+            if command and command in taken:
+                self.add_error(name, _("This command is already used."))
+            taken.add(command)
+            cleaned[name] = command
+
+        # Restores and imports carry no commands: keep the ones the overlay already has.
+        if "command_text_0" not in self.data:
+            return cleaned
+        commands = []
+        for index in range(ChatGameOverlay.MAX_COMMANDS):
+            text = (cleaned.get(f"command_text_{index}") or "").lower()
+            action = cleaned.get(f"command_action_{index}")
+            if not text or not action:
+                continue
+            if text in taken:
+                self.add_error(f"command_text_{index}", _("This command is already used."))
+            taken.add(text)
+            commands.append({"text": text, "action": action})
+        self.instance.commands = commands
+        return cleaned
 
 
 class TwitchAlertOverlayForm(forms.ModelForm):

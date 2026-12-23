@@ -7,6 +7,7 @@ from django.db import transaction
 
 from app import overlay_transfer
 from app.forms import (
+    ChatGameOverlayForm,
     ChatOverlayForm,
     RecentEventsOverlayForm,
     SceneOverlayForm,
@@ -17,6 +18,7 @@ from app.forms import (
     TwitchGoalOverlayForm,
 )
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
     OverlayAsset,
     OverlayVersion,
@@ -59,6 +61,8 @@ def overlay_type_for(overlay):
         return overlay_transfer.TWITCH_ALERT_TYPE
     if isinstance(overlay, RecentEventsOverlay):
         return overlay_transfer.RECENT_EVENTS_TYPE
+    if isinstance(overlay, ChatGameOverlay):
+        return overlay_transfer.CHAT_GAME_TYPE
     raise TypeError("Unsupported overlay model")
 
 
@@ -411,6 +415,20 @@ def _restore_recent_events(overlay, payload, assets):
     return form.save()
 
 
+def _restore_chat_game(overlay, payload, assets):
+    form_data = copy.deepcopy(payload["overlay"])
+    form_data.setdefault("font_family", overlay.FONT_SYSTEM)
+    form_data.update(_branding_data(overlay.owner, assets))
+    form = ChatGameOverlayForm(
+        data=form_data,
+        instance=overlay,
+        asset_owner=overlay.owner,
+    )
+    if not form.is_valid():
+        raise OverlayVersionError("Invalid chat game version")
+    return form.save()
+
+
 @transaction.atomic
 def restore_version(overlay, version):
     overlay_type = overlay_type_for(overlay)
@@ -445,6 +463,8 @@ def restore_version(overlay, version):
         restored = _restore_twitch_alert(overlay, payload, assets)
     elif isinstance(overlay, RecentEventsOverlay):
         restored = _restore_recent_events(overlay, payload, assets)
+    elif isinstance(overlay, ChatGameOverlay):
+        restored = _restore_chat_game(overlay, payload, assets)
     else:
         restored = _restore_score(overlay, payload, assets)
 

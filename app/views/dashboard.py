@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST
 from app import overlay_transfer, overlay_versions
 from app.forms import OverlayAssetUploadForm, OverlayImportForm
 from app.models import (
+    ChatGameOverlay,
     ChatOverlay,
     OverlayVersion,
     RecentEventsOverlay,
@@ -97,6 +98,14 @@ def manageable_recent_events_overlays(request):
     ).filter(owner=request.user)
 
 
+def manageable_chat_game_overlays(request):
+    return ChatGameOverlay.objects.select_related(
+        "font_asset",
+        "logo_asset",
+        "background_asset",
+    ).filter(owner=request.user)
+
+
 def manageable_twitch_goal_overlays(request):
     return TwitchGoalOverlay.objects.select_related(
         "connection",
@@ -116,6 +125,7 @@ def overlay_dashboard_context(request, import_form=None):
     chat_overlays = list(manageable_chat_overlays(request))
     twitch_alert_overlays = list(manageable_twitch_alert_overlays(request))
     recent_events_overlays = list(manageable_recent_events_overlays(request))
+    chat_game_overlays = list(manageable_chat_game_overlays(request))
     return {
         "spotify_overlays": spotify_overlays,
         "win_challenges": win_challenges,
@@ -126,6 +136,7 @@ def overlay_dashboard_context(request, import_form=None):
         "chat_overlays": chat_overlays,
         "twitch_alert_overlays": twitch_alert_overlays,
         "recent_events_overlays": recent_events_overlays,
+        "chat_game_overlays": chat_game_overlays,
         "spotify_count": len(spotify_overlays),
         "winchallenge_count": len(win_challenges),
         "score_count": len(score_overlays),
@@ -135,6 +146,7 @@ def overlay_dashboard_context(request, import_form=None):
         "chat_count": len(chat_overlays),
         "twitch_alert_count": len(twitch_alert_overlays),
         "recent_events_count": len(recent_events_overlays),
+        "chat_game_count": len(chat_game_overlays),
         "overlay_count": (
             len(spotify_overlays)
             + len(win_challenges)
@@ -145,6 +157,7 @@ def overlay_dashboard_context(request, import_form=None):
             + len(chat_overlays)
             + len(twitch_alert_overlays)
             + len(recent_events_overlays)
+            + len(chat_game_overlays)
         ),
         "import_form": import_form or OverlayImportForm(),
     }
@@ -195,6 +208,8 @@ def overlay_import(request):
                 section = "twitch-alert-overlays"
             elif isinstance(overlay, RecentEventsOverlay):
                 section = "recent-events-overlays"
+            elif isinstance(overlay, ChatGameOverlay):
+                section = "chat-game-overlays"
             else:
                 section = "timer-overlays"
             return redirect(f"{reverse('overlay_dashboard')}#{section}")
@@ -246,6 +261,7 @@ def overlay_version_restore(request, overlay_type, pk, version_pk):
         overlay_transfer.CHAT_TYPE: (ChatOverlay, "chat_manage"),
         overlay_transfer.TWITCH_ALERT_TYPE: (TwitchAlertOverlay, "twitch_alert_manage"),
         overlay_transfer.RECENT_EVENTS_TYPE: (RecentEventsOverlay, "recent_events_manage"),
+        overlay_transfer.CHAT_GAME_TYPE: (ChatGameOverlay, "chat_game_manage"),
     }
     model_config = model_and_redirect.get(overlay_type)
     if model_config is None:

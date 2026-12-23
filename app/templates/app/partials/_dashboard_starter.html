@@ -60,6 +60,16 @@
             </a>
         </li>
         <li>
+            <a class="dashboard-starter__tile" href="{% url 'chat_game_create' %}">
+                <span class="dashboard-collection__icon dashboard-collection__icon--twitch" aria-hidden="true">&#9733;</span>
+                <span class="dashboard-starter__copy">
+                    <small>{% translate "Live events" %}</small>
+                    <strong>{% translate "Chat games" %}</strong>
+                    <span>{% translate "Viewers join a wheel of fortune or a raffle in chat, and moderators control your other overlays with commands." %}</span>
+                </span>
+            </a>
+        </li>
+        <li>
             <a class="dashboard-starter__tile" href="{% url 'timer_create' %}">
                 <span class="dashboard-collection__icon dashboard-collection__icon--timer" aria-hidden="true">&#9719;</span>
                 <span class="dashboard-starter__copy">

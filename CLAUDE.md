@@ -53,14 +53,19 @@ Hourly production job for Twitch token validation: `python manage.py validate_tw
 
 ### Overlay types
 
-Nine parallel overlay families, each an independent model + editor + public page:
+Ten parallel overlay families, each an independent model + editor + public page:
 `SpotifyOverlay` (`/spotify/`), `TwitchGoalOverlay` (`/goals/`), `TwitchAlertOverlay`
-(`/alerts/`), `RecentEventsOverlay` (`/events/`), `ScoreOverlay` (`/scores/`), `TimerOverlay` (`/timers/`), `SceneOverlay`
+(`/alerts/`), `RecentEventsOverlay` (`/events/`), `ChatGameOverlay` (`/games/`), `ScoreOverlay` (`/scores/`), `TimerOverlay` (`/timers/`), `SceneOverlay`
 (`/scenes/`), `ChatOverlay` (`/chats/`), `WinChallenge` (+ `WinChallengeGame`, `/winchallenges/`). `SceneOverlay` is a full-screen
 1920 × 1080 Starting soon / BRB / Ending scene; it and `ChatOverlay` reuse the `timer-*` editor
 layout classes from `timer.css`. `ChatOverlay` stores only channel, filters and design: the OBS
 page itself reads Twitch chat anonymously over IRC WebSocket and fetches 7TV / BetterTTV /
 FrankerFaceZ emotes and badge images (via `api.ivr.fi`) client-side, so no Twitch token is involved.
+`ChatGameOverlay` (wheel, raffle, moderator commands) uses the same chat client
+([twitch-irc.js](app/static/js/twitch-irc.js)). Entrants live only in the browser (`localStorage`). Its page checks the
+moderator badge and posts to `…/command/`, which runs one of the `commands` saved in the editor through
+`run_control()` in `views/moderators.py`, once per chat message id. So its `public_token` can trigger these
+actions; `commands` are left out of exports, copies and version snapshots.
 `TwitchAlertOverlay` is fed by Twitch EventSub webhooks: `POST /twitch/eventsub/`
 (`twitch_eventsub_callback`) verifies the HMAC signature with `twitch_api.eventsub_secret()`
 (derived from `SECRET_KEY`) and stores `TwitchAlertEvent` rows per owner; every alert overlay of

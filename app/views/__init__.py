@@ -22,6 +22,19 @@ from app.views.chat import (
     chat_overlay_state,
     chat_renew_obs_link,
 )
+from app.views.chat_game import (
+    chat_game_autosave,
+    chat_game_command,
+    chat_game_create,
+    chat_game_delete,
+    chat_game_duplicate,
+    chat_game_export,
+    chat_game_list,
+    chat_game_manage,
+    chat_game_overlay,
+    chat_game_overlay_state,
+    chat_game_renew_obs_link,
+)
 from app.views.common import overlay_asset_file
 from app.views.dashboard import (
     overlay_asset_upload,
@@ -179,6 +192,17 @@ from app.views.winchallenge import (
 )
 
 __all__ = [
+    "chat_game_autosave",
+    "chat_game_command",
+    "chat_game_create",
+    "chat_game_delete",
+    "chat_game_duplicate",
+    "chat_game_export",
+    "chat_game_list",
+    "chat_game_manage",
+    "chat_game_overlay",
+    "chat_game_overlay_state",
+    "chat_game_renew_obs_link",
     "moderator_control",
     "moderator_control_state",
     "moderator_delete",

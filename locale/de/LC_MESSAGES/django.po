@@ -6035,3 +6035,152 @@ msgstr "Verbindung unterbrochen. Neuer Versuch…"
 #: app/templates/app/moderators/control.html
 msgid "This link was revoked."
 msgstr "Dieser Link wurde widerrufen."
+
+#: app/models.py
+msgid "Chat games"
+msgstr "Chat-Spiele"
+
+#: app/models.py
+msgid "Wheel of fortune"
+msgstr "Glücksrad"
+
+#: app/models.py
+msgid "Raffle"
+msgstr "Verlosung"
+
+#: app/models.py
+msgid "Chat commands only (nothing visible)"
+msgstr "Nur Chat-Befehle (nichts sichtbar)"
+
+#: app/models.py
+msgid "Use one word, for example !join."
+msgstr "Verwende ein Wort, zum Beispiel !join."
+
+#: app/models.py
+#, python-format
+msgid "Write %(command)s in chat to join"
+msgstr "Schreib %(command)s in den Chat und mach mit"
+
+#: app/forms.py
+msgid "Game"
+msgstr "Spiel"
+
+#: app/forms.py
+msgid "Command to join"
+msgstr "Befehl zum Mitmachen"
+
+#: app/forms.py
+msgid "Command to draw (moderators)"
+msgstr "Befehl zum Auslosen (Mods)"
+
+#: app/forms.py
+msgid "Command to reset (moderators)"
+msgstr "Befehl zum Zurücksetzen (Mods)"
+
+#: app/forms.py
+msgid "Maximum number of entrants"
+msgstr "Höchstzahl der Teilnehmer"
+
+#: app/forms.py
+msgid "Seconds until the winner appears"
+msgstr "Sekunden bis zum Ergebnis"
+
+#: app/forms.py
+msgid "Winners cannot win again until the reset"
+msgstr "Gewinner sind bis zum Zurücksetzen raus"
+
+#: app/forms.py
+msgid "Command"
+msgstr "Befehl"
+
+#: app/forms.py
+msgid "Action"
+msgstr "Aktion"
+
+#: app/forms.py
+msgid "No action"
+msgstr "Keine Aktion"
+
+#: app/forms.py
+msgid "This command is already used."
+msgstr "Dieser Befehl wird schon verwendet."
+
+#: app/overlay_transfer.py
+msgid "The chat game overlay data is invalid."
+msgstr "Die Daten des Chat-Spiels sind ungültig."
+
+#: app/views/chat_game.py
+msgid "Chat game created."
+msgstr "Chat-Spiel erstellt."
+
+#: app/views/chat_game.py
+msgid "Chat game saved."
+msgstr "Chat-Spiel gespeichert."
+
+#: app/templates/app/chat_game/create.html
+msgid "Create chat game"
+msgstr "Chat-Spiel erstellen"
+
+#: app/templates/app/chat_game/create.html
+msgid "Edit chat game"
+msgstr "Chat-Spiel bearbeiten"
+
+#: app/templates/app/chat_game/create.html
+msgid "Save chat game"
+msgstr "Chat-Spiel speichern"
+
+#: app/templates/app/chat_game/create.html
+msgid "Viewers join a wheel of fortune or a raffle in chat, and moderators control your other overlays with commands."
+msgstr "Zuschauer machen im Chat beim Glücksrad oder einer Verlosung mit, und Mods steuern deine anderen Overlays per Befehl."
+
+#: app/templates/app/chat_game/create.html
+msgid "Game and commands"
+msgstr "Spiel und Befehle"
+
+#: app/templates/app/chat_game/create.html
+msgid "Delete this chat game?"
+msgstr "Dieses Chat-Spiel löschen?"
+
+#: app/templates/app/chat_game/create.html
+msgid "The chat is read without a Twitch login while the browser source is open in OBS. The names of the entrants stay in OBS and are never sent to Nexora."
+msgstr "Der Chat wird ohne Twitch-Login gelesen, solange die Browserquelle in OBS offen ist. Die Namen der Teilnehmer bleiben in OBS und werden nie an Nexora geschickt."
+
+#: app/templates/app/chat_game/create.html
+msgid "Moderators"
+msgstr "Mods"
+
+#: app/templates/app/chat_game/create.html
+msgid "Chat commands"
+msgstr "Chat-Befehle"
+
+#: app/templates/app/chat_game/create.html
+msgid "When you or a moderator write one of these commands in chat, the chosen overlay changes, for example !win for one more win."
+msgstr "Schreibst du oder ein Mod einen dieser Befehle in den Chat, ändert sich das gewählte Overlay, zum Beispiel !win für einen Win mehr."
+
+#: app/templates/app/chat_game/create.html
+msgid "Keep the OBS link of this chat game private: whoever has it can run these commands. If it leaks, renew it."
+msgstr "Halte den OBS-Link dieses Chat-Spiels geheim: Wer ihn hat, kann diese Befehle auslösen. Falls er bekannt wird, erneuere ihn."
+
+#: app/templates/app/chat_game/create.html
+msgid "Try a draw"
+msgstr "Auslosung testen"
+
+#: app/templates/app/partials/_chat_game_overlay.html
+msgid "Winner"
+msgstr "Gewinner"
+
+#: app/templates/app/partials/_chat_game_overlay.html
+msgid "entrants"
+msgstr "Teilnehmer"
+
+#: app/templates/app/overlay_dashboard.html
+msgid "No chat game yet"
+msgstr "Noch kein Chat-Spiel"
+
+#: app/templates/app/about.html
+msgid "Open chat games"
+msgstr "Chat-Spiele öffnen"
+
+#: app/templates/app/privacy.html
+msgid "The chat game overlay also reads the public Twitch chat directly in that browser. The names of the entrants are stored only there, for up to 12 hours, and are not sent to Nexora."
+msgstr "Auch das Chat-Spiel-Overlay liest den öffentlichen Twitch-Chat direkt in diesem Browser. Die Namen der Teilnehmer werden nur dort gespeichert, höchstens 12 Stunden, und nicht an Nexora geschickt."

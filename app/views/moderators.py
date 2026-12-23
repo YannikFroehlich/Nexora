@@ -78,12 +78,12 @@ def moderator_delete(request, pk):
     return redirect("moderator_list")
 
 
-def shared_overlay(access, key):
-    """The overlay behind a shared "<type>:<pk>" entry, or None once it is deleted."""
+def shared_overlay(holder, key):
+    """The holder's owner's overlay behind a "<type>:<pk>" key, or None once it is deleted."""
     overlay_type, _separator, pk = key.partition(":")
     return (
         overlay_presets.MODEL_BY_TYPE[overlay_type]
-        .objects.filter(owner_id=access.owner_id, pk=pk)
+        .objects.filter(owner_id=holder.owner_id, pk=pk)
         .first()
     )
 
@@ -151,6 +151,27 @@ def control_panel(key, overlay):
             }
         ]
     return panel
+
+
+def command_choices(owner):
+    """Every control action as grouped form choices with "<type>:<pk>|<action>|<target>" values."""
+    choices = []
+    for type_label, overlays in controllable_overlays(owner):
+        for key, overlay in overlays:
+            options = []
+            for row in control_panel(key, overlay)["rows"]:
+                target = row.get("target", "")
+                for action, label, _active in row["actions"]:
+                    if action == "toggle":
+                        label = _("Start / Pause")
+                    options.append(
+                        (
+                            f"{key}|{action}|{target}",
+                            f"{row['label']}: {label}" if target else label,
+                        )
+                    )
+            choices.append((f"{type_label}: {overlay}", options))
+    return choices
 
 
 def run_control(overlay_type, overlay, action, target):
