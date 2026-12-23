@@ -263,4 +263,6 @@ def twitch_alert_overlay_state(request, public_token):
     overlay = public_twitch_alert(public_token)
     payload = overlay.state_payload()
     latest_id = payload["events"][-1]["id"] if payload["events"] else 0
-    return conditional_state_response(request, payload, f"{payload['updated_at']}:{latest_id}")
+    return conditional_state_response(
+        request, overlay, payload, f"{payload['updated_at']}:{latest_id}"
+    )

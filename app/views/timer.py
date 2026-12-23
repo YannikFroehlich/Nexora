@@ -291,6 +291,7 @@ def timer_overlay_state(request, public_token):
     )
     return conditional_state_response(
         request,
+        timer,
         timer.state_payload(),
         timer.updated_at.isoformat(),
     )

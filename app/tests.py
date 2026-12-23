@@ -57,6 +57,7 @@ from app.models import (
     SpotifyConnection,
     SpotifyOverlay,
     TimerOverlay,
+    TwitchAlertOverlay,
     TwitchConnection,
     TwitchGoalOverlay,
     WinChallenge,
@@ -4934,6 +4935,52 @@ class PublicStateConditionalRequestTests(TestCase):
                 self.assertEqual(first_response.status_code, 200)
                 self.assertEqual(conditional_response.status_code, 304)
                 self.assertEqual(conditional_response.content, b"")
+
+    def test_only_obs_polls_mark_every_overlay_type_as_live(self):
+        overlays = [
+            model.objects.create(owner=self.timer.owner)
+            for model in (
+                SpotifyOverlay,
+                TwitchGoalOverlay,
+                TwitchAlertOverlay,
+                ScoreOverlay,
+                TimerOverlay,
+                SceneOverlay,
+                ChatOverlay,
+                WinChallenge,
+            )
+        ]
+        for overlay in overlays:
+            name = f"{overlay_versions.overlay_type_for(overlay).replace('-', '_')}_overlay_state"
+            url = reverse(name, args=[overlay.public_token])
+            with self.subTest(url=url):
+                self.client.get(url, HTTP_USER_AGENT="Mozilla/5.0 Chrome/140")
+                overlay.refresh_from_db()
+                self.assertFalse(overlay.is_live_in_obs)
+
+                updated_at = overlay.updated_at
+                self.client.get(url, HTTP_USER_AGENT="Mozilla/5.0 Chrome/127 OBS/31.0.1")
+                overlay.refresh_from_db()
+                self.assertTrue(overlay.is_live_in_obs)
+                self.assertEqual(overlay.updated_at, updated_at)
+
+    def test_obs_polls_write_once_a_minute_and_the_dashboard_shows_the_status(self):
+        url = reverse("timer_overlay_state", args=[self.timer.public_token])
+        self.client.force_login(self.timer.owner)
+        dashboard = reverse("overlay_dashboard")
+        self.assertContains(self.client.get(dashboard), "Noch nicht in OBS genutzt")
+
+        self.client.get(url, HTTP_USER_AGENT="OBS/31.0.1")
+        self.timer.refresh_from_db()
+        first = self.timer.obs_seen_at
+        self.client.get(url, HTTP_USER_AGENT="OBS/31.0.1")
+        self.timer.refresh_from_db()
+        self.assertEqual(self.timer.obs_seen_at, first)
+        self.assertContains(self.client.get(dashboard), "Aktiv in OBS")
+
+        self.timer.obs_seen_at = timezone.now() - timedelta(minutes=5)
+        self.timer.save(update_fields=("obs_seen_at",))
+        self.assertContains(self.client.get(dashboard), "Zuletzt aktiv in OBS:")
 
     def test_changed_state_invalidates_the_previous_etag(self):
         state_url = reverse("timer_overlay_state", args=[self.timer.public_token])

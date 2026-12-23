@@ -531,6 +531,7 @@ def score_overlay_state(request, public_token):
     )
     return conditional_state_response(
         request,
+        overlay,
         overlay.state_payload(),
         overlay.updated_at.isoformat(),
     )

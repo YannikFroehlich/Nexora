@@ -1,0 +1,4 @@
+{% load i18n %}
+<p class="obs-status" data-obs-status="{{ overlay.public_token }}"{% if overlay.is_live_in_obs %} data-state="live"{% endif %}>
+    {% if overlay.is_live_in_obs %}{% translate "Active in OBS" %}{% elif overlay.obs_seen_at %}{% blocktranslate with date=overlay.obs_seen_at|date:"d.m.Y H:i" %}Last active in OBS: {{ date }}{% endblocktranslate %}{% else %}{% translate "Not used in OBS yet" %}{% endif %}
+</p>

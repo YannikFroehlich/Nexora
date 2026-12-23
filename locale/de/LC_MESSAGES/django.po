@@ -5722,3 +5722,16 @@ msgstr "Subathon"
 #: app/templates/app/timer/create.html
 msgid "Subs, gifted subs and bits add time to a countdown that has been started and has not ended. 0 seconds turns an event off."
 msgstr "Abos, verschenkte Abos und Bits verlängern einen Countdown, der gestartet und noch nicht abgelaufen ist. 0 Sekunden schaltet ein Event aus."
+
+#: app/templates/app/partials/_obs_status.html
+msgid "Active in OBS"
+msgstr "Aktiv in OBS"
+
+#: app/templates/app/partials/_obs_status.html
+#, python-format
+msgid "Last active in OBS: %(date)s"
+msgstr "Zuletzt aktiv in OBS: %(date)s"
+
+#: app/templates/app/partials/_obs_status.html
+msgid "Not used in OBS yet"
+msgstr "Noch nicht in OBS genutzt"

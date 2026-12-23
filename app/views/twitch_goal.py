@@ -302,4 +302,4 @@ def twitch_goal_overlay_state(request, public_token):
     payload = twitch_api.overlay_state_payload(overlay)
     cached_at = payload["goal"].get("cached_at", "")
     version = f"{payload.get('updated_at', '')}:{cached_at}:{payload['celebration_sequence']}"
-    return conditional_state_response(request, payload, version)
+    return conditional_state_response(request, overlay, payload, version)

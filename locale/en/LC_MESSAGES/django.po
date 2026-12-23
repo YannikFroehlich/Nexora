@@ -5321,6 +5321,19 @@ msgstr ""
 msgid "Subs, gifted subs and bits add time to a countdown that has been started and has not ended. 0 seconds turns an event off."
 msgstr ""
 
+#: app/templates/app/partials/_obs_status.html
+msgid "Active in OBS"
+msgstr ""
+
+#: app/templates/app/partials/_obs_status.html
+#, python-format
+msgid "Last active in OBS: %(date)s"
+msgstr ""
+
+#: app/templates/app/partials/_obs_status.html
+msgid "Not used in OBS yet"
+msgstr ""
+
 
 #, fuzzy
 #~| msgid "Spotify Overlay"

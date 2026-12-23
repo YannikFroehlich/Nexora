@@ -21,7 +21,10 @@ def no_store(response):
     return response
 
 
-def conditional_state_response(request, payload, version):
+def conditional_state_response(request, overlay, payload, version):
+    # OBS browser sources send "OBS/<version>"; editor previews and browser tabs do not count.
+    if "OBS/" in request.headers.get("User-Agent", ""):
+        overlay.mark_obs_seen()
     digest = hashlib.sha256(str(version).encode("utf-8")).hexdigest()
     etag = f'"{digest}"'
 
