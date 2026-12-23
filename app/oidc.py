@@ -42,6 +42,11 @@ def local_login_allowed(user):
     return not oidc_only() or user.is_staff or user.is_superuser
 
 
+def uses_password(user):
+    """Whether the user can sign in to Nexora itself, not only through Keycloak."""
+    return user.has_usable_password() and local_login_allowed(user)
+
+
 def _endpoint(name):
     # Keycloak's fixed endpoint layout; saves a discovery request per sign-in.
     return f"{settings.OIDC_ISSUER}/protocol/openid-connect/{name}"

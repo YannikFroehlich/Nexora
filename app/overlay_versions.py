@@ -59,15 +59,27 @@ def overlay_type_for(overlay):
 
 
 def _snapshot(overlay):
-    return {
+    snapshot = {
         "payload": overlay_transfer.export_payload(overlay),
         "assets": {field: getattr(overlay, f"{field}_id") for field in BRANDING_FIELDS},
     }
+    if isinstance(overlay, WinChallenge):
+        # Exports carry no ids; a restore needs them to find each game's current wins.
+        snapshot["game_ids"] = [game.pk for game in overlay.ordered_games]
+    return snapshot
 
 
 def _fingerprint(snapshot):
+    """Hash the state without live scores, so counting points never fills the history."""
+    payload = dict(snapshot["payload"])
+    for list_name, live_field in (("games", "wins"), ("participants", "score")):
+        if list_name in payload:
+            payload[list_name] = [
+                {key: value for key, value in item.items() if key != live_field}
+                for item in payload[list_name]
+            ]
     canonical = json.dumps(
-        snapshot,
+        {"payload": payload, "assets": snapshot["assets"]},
         ensure_ascii=False,
         sort_keys=True,
         separators=(",", ":"),
@@ -204,7 +216,7 @@ def _restore_timer(overlay, payload, assets):
     return form.save()
 
 
-def _restore_winchallenge(overlay, payload, assets):
+def _restore_winchallenge(overlay, payload, assets, game_ids):
     overlay_data = overlay_transfer.winchallenge_data_with_defaults(payload["overlay"])
     overlay_data.setdefault("font_family", overlay.FONT_SYSTEM)
     games_data = payload["games"]
@@ -234,6 +246,9 @@ def _restore_winchallenge(overlay, payload, assets):
         ]
     )
 
+    # Games that still exist keep their id and current wins. Older snapshots have no ids and
+    # are matched by name; deleted games come back with the wins from the snapshot.
+    current_games = {game.pk: game for game in WinChallengeGame.objects.filter(challenge=overlay)}
     restored_games = []
     for sort_order, game_data in enumerate(games_data):
         game = WinChallengeGame(
@@ -241,8 +256,17 @@ def _restore_winchallenge(overlay, payload, assets):
             sort_order=sort_order,
             **game_data,
         )
+        if game_ids is None:
+            game_id = next((pk for pk, g in current_games.items() if g.name == game.name), None)
+        else:
+            game_id = game_ids[sort_order]
+        # Revived games get their old id back, so restoring again still finds their wins.
+        game.pk = game_id
+        current_game = current_games.pop(game_id, None)
+        if current_game:
+            game.wins = current_game.wins
         try:
-            game.full_clean(exclude=("challenge",))
+            game.full_clean(exclude=("id", "challenge"), validate_unique=False)
         except ValidationError as error:
             raise OverlayVersionError("Invalid Win Challenge version") from error
         restored_games.append(game)
@@ -281,6 +305,10 @@ def _restore_score(overlay, payload, assets):
     if not form.is_valid():
         raise OverlayVersionError("Invalid Score HUD version")
     restored = form.save()
+    current_scores = {
+        str(public_id): score
+        for public_id, score in restored.participants.values_list("public_id", "score")
+    }
     # Delete first: the snapshot reuses the participants' unique public_id values, so
     # full_clean() would reject them while the old rows exist. restore_version() is
     # atomic, so a validation error below still rolls the deletion back.
@@ -293,6 +321,7 @@ def _restore_score(overlay, payload, assets):
             sort_order=sort_order,
             **participant_data,
         )
+        participant.score = current_scores.get(str(participant.public_id), participant.score)
         try:
             participant.full_clean(exclude=("overlay",))
         except ValidationError as error:
@@ -387,7 +416,7 @@ def restore_version(overlay, version):
     elif isinstance(overlay, TimerOverlay):
         restored = _restore_timer(overlay, payload, assets)
     elif isinstance(overlay, WinChallenge):
-        restored = _restore_winchallenge(overlay, payload, assets)
+        restored = _restore_winchallenge(overlay, payload, assets, snapshot.get("game_ids"))
     elif isinstance(overlay, TwitchGoalOverlay):
         restored = _restore_twitch_goal(overlay, payload, assets)
     elif isinstance(overlay, SceneOverlay):

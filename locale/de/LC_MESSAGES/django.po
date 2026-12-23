@@ -5590,3 +5590,23 @@ msgid ""
 msgstr ""
 "Verschlüsselte Sicherungen liegen bei Cloudflare. Gelöschte Daten können "
 "darin noch etwa ein Jahr enthalten sein."
+
+#: app/forms.py
+msgid "Type your username to confirm"
+msgstr "Zum Bestätigen deinen Benutzernamen eingeben"
+
+#: app/forms.py
+msgid "This is not your username."
+msgstr "Das ist nicht dein Benutzername."
+
+#: app/templates/app/registration/account_settings.html
+msgid "Update your email address or permanently delete your account."
+msgstr "Aktualisiere deine E-Mail-Adresse oder lösche dein Konto endgültig."
+
+#: app/templates/app/registration/account_settings.html
+msgid "Used to identify your account. You sign in with your yfserver account."
+msgstr "Dient zur Identifikation deines Kontos. Du meldest dich mit deinem yfserver-Konto an."
+
+#: app/templates/app/registration/account_settings.html
+msgid "Only your Nexora data is deleted. Your yfserver account itself stays."
+msgstr "Gelöscht werden nur deine Nexora-Daten. Dein yfserver-Konto selbst bleibt bestehen."

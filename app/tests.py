@@ -1243,6 +1243,62 @@ class OverlayVersionTests(TestCase):
         self.assertIsNone(self.spotify.logo_asset)
         self.assertEqual(overlay_versions.versions_for(self.spotify).count(), 3)
 
+    def test_live_score_changes_do_not_fill_the_history(self):
+        challenge = WinChallenge.objects.create(owner=self.user, title="First")
+        game = WinChallengeGame.objects.create(challenge=challenge, name="Rocket League")
+        score, alice, _bob = self.create_score_overlay()
+        overlay_versions.record_version(challenge, OverlayVersion.REASON_CREATED)
+        overlay_versions.record_version(score, OverlayVersion.REASON_CREATED)
+
+        for _index in range(3):
+            self.client.post(
+                reverse("winchallenge_game_wins", args=[challenge.pk, game.pk]), {"delta": 1}
+            )
+            self.client.post(
+                reverse("score_participant_score", args=[score.pk, alice.public_id]), {"delta": 1}
+            )
+
+        game.refresh_from_db()
+        alice.refresh_from_db()
+        self.assertEqual((game.wins, alice.score), (3, 3))
+        self.assertEqual(overlay_versions.versions_for(challenge).count(), 1)
+        self.assertEqual(overlay_versions.versions_for(score).count(), 1)
+
+    def test_winchallenge_restore_keeps_wins_of_renamed_games_and_revives_deleted_ones(self):
+        challenge = WinChallenge.objects.create(owner=self.user)
+        renamed = WinChallengeGame.objects.create(challenge=challenge, name="Old", wins=1)
+        deleted = WinChallengeGame.objects.create(
+            challenge=challenge, name="Gone", wins=4, sort_order=1
+        )
+        baseline, _ = overlay_versions.record_version(challenge, OverlayVersion.REASON_CREATED)
+        renamed.name = "New"
+        renamed.wins = 6
+        renamed.save()
+        deleted.delete()
+
+        overlay_versions.restore_version(challenge, baseline)
+
+        games = list(challenge.games.all())
+        self.assertEqual([(g.name, g.wins) for g in games], [("Old", 6), ("Gone", 4)])
+        self.assertEqual(games[0].pk, renamed.pk)
+
+        challenge.games.filter(name="Gone").update(wins=9)
+        overlay_versions.restore_version(challenge, baseline)
+        self.assertEqual([g.wins for g in challenge.games.all()], [6, 9])
+
+    def test_winchallenge_restore_matches_games_by_name_without_stored_ids(self):
+        challenge = WinChallenge.objects.create(owner=self.user)
+        game = WinChallengeGame.objects.create(challenge=challenge, name="Chess", wins=1)
+        baseline, _ = overlay_versions.record_version(challenge, OverlayVersion.REASON_CREATED)
+        del baseline.snapshot["game_ids"]
+        baseline.save()
+        game.wins = 5
+        game.save()
+
+        overlay_versions.restore_version(challenge, baseline)
+
+        self.assertEqual(challenge.games.get().wins, 5)
+
     def test_winchallenge_restore_replaces_games(self):
         challenge = WinChallenge.objects.create(owner=self.user, title="First")
         game = WinChallengeGame.objects.create(
@@ -1264,7 +1320,7 @@ class OverlayVersionTests(TestCase):
         challenge.refresh_from_db()
 
         self.assertEqual(challenge.title, "First")
-        self.assertEqual(challenge.games.get().wins, 0)
+        self.assertEqual(challenge.games.get().wins, 2)
 
     def test_winchallenge_restore_of_older_snapshot_uses_default_design_options(self):
         challenge = WinChallenge.objects.create(owner=self.user, title="First")
@@ -1329,7 +1385,7 @@ class OverlayVersionTests(TestCase):
         participants = list(score.ordered_participants)
         self.assertEqual(score.name, "Finals")
         self.assertEqual([p.name for p in participants], ["Alice", "Bob"])
-        self.assertEqual([p.score for p in participants], [0, 0])
+        self.assertEqual([p.score for p in participants], [7, 0])
         self.assertEqual(
             [p.public_id for p in participants],
             [alice.public_id, bob.public_id],
@@ -1360,7 +1416,7 @@ class OverlayVersionTests(TestCase):
         alice.save()
         score.name = "Changed"
         score.save()
-        baseline.snapshot["payload"]["participants"][1]["score"] = ScoreOverlay.MAX_SCORE + 1
+        baseline.snapshot["payload"]["participants"][1]["accent_color"] = "not-a-color"
         baseline.save()
         versions_before = overlay_versions.versions_for(score).count()
 
@@ -3304,6 +3360,33 @@ class SpotifyAPIClientTests(TestCase):
         self.assertNotIn("internal upstream detail", payload["error"])
         self.assertFalse(payload["needs_reconnect"])
         self.assertEqual(payload["playback"]["is_playing"], False)
+
+    def test_upstream_outage_keeps_the_last_track_for_a_limited_time(self):
+        for minutes, expected in ((1, "Last song"), (11, spotify_api.empty_playback()["title"])):
+            with self.subTest(minutes=minutes):
+                fetched_at = timezone.now() - timedelta(minutes=minutes)
+                self.connection.playback_cache = {
+                    "playback": {
+                        "title": "Last song",
+                        "fetched_at": int(fetched_at.timestamp() * 1000),
+                    }
+                }
+                self.connection.playback_cached_at = fetched_at
+                self.connection.save()
+                # Also covers the token refresh, which clears the stored cache.
+                self.expire_access_token()
+
+                with (
+                    patch("app.spotify_api._token_request", return_value={"access_token": "fresh"}),
+                    patch(
+                        "app.spotify_api._api_request",
+                        side_effect=spotify_api.SpotifyAPIError("down", status_code=503),
+                    ),
+                ):
+                    state = spotify_api.cached_playback_state(self.connection)
+
+                self.assertTrue(state["error"])
+                self.assertEqual(state["playback"]["title"], expected)
 
     def test_episode_playback_uses_show_metadata_and_clamps_progress(self):
         episode_response = {
@@ -5694,6 +5777,35 @@ class AccountSettingsTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_account_without_password_is_deleted_by_username(self):
+        self.user.set_unusable_password()
+        self.user.save()
+        self.client.force_login(self.user)
+
+        page = self.client.get(reverse("account_settings"))
+        self.assertNotContains(page, reverse("account_password_change"))
+        self.assertNotContains(page, 'name="password"')
+
+        self.client.post(reverse("account_delete"), {"username": "someone-else"})
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+        response = self.client.post(reverse("account_delete"), {"username": "account-owner"})
+        self.assertRedirects(response, reverse("home"))
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+
+    @override_settings(
+        OIDC_ONLY=True, OIDC_ISSUER="https://sso.test", OIDC_CLIENT_ID="id", OIDC_CLIENT_SECRET="s"
+    )
+    def test_keycloak_only_ignores_old_passwords_except_for_staff(self):
+        self.assertNotContains(
+            self.client.get(reverse("account_settings")), reverse("account_password_change")
+        )
+
+        User.objects.filter(pk=self.user.pk).update(is_staff=True)
+        self.assertContains(
+            self.client.get(reverse("account_settings")), reverse("account_password_change")
+        )
 
     def test_delete_removes_owned_data_and_logs_out(self):
         SpotifyOverlay.objects.create(owner=self.user, name="Owner Spotify")

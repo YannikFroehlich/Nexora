@@ -5191,6 +5191,27 @@ msgstr ""
 
 #, fuzzy
 #~| msgid "Spotify Overlay"
+
+#: app/forms.py
+msgid "Type your username to confirm"
+msgstr ""
+
+#: app/forms.py
+msgid "This is not your username."
+msgstr ""
+
+#: app/templates/app/registration/account_settings.html
+msgid "Update your email address or permanently delete your account."
+msgstr ""
+
+#: app/templates/app/registration/account_settings.html
+msgid "Used to identify your account. You sign in with your yfserver account."
+msgstr ""
+
+#: app/templates/app/registration/account_settings.html
+msgid "Only your Nexora data is deleted. Your yfserver account itself stays."
+msgstr ""
+
 #~ msgid "Spotify Overlays"
 #~ msgstr "Spotify Overlay"
 
