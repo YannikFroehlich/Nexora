@@ -1363,6 +1363,14 @@ class SpotifyOverlay(OverlayBrandingMixin, models.Model):
         validators=[MinValueValidator(0), MaxValueValidator(80)],
     )
     elements = models.JSONField(default=default_spotify_elements)
+    accent_from_cover = models.BooleanField(default=False)
+    scroll_long_text = models.BooleanField(default=False)
+    hide_when_paused = models.BooleanField(default=False)
+    show_only_on_change = models.BooleanField(default=False)
+    visible_seconds = models.PositiveSmallIntegerField(
+        default=10,
+        validators=[MinValueValidator(3), MaxValueValidator(60)],
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -1413,6 +1421,11 @@ class SpotifyOverlay(OverlayBrandingMixin, models.Model):
             "border_width": self.border_width,
             "corner_radius": self.corner_radius,
             "elements": self.elements,
+            "accent_from_cover": self.accent_from_cover,
+            "scroll_long_text": self.scroll_long_text,
+            "hide_when_paused": self.hide_when_paused,
+            "show_only_on_change": self.show_only_on_change,
+            "visible_seconds": self.visible_seconds,
             "updated_at": self.updated_at.isoformat() if self.updated_at else "",
             **self.branding_payload(),
         }

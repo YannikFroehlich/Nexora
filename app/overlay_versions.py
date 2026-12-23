@@ -174,7 +174,7 @@ def _branding_data(owner, assets):
 
 
 def _restore_spotify(overlay, payload, assets):
-    form_data = copy.deepcopy(payload["overlay"])
+    form_data = overlay_transfer.spotify_data_with_defaults(payload["overlay"])
     form_data.setdefault("font_family", overlay.FONT_SYSTEM)
     form_data["elements"] = json.dumps(
         form_data["elements"],

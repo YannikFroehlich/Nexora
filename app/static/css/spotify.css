@@ -517,6 +517,17 @@
     font-weight: 500;
 }
 
+.spotify-effects {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.spotify-effects small {
+    display: block;
+    color: var(--yf-muted);
+}
+
 .spotify-overlay-canvas {
     position: absolute;
     width: var(--spotify-canvas-width);
@@ -928,6 +939,30 @@ body.spotify-overlay-source {
     height: max-content;
     box-sizing: content-box;
     padding: 36px 40px 60px;
+}
+
+.spotify-overlay-source .spotify-overlay-canvas {
+    transition: opacity 500ms ease, translate 500ms ease;
+}
+
+.spotify-overlay-source .spotify-overlay-canvas.is-hidden {
+    opacity: 0;
+    translate: 0 14px;
+}
+
+.spotify-overlay-element .is-scrolling {
+    animation: spotify-scroll var(--spotify-scroll-time) linear infinite alternate;
+}
+
+@keyframes spotify-scroll {
+    0%, 15% { transform: translateX(0); }
+    85%, 100% { transform: translateX(var(--spotify-scroll-distance)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spotify-overlay-element .is-scrolling {
+        animation: none;
+    }
 }
 
 .spotify-overlay-source .spotify-overlay-canvas {

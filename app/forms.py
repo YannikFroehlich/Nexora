@@ -820,6 +820,11 @@ class SpotifyOverlayForm(forms.ModelForm):
             "font_asset",
             "logo_asset",
             "background_asset",
+            "accent_from_cover",
+            "scroll_long_text",
+            "show_only_on_change",
+            "visible_seconds",
+            "hide_when_paused",
         )
         labels = {
             "name": _("Overlay name"),
@@ -830,6 +835,14 @@ class SpotifyOverlayForm(forms.ModelForm):
             "border_color": _("Border color"),
             "border_width": _("Border width"),
             "corner_radius": _("Corner radius"),
+            "accent_from_cover": _("Take the accent color from the cover"),
+            "scroll_long_text": _("Scroll long titles"),
+            "show_only_on_change": _("Show only when the song changes"),
+            "visible_seconds": _("Visible for (seconds)"),
+            "hide_when_paused": _("Hide while paused"),
+        }
+        help_texts = {
+            "accent_from_cover": _("Colors the progress bar, status and border."),
         }
         widgets = {
             "name": forms.TextInput(
@@ -852,6 +865,9 @@ class SpotifyOverlayForm(forms.ModelForm):
             "corner_radius": forms.NumberInput(
                 attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 80, "step": 1}
             ),
+            "visible_seconds": forms.NumberInput(
+                attrs={"class": BASE_INPUT_CLASS, "min": 3, "max": 60, "step": 1}
+            ),
         }
 
     def __init__(self, *args, **kwargs):
@@ -859,6 +875,7 @@ class SpotifyOverlayForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         _configure_branding_fields(self, asset_owner)
         self.fields["name"].required = False
+        self.fields["visible_seconds"].required = False
 
         limits = {
             "canvas_width": (240, 1920),
@@ -882,6 +899,10 @@ class SpotifyOverlayForm(forms.ModelForm):
 
     def clean_name(self):
         return self.cleaned_data["name"].strip() or "Spotify-Overlay"
+
+    def clean_visible_seconds(self):
+        # Drafts saved before this field existed do not send it.
+        return self.cleaned_data["visible_seconds"] or self.instance.visible_seconds
 
     def clean_font_family(self):
         return _selected_font_family(self)

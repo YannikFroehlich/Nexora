@@ -5334,6 +5334,42 @@ msgstr ""
 msgid "Not used in OBS yet"
 msgstr ""
 
+#: app/forms.py
+msgid "Take the accent color from the cover"
+msgstr ""
+
+#: app/forms.py
+msgid "Scroll long titles"
+msgstr ""
+
+#: app/forms.py
+msgid "Show only when the song changes"
+msgstr ""
+
+#: app/forms.py
+msgid "Visible for (seconds)"
+msgstr ""
+
+#: app/forms.py
+msgid "Hide while paused"
+msgstr ""
+
+#: app/forms.py
+msgid "Colors the progress bar, status and border."
+msgstr ""
+
+#: app/templates/app/spotify/create.html
+msgid "Behavior"
+msgstr ""
+
+#: app/templates/app/spotify/create.html
+msgid "Effects"
+msgstr ""
+
+#: app/templates/app/spotify/create.html
+msgid "Only used when the overlay appears on song changes."
+msgstr ""
+
 
 #, fuzzy
 #~| msgid "Spotify Overlay"

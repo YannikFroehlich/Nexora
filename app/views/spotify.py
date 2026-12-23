@@ -280,6 +280,7 @@ def spotify_overlay(request, public_token):
         {
             "overlay": overlay,
             "sample_playback": spotify_api.empty_playback(),
+            "start_hidden": overlay.hide_when_paused or overlay.show_only_on_change,
         },
     )
     return no_store(response)
