@@ -15,6 +15,7 @@
     {% url 'timer_create' as timer_create_url %}
     {% url 'winchallenge_create' as winchallenge_create_url %}
     {% url 'twitch_goal_create' as twitch_goal_create_url %}
+    {% url 'twitch_alert_create' as twitch_alert_create_url %}
     {% url 'chat_create' as chat_create_url %}
     {% url 'score_create' as score_create_url %}
     {% url 'scene_create' as scene_create_url %}
@@ -39,7 +40,7 @@
                 </div>
                 {% if not user.is_authenticated %}
                     <p class="hero-account-note yf-rise" style="--i: 4">
-                        {% translate "No account is needed for the demo. Sign up only when you want to save an overlay or use it in OBS." %}
+                        {% if SIGNUP_ENABLED %}{% translate "No account is needed for the demo. Sign up only when you want to save an overlay or use it in OBS." %}{% else %}{% translate "No account is needed for the demo. You need one to save overlays and use them in OBS; access is by invitation." %}{% endif %}
                     </p>
                 {% endif %}
             </div>
@@ -130,7 +131,7 @@
                             </a>
                         </div>
                         {% if not user.is_authenticated %}
-                            <small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>
+                            <small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>
                         {% endif %}
                     </div>
                 </article>
@@ -171,7 +172,7 @@
                             </a>
                         </div>
                         {% if not user.is_authenticated %}
-                            <small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>
+                            <small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>
                         {% endif %}
                     </div>
                 </article>
@@ -213,7 +214,7 @@
                             </a>
                         </div>
                         {% if not user.is_authenticated %}
-                            <small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>
+                            <small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>
                         {% endif %}
                     </div>
                 </article>
@@ -230,7 +231,23 @@
                             <a href="{% if user.is_authenticated %}{{ twitch_goal_create_url }}{% else %}{% url 'signup' %}?next={{ twitch_goal_create_url|urlencode }}{% endif %}" class="btn action-button overlay-card__action">{% translate "Create Twitch Goal" %}</a>
                             <a href="{% url 'demo' %}#twitch-goal-demo" class="btn glass-design overlay-card__action overlay-card__action--secondary">{% translate "Try demo" %}</a>
                         </div>
-                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>{% endif %}
+                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>{% endif %}
+                    </div>
+                </article>
+
+                <article class="overlay-card overlay-card--goal">
+                    <div class="overlay-card__preview" aria-hidden="true">
+                        <div class="home-goal-widget"><span>★</span><div><small>{% translate "New follower" %}</small><strong>NovaWaves</strong></div></div>
+                    </div>
+                    <div class="overlay-card__content">
+                        <div class="overlay-card__title"><div class="overlay-card__icon overlay-card__icon--goal" aria-hidden="true">★</div><h3>{% translate "Twitch Alerts" %}</h3></div>
+                        <p>{% translate "Celebrate new followers, subscriptions, cheers and raids with an animated alert." %}</p>
+                        <ul class="feature-list"><li>{% translate "Follows, subs, gifted subs, cheers and raids" %}</li><li>{% translate "Your own texts and colors, selectable sounds" %}</li><li>{% translate "Test alerts directly in the editor" %}</li></ul>
+                        <div class="overlay-card__actions">
+                            <a href="{% if user.is_authenticated %}{{ twitch_alert_create_url }}{% else %}{% url 'signup' %}?next={{ twitch_alert_create_url|urlencode }}{% endif %}" class="btn action-button overlay-card__action">{% translate "Create alert overlay" %}</a>
+                            <a href="#how-it-works" class="btn glass-design overlay-card__action overlay-card__action--secondary">{% translate "How it works" %}</a>
+                        </div>
+                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>{% endif %}
                     </div>
                 </article>
 
@@ -250,7 +267,7 @@
                             <a href="{% if user.is_authenticated %}{{ chat_create_url }}{% else %}{% url 'signup' %}?next={{ chat_create_url|urlencode }}{% endif %}" class="btn action-button overlay-card__action">{% translate "Create chat overlay" %}</a>
                             <a href="#how-it-works" class="btn glass-design overlay-card__action overlay-card__action--secondary">{% translate "How it works" %}</a>
                         </div>
-                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>{% endif %}
+                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>{% endif %}
                     </div>
                 </article>
 
@@ -268,7 +285,7 @@
                             <a href="{% if user.is_authenticated %}{{ score_create_url }}{% else %}{% url 'signup' %}?next={{ score_create_url|urlencode }}{% endif %}" class="btn action-button overlay-card__action">{% translate "Create Score HUD" %}</a>
                             <a href="{% url 'demo' %}#score-demo" class="btn glass-design overlay-card__action overlay-card__action--secondary">{% translate "Try demo" %}</a>
                         </div>
-                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>{% endif %}
+                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>{% endif %}
                     </div>
                 </article>
 
@@ -288,7 +305,7 @@
                             <a href="{% if user.is_authenticated %}{{ scene_create_url }}{% else %}{% url 'signup' %}?next={{ scene_create_url|urlencode }}{% endif %}" class="btn action-button overlay-card__action">{% translate "Create stream scenes" %}</a>
                             <a href="#how-it-works" class="btn glass-design overlay-card__action overlay-card__action--secondary">{% translate "How it works" %}</a>
                         </div>
-                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% translate "Free account required to save and use in OBS." %}</small>{% endif %}
+                        {% if not user.is_authenticated %}<small class="overlay-card__account-note">{% if SIGNUP_ENABLED %}{% translate "Free account required to save and use in OBS." %}{% else %}{% translate "Account required to save and use in OBS. Access is by invitation." %}{% endif %}</small>{% endif %}
                     </div>
                 </article>
             </div>

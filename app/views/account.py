@@ -5,7 +5,7 @@ from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from app import twitch_api
+from app import oidc, twitch_api
 from app.forms import AccountDeleteForm, AccountEmailForm, AccountPasswordChangeForm
 from app.models import OverlayAsset
 
@@ -14,6 +14,7 @@ TEMPLATE = "app/registration/account_settings.html"
 
 def _context(request, email_form=None, password_form=None, delete_form=None):
     return {
+        "uses_password": oidc.uses_password(request.user),
         "email_form": email_form or AccountEmailForm(instance=request.user),
         "password_form": password_form or AccountPasswordChangeForm(request.user),
         "delete_form": delete_form or AccountDeleteForm(request.user),

@@ -1,0 +1,13 @@
+{% extends "app/registration/_auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Page not found" %} • Nexora{% endblock %}
+{% block heading %}{% translate "Page not found" %}{% endblock %}
+
+{% block intro %}
+    <p class="yf-sub yf-rise" style="--i:3">{% translate "This page does not exist or has been moved." %}</p>
+{% endblock %}
+
+{% block content %}
+    <a class="yf-btn is-primary yf-rise" style="--i:4" href="{% url 'home' %}">{% translate "Go to the start page" %} <span class="yf-arr">→</span></a>
+{% endblock %}

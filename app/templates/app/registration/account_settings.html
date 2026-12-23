@@ -21,7 +21,7 @@
     <section class="settings-page" aria-labelledby="account-settings-title">
         <div class="settings-header">
             <h1 id="account-settings-title" class="yf-rise" style="--i:0">{% translate "Account settings" %}</h1>
-            <p class="yf-sub yf-rise" style="--i:1">{% translate "Update your email address, change your password or permanently delete your account." %}</p>
+            <p class="yf-sub yf-rise" style="--i:1">{% if uses_password %}{% translate "Update your email address, change your password or permanently delete your account." %}{% else %}{% translate "Update your email address or permanently delete your account." %}{% endif %}</p>
         </div>
 
         {% if messages %}
@@ -33,7 +33,7 @@
         <div class="settings-cards">
             <div class="settings-card yf-rise" style="--i:2">
                 <h2>{% translate "Email address" %}</h2>
-                <p>{% translate "Used to identify your account. Sign-in still uses your username." %}</p>
+                <p>{% if uses_password %}{% translate "Used to identify your account. Sign-in still uses your username." %}{% else %}{% translate "Used to identify your account. You sign in with your yfserver account." %}{% endif %}</p>
                 <form method="post" action="{% url 'account_email_update' %}">
                     {% csrf_token %}
                     {% include "app/registration/_auth_error_summary.html" with form=email_form %}
@@ -44,6 +44,7 @@
                 </form>
             </div>
 
+            {% if uses_password %}
             <div class="settings-card yf-rise" style="--i:3">
                 <h2>{% translate "Change password" %}</h2>
                 <form method="post" action="{% url 'account_password_change' %}">
@@ -55,6 +56,7 @@
                     <button class="yf-btn is-inline is-primary" type="submit">{% translate "Change password" %}</button>
                 </form>
             </div>
+            {% endif %}
 
             <div class="settings-card is-danger yf-rise" style="--i:4">
                 <h2>{% translate "Delete account" %}</h2>
@@ -64,6 +66,9 @@
                 <p>
                     {% translate "Twitch access is revoked automatically. Spotify cannot be revoked from here — remove Nexora from your Spotify account's connected apps as well." %}
                 </p>
+                {% if not uses_password %}
+                    <p>{% translate "Only your Nexora data is deleted. Your yfserver account itself stays." %}</p>
+                {% endif %}
                 <form
                     method="post"
                     action="{% url 'account_delete' %}"

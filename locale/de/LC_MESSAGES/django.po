@@ -1424,8 +1424,8 @@ msgid "Available now"
 msgstr "Jetzt verfügbar"
 
 #: .\app\templates\app\about.html:90
-msgid "Seven tools, one consistent workflow"
-msgstr "Sieben Tools, ein einheitlicher Workflow"
+msgid "Eight tools, one consistent workflow"
+msgstr "Acht Tools, ein einheitlicher Workflow"
 
 #: .\app\templates\app\about.html:99
 msgid "Playback"
@@ -5590,3 +5590,83 @@ msgid ""
 msgstr ""
 "Verschlüsselte Sicherungen liegen bei Cloudflare. Gelöschte Daten können "
 "darin noch etwa ein Jahr enthalten sein."
+
+#: app/forms.py
+msgid "Type your username to confirm"
+msgstr "Zum Bestätigen deinen Benutzernamen eingeben"
+
+#: app/forms.py
+msgid "This is not your username."
+msgstr "Das ist nicht dein Benutzername."
+
+#: app/templates/app/registration/account_settings.html
+msgid "Update your email address or permanently delete your account."
+msgstr "Aktualisiere deine E-Mail-Adresse oder lösche dein Konto endgültig."
+
+#: app/templates/app/registration/account_settings.html
+msgid "Used to identify your account. You sign in with your yfserver account."
+msgstr "Dient zur Identifikation deines Kontos. Du meldest dich mit deinem yfserver-Konto an."
+
+#: app/templates/app/registration/account_settings.html
+msgid "Only your Nexora data is deleted. Your yfserver account itself stays."
+msgstr "Gelöscht werden nur deine Nexora-Daten. Dein yfserver-Konto selbst bleibt bestehen."
+
+#: app/templates/404.html
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: app/templates/404.html
+msgid "This page does not exist or has been moved."
+msgstr "Diese Seite gibt es nicht oder sie wurde verschoben."
+
+#: app/templates/404.html
+msgid "Go to the start page"
+msgstr "Zur Startseite"
+
+#: app/templates/500.html
+msgid "Something went wrong"
+msgstr "Etwas ist schiefgelaufen"
+
+#: app/templates/500.html
+msgid "Nexora could not load this page. Please try again in a moment."
+msgstr "Nexora konnte diese Seite nicht laden. Bitte versuche es gleich noch einmal."
+
+#: app/templates/app/home.html
+msgid "Account required to save and use in OBS. Access is by invitation."
+msgstr "Zum Speichern und für OBS brauchst du ein Konto. Zugang auf Einladung."
+
+#: app/templates/app/home.html
+msgid "No account is needed for the demo. You need one to save overlays and use them in OBS; access is by invitation."
+msgstr "Für die Demo brauchst du kein Konto. Zum Speichern und für OBS schon, den Zugang gibt es auf Einladung."
+
+#: app/templates/app/home.html
+msgid "New follower"
+msgstr "Neuer Follower"
+
+#: app/templates/app/home.html
+msgid "Celebrate new followers, subscriptions, cheers and raids with an animated alert."
+msgstr "Feiere neue Follower, Abos, Cheers und Raids mit einem animierten Alert."
+
+#: app/templates/app/home.html
+msgid "Follows, subs, gifted subs, cheers and raids"
+msgstr "Follows, Abos, verschenkte Abos, Cheers und Raids"
+
+#: app/templates/app/home.html
+msgid "Your own texts and colors, selectable sounds"
+msgstr "Eigene Texte und Farben, wählbare Töne"
+
+#: app/templates/app/home.html
+msgid "Test alerts directly in the editor"
+msgstr "Test-Alerts direkt im Editor"
+
+#: app/templates/app/demo.html
+msgid "Try Nexora without an account"
+msgstr "Teste Nexora ohne Konto"
+
+#: app/templates/app/demo.html
+msgid "Change the content, color and style below. Nothing is saved in the demo."
+msgstr "Ändere unten Inhalt, Farbe und Stil. In der Demo wird nichts gespeichert."
+
+#: app/templates/app/about.html
+msgid "Open Twitch alerts"
+msgstr "Twitch-Alerts öffnen"

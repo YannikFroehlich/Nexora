@@ -1416,7 +1416,7 @@ msgid "Available now"
 msgstr ""
 
 #: .\app\templates\app\about.html:90
-msgid "Seven tools, one consistent workflow"
+msgid "Eight tools, one consistent workflow"
 msgstr ""
 
 #: .\app\templates\app\about.html:99
@@ -5187,6 +5187,86 @@ msgstr ""
 
 #: .\app\views\winchallenge.py:358
 msgid "Game name is required."
+msgstr ""
+
+#: app/forms.py
+msgid "Type your username to confirm"
+msgstr ""
+
+#: app/forms.py
+msgid "This is not your username."
+msgstr ""
+
+#: app/templates/app/registration/account_settings.html
+msgid "Update your email address or permanently delete your account."
+msgstr ""
+
+#: app/templates/app/registration/account_settings.html
+msgid "Used to identify your account. You sign in with your yfserver account."
+msgstr ""
+
+#: app/templates/app/registration/account_settings.html
+msgid "Only your Nexora data is deleted. Your yfserver account itself stays."
+msgstr ""
+
+#: app/templates/404.html
+msgid "Page not found"
+msgstr ""
+
+#: app/templates/404.html
+msgid "This page does not exist or has been moved."
+msgstr ""
+
+#: app/templates/404.html
+msgid "Go to the start page"
+msgstr ""
+
+#: app/templates/500.html
+msgid "Something went wrong"
+msgstr ""
+
+#: app/templates/500.html
+msgid "Nexora could not load this page. Please try again in a moment."
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "Account required to save and use in OBS. Access is by invitation."
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "No account is needed for the demo. You need one to save overlays and use them in OBS; access is by invitation."
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "New follower"
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "Celebrate new followers, subscriptions, cheers and raids with an animated alert."
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "Follows, subs, gifted subs, cheers and raids"
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "Your own texts and colors, selectable sounds"
+msgstr ""
+
+#: app/templates/app/home.html
+msgid "Test alerts directly in the editor"
+msgstr ""
+
+#: app/templates/app/demo.html
+msgid "Try Nexora without an account"
+msgstr ""
+
+#: app/templates/app/demo.html
+msgid "Change the content, color and style below. Nothing is saved in the demo."
+msgstr ""
+
+#: app/templates/app/about.html
+msgid "Open Twitch alerts"
 msgstr ""
 
 #, fuzzy

@@ -87,7 +87,7 @@
         <section class="about-tools" aria-labelledby="tools-title">
             <div class="about-section-heading">
                 <p class="about-label">{% translate "Available now" %}</p>
-                <h2 id="tools-title">{% translate "Seven tools, one consistent workflow" %}</h2>
+                <h2 id="tools-title">{% translate "Eight tools, one consistent workflow" %}</h2>
             </div>
 
             <div class="about-tools__grid">
@@ -139,6 +139,18 @@
                         <p>{% translate "Track followers, active subscriptions or sub points live and celebrate milestones in OBS." %}</p>
                         <a href="{% url 'overlay_dashboard' %}#twitch-goal-overlays">
                             {% translate "Open Twitch goals" %}<span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="about-tool about-tool--goal">
+                    <div class="about-tool__icon" aria-hidden="true">&#9733;</div>
+                    <div class="about-tool__content">
+                        <p class="about-tool__type">{% translate "Community" %}</p>
+                        <h3>{% translate "Twitch Alerts" %}</h3>
+                        <p>{% translate "Celebrate new followers, subscriptions, cheers and raids with an animated alert." %}</p>
+                        <a href="{% url 'overlay_dashboard' %}#twitch-alert-overlays">
+                            {% translate "Open Twitch alerts" %}<span aria-hidden="true">→</span>
                         </a>
                     </div>
                 </article>
