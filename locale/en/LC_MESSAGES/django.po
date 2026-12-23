@@ -5189,9 +5189,6 @@ msgstr ""
 msgid "Game name is required."
 msgstr ""
 
-#, fuzzy
-#~| msgid "Spotify Overlay"
-
 #: app/forms.py
 msgid "Type your username to confirm"
 msgstr ""
@@ -5212,6 +5209,8 @@ msgstr ""
 msgid "Only your Nexora data is deleted. Your yfserver account itself stays."
 msgstr ""
 
+#, fuzzy
+#~| msgid "Spotify Overlay"
 #~ msgid "Spotify Overlays"
 #~ msgstr "Spotify Overlay"
 
