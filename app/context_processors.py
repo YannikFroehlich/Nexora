@@ -20,6 +20,7 @@ OVERLAY_URL_PREFIXES = (
 )
 NAV_SECTIONS = {
     "overlay_dashboard": "overlays",
+    "moderator_list": "overlays",
     "preset_list": "presets",
     "demo": "demo",
     "about": "about",

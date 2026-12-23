@@ -30,6 +30,13 @@ from app.views.dashboard import (
     overlay_renew_control_link,
     overlay_version_restore,
 )
+from app.views.moderators import (
+    moderator_control,
+    moderator_control_state,
+    moderator_delete,
+    moderator_list,
+    moderator_save,
+)
 from app.views.oidc import LogoutView, oidc_backchannel_logout, oidc_callback, oidc_login
 from app.views.pages import (
     RateLimitedPasswordResetView,
@@ -172,6 +179,11 @@ from app.views.winchallenge import (
 )
 
 __all__ = [
+    "moderator_control",
+    "moderator_control_state",
+    "moderator_delete",
+    "moderator_list",
+    "moderator_save",
     "recent_events_autosave",
     "recent_events_create",
     "recent_events_delete",

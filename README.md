@@ -157,6 +157,14 @@ Show who followed, subscribed, cheered or raided last.
 - Side by side, as a list, or one after another
 - Uses the same EventSub webhooks as the alerts; the newest event of each type stays after the 24-hour cleanup, without its message
 
+### 🛡️ Moderator access
+
+Let moderators control chosen score, timer, scene and Win Challenge overlays without an account.
+
+- One link per person or group, with exactly the overlays you pick
+- Works on phones and shows the live state
+- Revoke a link at any time; it stops working immediately
+
 ### 🎬 Stream Scenes overlay
 
 A full-screen 1920 × 1080 scene for the start, breaks, and end of a stream.
@@ -504,6 +512,7 @@ Nexora/
 │   │   ├── chat.py          # Twitch Chat editor and public overlay views
 │   │   ├── common.py        # Shared OBS, ETag, export, and response helpers
 │   │   ├── dashboard.py     # Shared overlay dashboard and imports
+│   │   ├── moderators.py    # Moderator links and their control page
 │   │   ├── oidc.py          # Keycloak login, callback, and logout views
 │   │   ├── pages.py         # Public pages and authentication
 │   │   ├── presets.py       # Template gallery views

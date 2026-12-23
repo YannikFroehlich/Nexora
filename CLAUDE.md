@@ -106,6 +106,10 @@ Each has a view module in [app/views/](app/views/), a template dir under
   radius). `apply_style()` clamps numeric fields to the *target* type's own validators before
   saving, since max bounds differ per type (e.g. `corner_radius` maxes out at 64/80/100 depending on
   the overlay). Applying records a version snapshot first, so it stays reversible.
+- [app/views/moderators.py](app/views/moderators.py) — `ModeratorAccess`: revocable links (`/mod/<token>/`) to
+  control score, timer, scene and win challenge overlays without an account. Shared overlays are always
+  resolved within the owner's overlays, and the page must never contain a `control_token`: that one
+  would survive revoking the link.
 - [app/oidc.py](app/oidc.py) + [app/views/oidc.py](app/views/oidc.py) — optional sign-in through
   the central Keycloak realm (`OIDC_*` settings; code flow with PKCE over stdlib urllib). Users are
   matched by `OIDCIdentity.subject`, linked once by verified email, otherwise created. When the ID

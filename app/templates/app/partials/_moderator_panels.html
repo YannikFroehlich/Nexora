@@ -1,0 +1,28 @@
+{% load i18n %}
+{% for panel in panels %}
+    <section class="mod-panel" aria-label="{{ panel.name }}">
+        <p class="dashboard-label">{{ panel.type }}</p>
+        <h2>{{ panel.name }}</h2>
+        {% for row in panel.rows %}
+            <div class="mod-row">
+                <span class="mod-row__label">{{ row.label }}</span>
+                {% if row.value is not None %}<strong class="mod-row__value" data-live>{{ row.value }}</strong>{% endif %}
+                <span class="mod-row__actions">
+                    {% for action, label, active in row.actions %}
+                        <button
+                            class="btn {% if active %}action-button{% else %}glass-design{% endif %}"
+                            type="button"
+                            data-key="{{ panel.key }}"
+                            data-action="{{ action }}"
+                            data-target="{{ row.target|default:'' }}"
+                            aria-label="{{ row.label }}: {{ label }}"
+                            {% if active %}aria-current="true"{% endif %}
+                        >{{ label }}</button>
+                    {% endfor %}
+                </span>
+            </div>
+        {% endfor %}
+    </section>
+{% empty %}
+    <p>{% translate "No overlays are shared with this link right now." %}</p>
+{% endfor %}
