@@ -134,10 +134,33 @@ TIMER_FIELDS = (
     "font_family",
     "layout_mode",
     "elements",
+    "subathon_enabled",
+    "subscription_seconds",
+    "gift_seconds",
+    "bits_seconds",
+    "end_text",
+    "end_effect",
 )
 
-# Added after the first timer exports were written; older files get the classic layout.
-TIMER_ADDED_FIELDS = ("layout_mode", "elements")
+# Added after the first timer exports were written; older files get the defaults.
+TIMER_ADDED_FIELDS = (
+    "layout_mode",
+    "elements",
+    "subathon_enabled",
+    "subscription_seconds",
+    "gift_seconds",
+    "bits_seconds",
+    "end_text",
+    "end_effect",
+)
+
+
+def timer_data_with_defaults(data):
+    normalized = copy.deepcopy(data)
+    for field_name in TIMER_ADDED_FIELDS:
+        normalized.setdefault(field_name, TimerOverlay._meta.get_field(field_name).get_default())
+    return normalized
+
 
 SCORE_FIELDS = (
     "name",
@@ -601,9 +624,7 @@ def _validated_game(game_data, challenge, sort_order):
 
 
 def _import_timer(payload, owner):
-    overlay_data = _overlay_data_with_defaults(payload["overlay"])
-    for field_name in TIMER_ADDED_FIELDS:
-        overlay_data.setdefault(field_name, TimerOverlay._meta.get_field(field_name).get_default())
+    overlay_data = timer_data_with_defaults(_overlay_data_with_defaults(payload["overlay"]))
     _require_exact_keys(overlay_data, TIMER_FIELDS)
     form_data = copy.deepcopy(overlay_data)
     duration_seconds = form_data.pop("duration_seconds")

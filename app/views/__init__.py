@@ -109,9 +109,7 @@ from app.views.timer import (
     timer_renew_obs_link,
 )
 from app.views.twitch_alert import (
-    twitch_alert_activate,
     twitch_alert_autosave,
-    twitch_alert_connect,
     twitch_alert_create,
     twitch_alert_delete,
     twitch_alert_duplicate,
@@ -122,6 +120,8 @@ from app.views.twitch_alert import (
     twitch_alert_overlay_state,
     twitch_alert_renew_obs_link,
     twitch_alert_test,
+    twitch_events_activate,
+    twitch_events_connect,
     twitch_eventsub_callback,
 )
 from app.views.twitch_goal import (
@@ -164,9 +164,9 @@ __all__ = [
     "oidc_backchannel_logout",
     "oidc_callback",
     "oidc_login",
-    "twitch_alert_activate",
+    "twitch_events_activate",
     "twitch_alert_autosave",
-    "twitch_alert_connect",
+    "twitch_events_connect",
     "twitch_alert_create",
     "twitch_alert_delete",
     "twitch_alert_duplicate",

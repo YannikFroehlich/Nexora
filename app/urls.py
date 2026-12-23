@@ -256,8 +256,6 @@ urlpatterns = [
     path("alerts/<int:pk>/duplicate/", views.twitch_alert_duplicate, name="twitch_alert_duplicate"),
     path("alerts/<int:pk>/export/", views.twitch_alert_export, name="twitch_alert_export"),
     path("alerts/<int:pk>/delete/", views.twitch_alert_delete, name="twitch_alert_delete"),
-    path("alerts/<int:pk>/connect/", views.twitch_alert_connect, name="twitch_alert_connect"),
-    path("alerts/<int:pk>/activate/", views.twitch_alert_activate, name="twitch_alert_activate"),
     path("alerts/<int:pk>/test/", views.twitch_alert_test, name="twitch_alert_test"),
     path(
         "alerts/<int:pk>/renew-obs-link/",
@@ -274,6 +272,8 @@ urlpatterns = [
         views.twitch_alert_overlay_state,
         name="twitch_alert_overlay_state",
     ),
+    path("twitch/events/connect/", views.twitch_events_connect, name="twitch_events_connect"),
+    path("twitch/events/activate/", views.twitch_events_activate, name="twitch_events_activate"),
     path("twitch/eventsub/", views.twitch_eventsub_callback, name="twitch_eventsub_callback"),
     path("chats/", views.chat_list, name="chat_list"),
     path("chats/new/", views.chat_create, name="chat_create"),

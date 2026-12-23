@@ -43,20 +43,12 @@ def twitch_alert_obs_url(request, overlay):
 
 
 def twitch_alert_editor_context(request, form, overlay, is_create):
-    connection = TwitchConnection.objects.filter(owner=request.user).first()
-    callback_url = twitch_api.eventsub_callback_url(request)
     context = {
         "form": form,
         "overlay": overlay,
         "is_create": is_create,
         "asset_upload_form": OverlayAssetUploadForm(prefix="asset"),
-        "twitch_configured": twitch_api.is_configured(),
-        "twitch_connection": connection if connection and connection.is_connected else None,
-        "missing_scopes": twitch_api.missing_alert_scopes(connection) if connection else [],
-        "active_alert_types": sorted(
-            (connection.eventsub_subscriptions or {}) if connection else {}
-        ),
-        "callback_is_public": callback_url.startswith("https://"),
+        **twitch_api.events_context(request),
         "test_alert_types": TwitchAlertEvent.TYPE_CHOICES,
         "obs_url": "" if is_create else twitch_alert_obs_url(request, overlay),
     }
@@ -180,17 +172,18 @@ def twitch_alert_renew_obs_link(request, pk):
 
 
 @login_required
-def twitch_alert_connect(request, pk):
-    overlay = get_manageable_twitch_alert(request, pk)
+def twitch_events_connect(request):
+    """Connect Twitch from any editor that uses events and return to it (`next`)."""
+    next_url = safe_next_url(request, fallback="overlay_dashboard")
     if not twitch_api.is_configured():
         messages.error(request, _("Add Twitch client credentials before connecting."))
-        return redirect("twitch_alert_manage", pk=overlay.pk)
+        return redirect(next_url)
     connection = twitch_api.connection_for_owner(request.user)
     scopes = {*(connection.scopes or []), *twitch_api.ALERT_SCOPES}
     state = secrets.token_urlsafe(32)
     request.session["twitch_oauth"] = {
         "state": state,
-        "alert_id": overlay.pk,
+        "events_next": next_url,
         "scopes": sorted(scopes),
     }
     return redirect(twitch_api.authorization_url(request, state, scopes))
@@ -198,14 +191,13 @@ def twitch_alert_connect(request, pk):
 
 @login_required
 @require_POST
-def twitch_alert_activate(request, pk):
-    overlay = get_manageable_twitch_alert(request, pk)
+def twitch_events_activate(request):
     connection = TwitchConnection.objects.filter(owner=request.user).first()
     if connection is None or not connection.is_connected:
         messages.error(request, _("Connect Twitch first."))
     else:
         activate_alerts(request, connection)
-    return redirect("twitch_alert_manage", pk=overlay.pk)
+    return redirect(safe_next_url(request, fallback="overlay_dashboard"))
 
 
 @login_required

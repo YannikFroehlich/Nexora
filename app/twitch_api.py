@@ -18,7 +18,7 @@ from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext as _
 
-from app.models import TwitchAlertEvent, TwitchConnection, TwitchGoalOverlay
+from app.models import TimerOverlay, TwitchAlertEvent, TwitchConnection, TwitchGoalOverlay
 
 AUTHORIZE_URL = "https://id.twitch.tv/oauth2/authorize"
 TOKEN_URL = "https://id.twitch.tv/oauth2/token"
@@ -576,7 +576,12 @@ def alert_event_from_notification(subscription_type, event):
     return None
 
 
+@transaction.atomic
 def record_alert_notification(message_id, payload):
+    """Store the event once per owner and extend subathons in the same transaction.
+
+    A delivery that Twitch repeats therefore neither loses nor doubles the added time.
+    """
     subscription = payload.get("subscription") or {}
     event = payload.get("event") or {}
     mapped = alert_event_from_notification(subscription.get("type"), event)
@@ -608,7 +613,9 @@ def record_alert_notification(message_id, payload):
                 "created_at": now,
             },
         )
-        created += int(was_created)
+        if was_created:
+            created += 1
+            TimerOverlay.extend_for_event(owner_id, event_type, amount)
     prune_alert_events()
     return created
 
@@ -632,6 +639,20 @@ def forget_alert_subscription(subscription_id):
         if remaining != connection.eventsub_subscriptions:
             connection.eventsub_subscriptions = remaining
             connection.save(update_fields=("eventsub_subscriptions", "updated_at"))
+
+
+def events_context(request):
+    """What an editor needs to show whether Twitch events reach Nexora."""
+    connection = TwitchConnection.objects.filter(owner=request.user).first()
+    return {
+        "twitch_configured": is_configured(),
+        "twitch_connection": connection if connection and connection.is_connected else None,
+        "missing_scopes": missing_alert_scopes(connection) if connection else [],
+        "active_alert_types": sorted(
+            (connection.eventsub_subscriptions or {}) if connection else {}
+        ),
+        "callback_is_public": eventsub_callback_url(request).startswith("https://"),
+    }
 
 
 def missing_alert_scopes(connection):

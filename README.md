@@ -94,6 +94,9 @@ Create a persistent countdown or stopwatch and control it live without replacing
 - Server-persisted runtime that survives browser reloads
 - Hours, minutes, and seconds configuration
 - Optional label and progress bar
+- Add or remove minutes live, in the editor or from a Stream Deck
+- Subathon mode: Twitch subs, gifted subs and bits extend a running countdown
+- End text plus pulse or confetti effect when the countdown reaches zero
 - Three design presets:
   - Minimal
   - Glass
@@ -370,7 +373,7 @@ The editor also validates actively used connections at least hourly. Revoked or
 invalid credentials are marked for reconnection; public overlays never expose
 tokens, scopes or internal Twitch errors.
 
-Twitch Alert overlays additionally need the `bits:read` scope for cheers and a
+Twitch Alert overlays and the subathon timer additionally need the `bits:read` scope for cheers and a
 public HTTPS address: Twitch only delivers EventSub webhooks to
 `https://<your-host>/twitch/eventsub/`, derived from the origin of
 `TWITCH_REDIRECT_URI`. Locally, use the test alerts in the editor instead.

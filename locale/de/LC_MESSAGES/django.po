@@ -5670,3 +5670,55 @@ msgstr "Ändere unten Inhalt, Farbe und Stil. In der Demo wird nichts gespeicher
 #: app/templates/app/about.html
 msgid "Open Twitch alerts"
 msgstr "Twitch-Alerts öffnen"
+
+#: app/forms.py
+msgid "Twitch events extend the countdown"
+msgstr "Twitch-Events verlängern den Countdown"
+
+#: app/forms.py
+msgid "Seconds per subscription"
+msgstr "Sekunden pro Abo"
+
+#: app/forms.py
+msgid "Seconds per gifted sub"
+msgstr "Sekunden pro verschenktem Abo"
+
+#: app/forms.py
+msgid "Seconds per 100 bits"
+msgstr "Sekunden pro 100 Bits"
+
+#: app/forms.py
+msgid "Text at the end"
+msgstr "Text am Ende"
+
+#: app/forms.py
+msgid "Effect at the end"
+msgstr "Effekt am Ende"
+
+#: app/forms.py
+msgid "Replaces the label when the countdown reaches zero."
+msgstr "Ersetzt die Beschriftung, wenn der Countdown bei null ankommt."
+
+#: app/views/timer.py
+msgid "+1 minute"
+msgstr "+1 Minute"
+
+#: app/views/timer.py
+msgid "+5 minutes"
+msgstr "+5 Minuten"
+
+#: app/views/timer.py
+msgid "-1 minute"
+msgstr "−1 Minute"
+
+#: app/templates/app/timer/create.html
+msgid "Preview the end"
+msgstr "Ende ansehen"
+
+#: app/templates/app/timer/create.html
+msgid "Subathon"
+msgstr "Subathon"
+
+#: app/templates/app/timer/create.html
+msgid "Subs, gifted subs and bits add time to a countdown that has been started and has not ended. 0 seconds turns an event off."
+msgstr "Abos, verschenkte Abos und Bits verlängern einen Countdown, der gestartet und noch nicht abgelaufen ist. 0 Sekunden schaltet ein Event aus."
