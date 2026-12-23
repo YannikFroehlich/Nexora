@@ -2932,6 +2932,152 @@ class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
         }
 
 
+class RecentEventsOverlay(OverlayBrandingMixin, models.Model):
+    """The newest follower, subscription, gift, cheer and raid, kept until the next one."""
+
+    DEFAULT_NAME = _("Latest events")
+
+    TEMPLATE_MINIMAL = "minimal"
+    TEMPLATE_GLASS = "glass"
+    TEMPLATE_NEON = "neon"
+    DESIGN_TEMPLATE_CHOICES = (
+        (TEMPLATE_MINIMAL, _("Minimal")),
+        (TEMPLATE_GLASS, _("Glass")),
+        (TEMPLATE_NEON, _("Neon")),
+    )
+
+    LAYOUT_BAR = "bar"
+    LAYOUT_LIST = "list"
+    LAYOUT_ROTATE = "rotate"
+    LAYOUT_CHOICES = (
+        (LAYOUT_BAR, _("Side by side")),
+        (LAYOUT_LIST, _("List")),
+        (LAYOUT_ROTATE, _("One after another")),
+    )
+
+    DEFAULT_LABELS = {
+        "follow": _("Latest follower"),
+        "subscription": _("Latest sub"),
+        "gift": _("Latest gifted subs"),
+        "cheer": _("Latest cheer"),
+        "raid": _("Latest raid"),
+    }
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="recent_events_overlays",
+        blank=True,
+        null=True,
+    )
+    public_token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True, db_index=True)
+    name = models.CharField(max_length=120, default="Latest events", blank=True)
+
+    show_follow = models.BooleanField(default=True)
+    show_subscription = models.BooleanField(default=True)
+    show_gift = models.BooleanField(default=False)
+    show_cheer = models.BooleanField(default=True)
+    show_raid = models.BooleanField(default=True)
+    follow_label = models.CharField(max_length=40, blank=True)
+    subscription_label = models.CharField(max_length=40, blank=True)
+    gift_label = models.CharField(max_length=40, blank=True)
+    cheer_label = models.CharField(max_length=40, blank=True)
+    raid_label = models.CharField(max_length=40, blank=True)
+    show_icons = models.BooleanField(default=True)
+
+    layout = models.CharField(max_length=20, choices=LAYOUT_CHOICES, default=LAYOUT_BAR)
+    design_template = models.CharField(
+        max_length=20, choices=DESIGN_TEMPLATE_CHOICES, default=TEMPLATE_GLASS
+    )
+    background_color = models.CharField(
+        max_length=7, default="#0b1020", validators=[hex_color_validator]
+    )
+    background_opacity = models.PositiveSmallIntegerField(
+        default=86, validators=[MinValueValidator(0), MaxValueValidator(100)]
+    )
+    text_color = models.CharField(max_length=7, default="#f8fafc", validators=[hex_color_validator])
+    accent_color = models.CharField(
+        max_length=7, default="#9146ff", validators=[hex_color_validator]
+    )
+    border_color = models.CharField(
+        max_length=7, default="#a78bfa", validators=[hex_color_validator]
+    )
+    border_width = models.PositiveSmallIntegerField(
+        default=1, validators=[MinValueValidator(0), MaxValueValidator(8)]
+    )
+    corner_radius = models.PositiveSmallIntegerField(
+        default=18, validators=[MinValueValidator(0), MaxValueValidator(48)]
+    )
+    font_size = models.PositiveSmallIntegerField(
+        default=22, validators=[MinValueValidator(12), MaxValueValidator(60)]
+    )
+    shadow_enabled = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-updated_at", "-created_at")
+
+    def __str__(self):
+        return str(self.display_name)
+
+    @property
+    def display_name(self):
+        return self.name or self.DEFAULT_NAME
+
+    @property
+    def background_rgba(self):
+        return hex_color_rgba(self.background_color, self.background_opacity)
+
+    @property
+    def enabled_event_types(self):
+        return [kind for kind in self.DEFAULT_LABELS if getattr(self, f"show_{kind}")]
+
+    def entries(self):
+        latest = {
+            event.event_type: event
+            for event in TwitchAlertEvent.objects.filter(
+                pk__in=TwitchAlertEvent.latest_ids().filter(owner_id=self.owner_id)
+            )
+        }
+        entries = []
+        for kind in self.enabled_event_types:
+            event = latest.get(kind)
+            entries.append(
+                {
+                    "type": kind,
+                    "label": getattr(self, f"{kind}_label").strip()
+                    or str(self.DEFAULT_LABELS[kind]),
+                    "id": event.pk if event else 0,
+                    "name": event.payload()["name"] if event else "",
+                    "amount": event.amount if event else 0,
+                }
+            )
+        return entries
+
+    def state_payload(self):
+        return {
+            "name": self.display_name,
+            "entries": self.entries(),
+            "updated_at": self.updated_at.isoformat() if self.updated_at else "",
+            "design": {
+                "layout": self.layout,
+                "template": self.design_template,
+                "show_icons": self.show_icons,
+                "background_rgba": self.background_rgba,
+                "text_color": self.text_color,
+                "accent_color": self.accent_color,
+                "border_color": self.border_color,
+                "border_width": self.border_width,
+                "corner_radius": self.corner_radius,
+                "font_size": self.font_size,
+                "shadow_enabled": self.shadow_enabled,
+                **self.branding_payload(),
+            },
+        }
+
+
 class TwitchAlertEvent(models.Model):
     """One Twitch event or test alert that every alert overlay of its owner can play."""
 
@@ -2969,6 +3115,17 @@ class TwitchAlertEvent(models.Model):
 
     def __str__(self):
         return f"{self.event_type}: {self.user_name or '-'}"
+
+    @classmethod
+    def latest_ids(cls):
+        """Newest real event per owner and type; these outlive the retention time."""
+        return (
+            cls.objects.filter(is_test=False)
+            .order_by()
+            .values("owner_id", "event_type")
+            .annotate(latest=models.Max("pk"))
+            .values("latest")
+        )
 
     def payload(self):
         return {

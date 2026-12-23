@@ -5425,6 +5425,128 @@ msgstr ""
 msgid "Your templates"
 msgstr ""
 
+#: app/models.py
+msgid "Latest events"
+msgstr ""
+
+#: app/models.py
+msgid "List"
+msgstr ""
+
+#: app/models.py
+msgid "One after another"
+msgstr ""
+
+#: app/models.py
+msgid "Latest follower"
+msgstr ""
+
+#: app/models.py
+msgid "Latest sub"
+msgstr ""
+
+#: app/models.py
+msgid "Latest gifted subs"
+msgstr ""
+
+#: app/models.py
+msgid "Latest cheer"
+msgstr ""
+
+#: app/models.py
+msgid "Latest raid"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for follows"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for subscriptions"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for gifted subs"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for cheers"
+msgstr ""
+
+#: app/forms.py
+msgid "Label for raids"
+msgstr ""
+
+#: app/forms.py
+msgid "Show icons"
+msgstr ""
+
+#: app/overlay_transfer.py
+msgid "The latest events overlay data is invalid."
+msgstr ""
+
+#: app/views/recent_events.py
+msgid "Latest events overlay created."
+msgstr ""
+
+#: app/views/recent_events.py
+#, python-format
+msgid "Overlay deleted: %(name)s"
+msgstr ""
+
+#: app/views/recent_events.py
+#, python-format
+msgid "Overlay duplicated: %(name)s"
+msgstr ""
+
+#: app/views/recent_events.py
+msgid "Latest events overlay saved."
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Create latest events overlay"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Edit latest events overlay"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Save latest events overlay"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Shows who followed, subscribed, cheered or raided last. The names stay until the next event of the same kind."
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Events and labels"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Show"
+msgstr ""
+
+#: app/templates/app/recent_events/create.html
+msgid "Delete this latest events overlay?"
+msgstr ""
+
+#: app/templates/app/overlay_dashboard.html
+msgid "No latest events overlay yet"
+msgstr ""
+
+#: app/templates/app/about.html
+msgid "Open latest events"
+msgstr ""
+
+#: app/templates/app/privacy.html
+msgid "Alert overlays, latest events overlays and subathon timers receive Twitch events. For them Nexora stores the event type, the viewer's display name, the amount and, for alerts, the viewer's message. Events are deleted after 24 hours. Only the newest event of each type is kept without its message, until a newer one arrives or you disconnect Twitch. The legal basis is Art. 6(1)(b) GDPR."
+msgstr ""
+
+#: app/models.py
+msgid "Side by side"
+msgstr ""
+
 
 #, fuzzy
 #~| msgid "Spotify Overlay"

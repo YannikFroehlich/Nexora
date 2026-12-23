@@ -8,6 +8,7 @@ from django.utils.translation import gettext as _
 
 from app.forms import (
     ChatOverlayForm,
+    RecentEventsOverlayForm,
     SceneOverlayForm,
     ScoreOverlayForm,
     SpotifyOverlayForm,
@@ -18,6 +19,7 @@ from app.forms import (
 from app.models import (
     ChatOverlay,
     OverlayBrandingMixin,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     ScoreParticipant,
@@ -44,6 +46,7 @@ TWITCH_GOAL_TYPE = "twitch_goal"
 SCENE_TYPE = "scene"
 CHAT_TYPE = "chat"
 TWITCH_ALERT_TYPE = "twitch_alert"
+RECENT_EVENTS_TYPE = "recent_events"
 
 SPOTIFY_FIELDS = (
     "name",
@@ -300,6 +303,33 @@ CHAT_FIELDS = (
 )
 
 
+RECENT_EVENTS_FIELDS = (
+    "name",
+    "show_follow",
+    "show_subscription",
+    "show_gift",
+    "show_cheer",
+    "show_raid",
+    "follow_label",
+    "subscription_label",
+    "gift_label",
+    "cheer_label",
+    "raid_label",
+    "show_icons",
+    "layout",
+    "design_template",
+    "background_color",
+    "background_opacity",
+    "text_color",
+    "accent_color",
+    "border_color",
+    "border_width",
+    "corner_radius",
+    "font_size",
+    "shadow_enabled",
+    "font_family",
+)
+
 TWITCH_ALERT_FIELDS = (
     "name",
     "show_follows",
@@ -421,6 +451,15 @@ def twitch_alert_export_payload(overlay):
     }
 
 
+def recent_events_export_payload(overlay):
+    return {
+        "format": FORMAT_NAME,
+        "version": FORMAT_VERSION,
+        "type": RECENT_EVENTS_TYPE,
+        "overlay": _model_fields(overlay, RECENT_EVENTS_FIELDS),
+    }
+
+
 def export_payload(overlay):
     if isinstance(overlay, SpotifyOverlay):
         return spotify_export_payload(overlay)
@@ -445,6 +484,9 @@ def export_payload(overlay):
 
     if isinstance(overlay, TwitchAlertOverlay):
         return twitch_alert_export_payload(overlay)
+
+    if isinstance(overlay, RecentEventsOverlay):
+        return recent_events_export_payload(overlay)
 
     raise TypeError("Unsupported overlay model")
 
@@ -603,6 +645,7 @@ def _validate_envelope(payload):
         SCENE_TYPE,
         CHAT_TYPE,
         TWITCH_ALERT_TYPE,
+        RECENT_EVENTS_TYPE,
     ):
         raise OverlayTransferError(_("The overlay type is not supported."))
 
@@ -803,6 +846,18 @@ def _import_twitch_alert(payload, owner):
     return overlay
 
 
+def _import_recent_events(payload, owner):
+    overlay_data = _overlay_data_with_defaults(payload["overlay"])
+    _require_exact_keys(overlay_data, RECENT_EVENTS_FIELDS)
+    form = RecentEventsOverlayForm(data=overlay_data, asset_owner=owner)
+    if not form.is_valid():
+        raise OverlayTransferError(_("The latest events overlay data is invalid."))
+    overlay = form.save(commit=False)
+    overlay.owner = owner
+    overlay.save()
+    return overlay
+
+
 def _import_winchallenge(payload, owner):
     overlay_data = winchallenge_data_with_defaults(_overlay_data_with_defaults(payload["overlay"]))
     games_data = payload["games"]
@@ -851,6 +906,9 @@ def import_payload(payload, owner):
 
     if overlay_type == TWITCH_ALERT_TYPE:
         return _import_twitch_alert(payload, owner)
+
+    if overlay_type == RECENT_EVENTS_TYPE:
+        return _import_recent_events(payload, owner)
 
     return _import_winchallenge(payload, owner)
 

@@ -50,6 +50,16 @@
             </a>
         </li>
         <li>
+            <a class="dashboard-starter__tile" href="{% url 'recent_events_create' %}">
+                <span class="dashboard-collection__icon dashboard-collection__icon--twitch" aria-hidden="true">&#9733;</span>
+                <span class="dashboard-starter__copy">
+                    <small>{% translate "Live events" %}</small>
+                    <strong>{% translate "Latest events" %}</strong>
+                    <span>{% translate "Shows who followed, subscribed, cheered or raided last. The names stay until the next event of the same kind." %}</span>
+                </span>
+            </a>
+        </li>
+        <li>
             <a class="dashboard-starter__tile" href="{% url 'timer_create' %}">
                 <span class="dashboard-collection__icon dashboard-collection__icon--timer" aria-hidden="true">&#9719;</span>
                 <span class="dashboard-starter__copy">

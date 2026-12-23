@@ -9,6 +9,7 @@ PUBLIC_INDEXABLE_URLS = {"home", "demo", "about"}
 # "My overlays", so its URL names are matched by prefix instead of being listed one by one.
 OVERLAY_URL_PREFIXES = (
     "chat_",
+    "recent_events_",
     "scene_",
     "score_",
     "spotify_",

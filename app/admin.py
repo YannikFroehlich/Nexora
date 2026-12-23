@@ -5,6 +5,7 @@ from app.models import (
     OverlayAsset,
     OverlayPreset,
     OverlayVersion,
+    RecentEventsOverlay,
     SceneOverlay,
     ScoreOverlay,
     ScoreParticipant,
@@ -271,6 +272,14 @@ class ChatOverlayAdmin(admin.ModelAdmin):
 @admin.register(TwitchAlertOverlay)
 class TwitchAlertOverlayAdmin(admin.ModelAdmin):
     list_display = ("display_name", "owner", "design_template", "updated_at")
+    list_filter = ("design_template", "owner")
+    search_fields = ("name", "public_token", "owner__username")
+    readonly_fields = ("public_token", "created_at", "updated_at")
+
+
+@admin.register(RecentEventsOverlay)
+class RecentEventsOverlayAdmin(admin.ModelAdmin):
+    list_display = ("display_name", "owner", "layout", "design_template", "updated_at")
     list_filter = ("design_template", "owner")
     search_fields = ("name", "public_token", "owner__username")
     readonly_fields = ("public_token", "created_at", "updated_at")

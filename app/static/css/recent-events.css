@@ -1,0 +1,128 @@
+/* Latest events overlay: a bar, a list or one entry at a time ------------- */
+
+.events-overlay {
+    box-sizing: border-box;
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 1em;
+    padding: .7em 1.1em;
+    border: var(--events-border-width, 1px) solid var(--events-border, #a78bfa);
+    border-radius: var(--events-radius, 18px);
+    color: var(--events-text, #f8fafc);
+    background: var(--events-background, rgba(11, 16, 32, .86));
+    font-family: var(--nexora-overlay-font, Inter, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--events-font-size, 22px);
+    line-height: 1.2;
+}
+
+.events-overlay__entries {
+    display: flex;
+    min-width: 0;
+    gap: 1.6em;
+}
+
+.events-overlay[data-layout="list"] .events-overlay__entries {
+    flex-direction: column;
+    gap: .7em;
+}
+
+.events-entry {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: .6em;
+}
+
+.events-entry__icon {
+    display: grid;
+    width: 1.8em;
+    height: 1.8em;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--events-accent, #9146ff);
+    font-size: .8em;
+}
+
+.events-entry__copy {
+    display: grid;
+    min-width: 0;
+}
+
+.events-entry__label {
+    font-size: .6em;
+    font-weight: 700;
+    letter-spacing: .04em;
+    opacity: .78;
+    white-space: nowrap;
+}
+
+.events-entry__name {
+    overflow: hidden;
+    max-width: 14em;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.events-overlay[data-layout="rotate"] .events-entry,
+.events-entry.is-new {
+    animation: events-in .5s ease-out both;
+}
+
+.events-entry.is-new .events-entry__name {
+    animation: events-new 2.4s ease-out both;
+}
+
+.events-overlay[data-shadow="true"] {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+
+.events-overlay[data-template="glass"] {
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.events-overlay[data-template="minimal"] {
+    border-color: transparent;
+    background: transparent;
+}
+
+.events-overlay[data-template="neon"] {
+    box-shadow:
+        0 0 18px color-mix(in srgb, var(--events-accent) 55%, transparent),
+        inset 0 0 16px color-mix(in srgb, var(--events-accent) 18%, transparent);
+}
+
+@keyframes events-in {
+    from { opacity: 0; transform: translateY(.5em); }
+}
+
+@keyframes events-new {
+    0%, 60% { color: var(--events-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .events-overlay .events-entry,
+    .events-overlay .events-entry__name {
+        animation: none;
+    }
+}
+
+.events-overlay-source {
+    margin: 0;
+    padding: 24px;
+    overflow: hidden;
+    background: transparent;
+}
+
+/* Editor: the bar keeps its OBS width, a narrow preview scrolls instead of cutting names. */
+.timer-preview-stage:has(> .events-overlay) {
+    justify-items: safe center;
+}
+
+.timer-preview-stage > .events-overlay {
+    width: max-content;
+    max-width: none;
+}

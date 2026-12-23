@@ -46,6 +46,18 @@ from app.views.pages import (
     sitemap,
 )
 from app.views.presets import preset_apply, preset_delete, preset_list, preset_save, preset_use
+from app.views.recent_events import (
+    recent_events_autosave,
+    recent_events_create,
+    recent_events_delete,
+    recent_events_duplicate,
+    recent_events_export,
+    recent_events_list,
+    recent_events_manage,
+    recent_events_overlay,
+    recent_events_overlay_state,
+    recent_events_renew_obs_link,
+)
 from app.views.scene import (
     scene_autosave,
     scene_control,
@@ -160,6 +172,16 @@ from app.views.winchallenge import (
 )
 
 __all__ = [
+    "recent_events_autosave",
+    "recent_events_create",
+    "recent_events_delete",
+    "recent_events_duplicate",
+    "recent_events_export",
+    "recent_events_list",
+    "recent_events_manage",
+    "recent_events_overlay",
+    "recent_events_overlay_state",
+    "recent_events_renew_obs_link",
     "LogoutView",
     "oidc_backchannel_logout",
     "oidc_callback",

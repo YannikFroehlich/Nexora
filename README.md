@@ -149,6 +149,14 @@ Play follow, subscription, gift, cheer and raid alerts as they happen on your ch
 - Built-in alert sounds with adjustable volume and alert duration
 - Test alerts in the editor, so the design can be tried without a live event
 
+### 🏅 Latest Events overlay
+
+Show who followed, subscribed, cheered or raided last.
+
+- Latest follower, sub, gifted subs, cheer and raid, each switchable with its own label
+- Side by side, as a list, or one after another
+- Uses the same EventSub webhooks as the alerts; the newest event of each type stays after the 24-hour cleanup, without its message
+
 ### 🎬 Stream Scenes overlay
 
 A full-screen 1920 × 1080 scene for the start, breaks, and end of a stream.
@@ -373,7 +381,7 @@ The editor also validates actively used connections at least hourly. Revoked or
 invalid credentials are marked for reconnection; public overlays never expose
 tokens, scopes or internal Twitch errors.
 
-Twitch Alert overlays and the subathon timer additionally need the `bits:read` scope for cheers and a
+Twitch Alert and Latest Events overlays and the subathon timer additionally need the `bits:read` scope for cheers and a
 public HTTPS address: Twitch only delivers EventSub webhooks to
 `https://<your-host>/twitch/eventsub/`, derived from the origin of
 `TWITCH_REDIRECT_URI`. Locally, use the test alerts in the editor instead.
@@ -499,6 +507,7 @@ Nexora/
 │   │   ├── oidc.py          # Keycloak login, callback, and logout views
 │   │   ├── pages.py         # Public pages and authentication
 │   │   ├── presets.py       # Template gallery views
+│   │   ├── recent_events.py # Latest Events editor and public views
 │   │   ├── scene.py         # Stream Scenes editor, control, and public views
 │   │   ├── score.py         # Score HUD management and overlay views
 │   │   ├── spotify.py       # Spotify management and public overlay views
