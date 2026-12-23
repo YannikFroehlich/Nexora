@@ -56,6 +56,20 @@ SPOTIFY_FIELDS = (
     "corner_radius",
     "elements",
     "font_family",
+    "accent_from_cover",
+    "scroll_long_text",
+    "show_only_on_change",
+    "visible_seconds",
+    "hide_when_paused",
+)
+
+# Added after the first Spotify exports were written; older files get the defaults.
+SPOTIFY_ADDED_FIELDS = (
+    "accent_from_cover",
+    "scroll_long_text",
+    "show_only_on_change",
+    "visible_seconds",
+    "hide_when_paused",
 )
 
 WINCHALLENGE_ADDED_FIELDS = (
@@ -155,11 +169,20 @@ TIMER_ADDED_FIELDS = (
 )
 
 
-def timer_data_with_defaults(data):
+def data_with_added_fields(data, model, field_names):
+    """Fill settings that did not exist yet when an export or version was written."""
     normalized = copy.deepcopy(data)
-    for field_name in TIMER_ADDED_FIELDS:
-        normalized.setdefault(field_name, TimerOverlay._meta.get_field(field_name).get_default())
+    for field_name in field_names:
+        normalized.setdefault(field_name, model._meta.get_field(field_name).get_default())
     return normalized
+
+
+def timer_data_with_defaults(data):
+    return data_with_added_fields(data, TimerOverlay, TIMER_ADDED_FIELDS)
+
+
+def spotify_data_with_defaults(data):
+    return data_with_added_fields(data, SpotifyOverlay, SPOTIFY_ADDED_FIELDS)
 
 
 SCORE_FIELDS = (
@@ -587,7 +610,7 @@ def _validate_envelope(payload):
 
 
 def _import_spotify(payload, owner):
-    overlay_data = _overlay_data_with_defaults(payload["overlay"])
+    overlay_data = spotify_data_with_defaults(_overlay_data_with_defaults(payload["overlay"]))
     _require_exact_keys(overlay_data, SPOTIFY_FIELDS)
     form_data = copy.deepcopy(overlay_data)
     form_data["elements"] = json.dumps(

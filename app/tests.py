@@ -2713,6 +2713,42 @@ class SpotifyOverlayEndpointTests(TestCase):
         data.update(updates)
         return data
 
+    def test_effect_settings_reach_the_public_state_and_survive_transfer(self):
+        self.client.post(
+            reverse("spotify_autosave", args=[self.overlay.pk]),
+            self.spotify_form_data(
+                accent_from_cover="on",
+                scroll_long_text="on",
+                show_only_on_change="on",
+                visible_seconds=15,
+            ),
+        )
+        self.overlay.refresh_from_db()
+        state = self.client.get(
+            reverse("spotify_overlay_state", args=[self.overlay.public_token])
+        ).json()
+        self.assertTrue(state["accent_from_cover"] and state["show_only_on_change"])
+        self.assertEqual((state["visible_seconds"], state["hide_when_paused"]), (15, False))
+        page = self.client.get(reverse("spotify_overlay", args=[self.overlay.public_token]))
+        self.assertContains(page, "spotify-overlay-canvas is-hidden")
+
+        payload = overlay_transfer.spotify_export_payload(self.overlay)
+        self.assertEqual(
+            overlay_transfer.import_payload(payload, self.overlay.owner).visible_seconds, 15
+        )
+        for name in overlay_transfer.SPOTIFY_ADDED_FIELDS:
+            del payload["overlay"][name]
+        old = overlay_transfer.import_payload(payload, self.overlay.owner)
+        self.assertEqual((old.visible_seconds, old.accent_from_cover), (10, False))
+
+    def test_visible_seconds_are_limited(self):
+        response = self.client.post(
+            reverse("spotify_autosave", args=[self.overlay.pk]),
+            self.spotify_form_data(visible_seconds=600),
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("visible_seconds", response.json()["errors"])
+
     @override_settings(SPOTIFY_CLIENT_ID="client-id", SPOTIFY_CLIENT_SECRET="client-secret")
     def test_list_and_manage_pages_show_saved_overlay(self):
         list_response = self.client.get(reverse("overlay_dashboard"))

@@ -5735,3 +5735,39 @@ msgstr "Zuletzt aktiv in OBS: %(date)s"
 #: app/templates/app/partials/_obs_status.html
 msgid "Not used in OBS yet"
 msgstr "Noch nicht in OBS genutzt"
+
+#: app/forms.py
+msgid "Take the accent color from the cover"
+msgstr "Akzentfarbe aus dem Cover nehmen"
+
+#: app/forms.py
+msgid "Scroll long titles"
+msgstr "Lange Titel als Lauftext"
+
+#: app/forms.py
+msgid "Show only when the song changes"
+msgstr "Nur beim Songwechsel einblenden"
+
+#: app/forms.py
+msgid "Visible for (seconds)"
+msgstr "Sichtbar für (Sekunden)"
+
+#: app/forms.py
+msgid "Hide while paused"
+msgstr "Bei Pause ausblenden"
+
+#: app/forms.py
+msgid "Colors the progress bar, status and border."
+msgstr "Färbt Fortschrittsbalken, Status und Rahmen."
+
+#: app/templates/app/spotify/create.html
+msgid "Behavior"
+msgstr "Verhalten"
+
+#: app/templates/app/spotify/create.html
+msgid "Effects"
+msgstr "Effekte"
+
+#: app/templates/app/spotify/create.html
+msgid "Only used when the overlay appears on song changes."
+msgstr "Gilt nur, wenn das Overlay beim Songwechsel eingeblendet wird."
