@@ -5547,6 +5547,105 @@ msgstr ""
 msgid "Side by side"
 msgstr ""
 
+#: app/views/moderators.py
+#, python-format
+msgid "Moderator access saved: %(name)s"
+msgstr ""
+
+#: app/views/moderators.py
+msgid "Enter a name and choose at least one overlay."
+msgstr ""
+
+#: app/views/moderators.py
+#, python-format
+msgid "Moderator access revoked: %(name)s"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Moderator access"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Let your moderators control chosen overlays without access to your account."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Anyone with the link can use it. Revoke it at any time and it stops working immediately."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "New link"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Nothing to share yet"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Moderators can control scores, timers, scenes and Win Challenges. Create one of them first."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Active links"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+#, python-format
+msgid "Last used: %(when)s"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Not used yet"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Open"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Revoke this link? It stops working immediately."
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Revoke"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Change name and overlays"
+msgstr ""
+
+#: app/templates/app/moderators/list.html
+msgid "Link copied"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_form.html
+msgid "For example: evening mods"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_form.html
+msgid "Save"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_form.html
+msgid "Create link"
+msgstr ""
+
+#: app/templates/app/partials/_moderator_panels.html
+msgid "No overlays are shared with this link right now."
+msgstr ""
+
+#: app/templates/app/moderators/control.html
+msgid "Overlay control"
+msgstr ""
+
+#: app/templates/app/moderators/control.html
+msgid "Connection lost. Trying again…"
+msgstr ""
+
+#: app/templates/app/moderators/control.html
+msgid "This link was revoked."
+msgstr ""
+
 
 #, fuzzy
 #~| msgid "Spotify Overlay"

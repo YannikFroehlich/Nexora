@@ -26,6 +26,7 @@
                 <p class="dashboard-label"><span>Nexora</span> {% translate "Overlay dashboard" %}</p>
                 <h1 id="dashboard-title">{% translate "My overlays" %}</h1>
                 <p>{% translate "Manage all your overlays together, from Spotify and Twitch chat to scenes, open previews and copy OBS links without switching pages." %}</p>
+                <p><a href="{% url 'moderator_list' %}">{% translate "Moderator access" %} <span aria-hidden="true">→</span></a></p>
                 {% if overlay_count %}
                 <nav class="dashboard-jumps" aria-label="{% translate 'Overlay categories' %}">
                     <a href="#spotify-overlays">

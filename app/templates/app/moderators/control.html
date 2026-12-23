@@ -1,0 +1,24 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% translate "Overlay control" %} • Nexora{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/moderators.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard-page page-enter mod-page" data-mod-control data-state-url="{% url 'moderator_control_state' access.token %}">
+        <p class="dashboard-label"><span>Nexora</span> {% translate "Overlay control" %}</p>
+        <h1>{{ access.name }}</h1>
+        <p class="mod-status" role="status" data-mod-status data-offline="{% translate 'Connection lost. Trying again…' %}" data-revoked="{% translate 'This link was revoked.' %}" hidden></p>
+        {% csrf_token %}
+        <div class="mod-panels" data-mod-panels>{% include "app/partials/_moderator_panels.html" %}</div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/moderator-control.js' %}"></script>
+{% endblock %}

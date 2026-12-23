@@ -2,6 +2,7 @@ from django.contrib import admin
 
 from app.models import (
     ChatOverlay,
+    ModeratorAccess,
     OverlayAsset,
     OverlayPreset,
     OverlayVersion,
@@ -275,6 +276,13 @@ class TwitchAlertOverlayAdmin(admin.ModelAdmin):
     list_filter = ("design_template", "owner")
     search_fields = ("name", "public_token", "owner__username")
     readonly_fields = ("public_token", "created_at", "updated_at")
+
+
+@admin.register(ModeratorAccess)
+class ModeratorAccessAdmin(admin.ModelAdmin):
+    list_display = ("name", "owner", "last_used_at", "created_at")
+    search_fields = ("name", "owner__username")
+    readonly_fields = ("created_at", "last_used_at")
 
 
 @admin.register(RecentEventsOverlay)

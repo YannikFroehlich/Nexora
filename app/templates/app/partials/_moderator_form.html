@@ -1,0 +1,18 @@
+{% load i18n %}
+{# Context: overlay_groups, and access when an existing link is changed. #}
+<form class="moderator-form" action="{% if access %}{% url 'moderator_update' access.pk %}{% else %}{% url 'moderator_create' %}{% endif %}" method="post">
+    {% csrf_token %}
+    <label class="moderator-form__name">
+        <span>{% translate "Name" %}</span>
+        <input class="yf-input" type="text" name="name" value="{{ access.name|default:'' }}" maxlength="80" placeholder="{% translate 'For example: evening mods' %}" required>
+    </label>
+    {% for label, overlays in overlay_groups %}
+        <fieldset>
+            <legend>{{ label }}</legend>
+            {% for key, overlay in overlays %}
+                <label class="yf-switch"><input type="checkbox" name="targets" value="{{ key }}"{% if key in access.targets %} checked{% endif %}><span>{{ overlay }}</span></label>
+            {% endfor %}
+        </fieldset>
+    {% endfor %}
+    <button class="btn action-button" type="submit">{% if access %}{% translate "Save" %}{% else %}{% translate "Create link" %}{% endif %}</button>
+</form>

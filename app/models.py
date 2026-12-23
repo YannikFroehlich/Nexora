@@ -312,6 +312,31 @@ class OverlayPreset(models.Model):
         return self.name
 
 
+class ModeratorAccess(models.Model):
+    """Revocable link that lets moderators control chosen overlays without an account.
+
+    `targets` lists "<overlay type>:<pk>" entries. They are always resolved within the owner's
+    overlays, so entries of deleted overlays simply disappear.
+    """
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="moderator_accesses",
+    )
+    token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    name = models.CharField(max_length=80)
+    targets = models.JSONField(default=list)
+    last_used_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("name", "pk")
+
+    def __str__(self):
+        return self.name
+
+
 class WinChallenge(OverlayBrandingMixin, OverlayLayoutMixin, models.Model):
     """Editable win counter overlay configuration."""
 
