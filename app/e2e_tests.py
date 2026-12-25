@@ -1,11 +1,15 @@
 import json
 import re
 import uuid
+import wave
+from io import BytesIO
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
+from django.test import override_settings
 from django.urls import reverse
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 from app.models import (
@@ -556,6 +560,55 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         self.assertEqual(slider.evaluate("e => e.style.getPropertyValue('--yf-range-pct')"), "40%")
         slider.fill("70")
         expect(number).to_have_value("70")
+
+    @override_settings(
+        STORAGES={
+            **settings.STORAGES,
+            "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+        }
+    )
+    def test_alert_plays_an_uploaded_sound_and_image(self):
+        gif = BytesIO()
+        Image.new("RGB", (40, 40), (145, 70, 255)).save(gif, format="GIF")
+        sound = BytesIO()
+        with wave.open(sound, "wb") as writer:
+            writer.setparams((1, 2, 8000, 0, "NONE", ""))
+            writer.writeframes(bytes(8000))
+
+        page = self.context.new_page()
+        page.add_init_script(
+            "window.played = [];"
+            "HTMLMediaElement.prototype.play = function () {"
+            "  window.played.push([new URL(this.src).pathname, this.volume]);"
+            "  return Promise.resolve();"
+            "};"
+        )
+        page.goto(self.live_server_url + reverse("twitch_alert_manage", args=[self.alerts.pk]))
+        for kind, name, content in (
+            ("image", "raid.gif", gif.getvalue()),
+            ("audio", "raid.wav", sound.getvalue()),
+        ):
+            page.locator("#id_asset-name").fill(name)
+            page.locator("#id_asset-kind").select_option(kind)
+            page.locator("#id_asset-file").set_input_files(
+                {"name": name, "mimeType": "application/octet-stream", "buffer": content}
+            )
+            with page.expect_navigation():
+                page.locator('button[form="overlay-asset-upload-form"]').click()
+
+        page.locator("#id_raid_image_asset").select_option(label="raid.gif")
+        page.locator("#id_raid_sound_asset").select_option(label="raid.wav")
+        page.locator("#id_sound_volume").fill("40")
+        page.locator('[data-alert-preview="raid"]').click()
+
+        image = page.locator("[data-alert-image]")
+        expect(image).to_be_visible()
+        expect(page.locator("[data-alert-icon]")).to_be_hidden()
+        self.assertEqual(image.evaluate("e => e.naturalWidth"), 40)
+        sound_url = page.locator("#id_raid_sound_asset option:checked").get_attribute(
+            "data-asset-url"
+        )
+        self.assertEqual(page.evaluate("window.played"), [[sound_url, 0.4]])
 
     def test_twitch_goal_celebration_replays_once_and_respects_reduced_motion(self):
         editor = self.context.new_page()

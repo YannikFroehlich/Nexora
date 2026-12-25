@@ -6,18 +6,22 @@ from io import BytesIO
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
 from app import overlay_transfer, overlay_versions, twitch_api
 from app.models import (
+    OverlayAsset,
     OverlayVersion,
     TimerOverlay,
     TwitchAlertEvent,
     TwitchAlertOverlay,
     TwitchConnection,
 )
+from app.upload_validators import MAX_AUDIO_BYTES, validate_overlay_asset
 
 User = get_user_model()
 
@@ -737,3 +741,98 @@ class TwitchAlertSubscriptionTests(TestCase):
         self.assertEqual(result, {"data": []})
         self.assertEqual(sent, ["Bearer app-1", "Bearer app-2", "Bearer app-2"])
         twitch_api.cache.delete(twitch_api.APP_TOKEN_CACHE_KEY)
+
+
+class TwitchAlertMediaTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username="alert-media-owner")
+        self.client.force_login(self.user)
+        self.overlay = TwitchAlertOverlay.objects.create(owner=self.user, name="Alerts")
+        self.sound = self.asset(self.user, OverlayAsset.KIND_AUDIO, "raid.mp3")
+        self.image = self.asset(self.user, OverlayAsset.KIND_IMAGE, "raid.gif")
+
+    def asset(self, owner, kind, name):
+        return OverlayAsset.objects.create(
+            owner=owner, name=name, kind=kind, file=f"overlay-assets/{owner.pk}/{name}"
+        )
+
+    def save(self, **assets):
+        return self.client.post(
+            reverse("twitch_alert_autosave", args=[self.overlay.pk]),
+            form_data(self.overlay, **assets),
+        )
+
+    def test_selected_media_reach_the_public_state_only_for_their_type(self):
+        response = self.save(raid_sound_asset=self.sound.pk, raid_image_asset=self.image.pk)
+        self.assertEqual(response.status_code, 200)
+
+        self.client.logout()
+        with self.assertNumQueries(2):
+            state = self.client.get(
+                reverse("twitch_alert_overlay_state", args=[self.overlay.public_token])
+            ).json()
+
+        self.assertEqual(state["settings"]["sounds"], {"raid": self.sound.public_url})
+        self.assertEqual(state["settings"]["images"], {"raid": self.image.public_url})
+
+    def test_foreign_and_wrong_kind_assets_are_rejected(self):
+        other = User.objects.create_user(username="other-media-owner")
+        foreign = self.asset(other, OverlayAsset.KIND_AUDIO, "foreign.mp3")
+
+        self.assertEqual(self.save(raid_sound_asset=foreign.pk).status_code, 400)
+        self.assertEqual(self.save(raid_sound_asset=self.image.pk).status_code, 400)
+        self.assertEqual(self.save(raid_image_asset=self.sound.pk).status_code, 400)
+
+    def test_duplicate_and_restore_keep_the_media(self):
+        self.overlay.raid_sound_asset = self.sound
+        self.overlay.cheer_image_asset = self.image
+        self.overlay.save()
+        version, _created = overlay_versions.record_version(self.overlay)
+
+        duplicate = overlay_transfer.duplicate_overlay(self.overlay, self.user, "Copy")
+        self.assertEqual(duplicate.raid_sound_asset, self.sound)
+        self.assertEqual(duplicate.cheer_image_asset, self.image)
+
+        self.overlay.raid_sound_asset = None
+        self.overlay.cheer_image_asset = None
+        self.overlay.save()
+        restored = overlay_versions.restore_version(self.overlay, version)
+        self.assertEqual(restored.raid_sound_asset, self.sound)
+        self.assertEqual(restored.cheer_image_asset, self.image)
+
+    def test_deleting_an_asset_falls_back_to_the_built_in_sound(self):
+        self.overlay.raid_sound_asset = self.sound
+        self.overlay.save()
+        self.sound.delete()
+        self.overlay.refresh_from_db()
+
+        self.assertEqual(self.overlay.state_payload()["settings"]["sounds"], {})
+
+    def test_sound_files_are_checked_by_content(self):
+        valid = {
+            "tag.mp3": b"ID3" + bytes(20),
+            "frame.MP3": b"\xff\xfb\x90\x00" + bytes(20),
+            "sound.ogg": b"OggS" + bytes(20),
+            "sound.wav": b"RIFF\x00\x00\x00\x00WAVE" + bytes(20),
+        }
+        for name, content in valid.items():
+            with self.subTest(name=name):
+                validate_overlay_asset(SimpleUploadedFile(name, content), "audio")
+
+        invalid = {
+            "page.mp3": b"<html><script>",
+            "video.wav": b"RIFF\x00\x00\x00\x00AVI ",
+            "aac.mp3": b"\xff\xf1\x50\x80",
+            "empty.mp3": b"",
+            "sound.flac": b"fLaC",
+            "large.mp3": b"ID3" + bytes(MAX_AUDIO_BYTES),
+        }
+        for name, content in invalid.items():
+            with self.subTest(name=name), self.assertRaises(ValidationError):
+                validate_overlay_asset(SimpleUploadedFile(name, content), "audio")
+
+    def test_editor_offers_the_own_media_with_a_preview_per_type(self):
+        response = self.client.get(reverse("twitch_alert_manage", args=[self.overlay.pk]))
+
+        self.assertContains(response, "data-alert-preview=", count=5)
+        self.assertContains(response, f'data-asset-url="{self.sound.public_url}"', count=5)

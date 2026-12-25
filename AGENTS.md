@@ -47,7 +47,7 @@ Cross-cutting modules worth reading before changing overlay behavior:
   The key comes from `NEXORA_OAUTH_TOKEN_ENCRYPTION_KEY`, falls back to
   `SPOTIFY_TOKEN_ENCRYPTION_KEY`, then to a digest of `DJANGO_SECRET_KEY`. Changing the effective key
   makes stored tokens undecryptable (raises `ImproperlyConfigured`) and forces users to reconnect.
-- `app/models.py` — also holds `OverlayAsset` (user-uploaded fonts/images served by random token,
+- `app/models.py` — also holds `OverlayAsset` (user-uploaded fonts/images/sounds served by random token,
   never by media path), `OverlayBrandingMixin` (font/logo/background, inherited by all overlay
   models), and the module-level default-element builders (`default_goal_elements`,
   `goal_elements_for_layout`, `broadcast_duel_score_elements`, …) that seed the drag-and-drop canvas

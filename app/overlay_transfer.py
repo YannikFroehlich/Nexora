@@ -996,6 +996,8 @@ def duplicate_overlay(overlay, owner, copy_suffix):
 
     duplicate = import_payload(payload, owner)
     branding_fields = ("font_asset", "logo_asset", "background_asset")
+    if isinstance(overlay, TwitchAlertOverlay):
+        branding_fields += TwitchAlertOverlay.MEDIA_ASSET_FIELDS
     for field_name in branding_fields:
         asset = getattr(overlay, field_name, None)
         if asset and asset.owner_id == owner.pk:

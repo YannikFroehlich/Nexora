@@ -6,10 +6,11 @@ from PIL import Image, UnidentifiedImageError
 
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_FONT_BYTES = 3 * 1024 * 1024
+MAX_AUDIO_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_PIXELS = 16_000_000
 
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
+IMAGE_EXTENSIONS = {".gif", ".jpg", ".jpeg", ".png", ".webp"}
+IMAGE_FORMATS = {"GIF", "JPEG", "PNG", "WEBP"}
 FONT_SIGNATURES = {
     ".woff": (b"wOFF",),
     ".woff2": (b"wOF2",),
@@ -36,6 +37,10 @@ def validate_overlay_asset(uploaded_file, asset_kind):
         _validate_font(uploaded_file, extension)
         return
 
+    if asset_kind == "audio":
+        _validate_audio(uploaded_file, extension)
+        return
+
     raise ValidationError(_("Select a valid asset type."))
 
 
@@ -44,13 +49,13 @@ def _validate_image(uploaded_file, extension):
         raise ValidationError(_("Images may not exceed 5 MB."))
 
     if extension not in IMAGE_EXTENSIONS:
-        raise ValidationError(_("Use a PNG, JPEG, or WebP image."))
+        raise ValidationError(_("Use a PNG, JPEG, GIF, or WebP image."))
 
     position = uploaded_file.tell()
     try:
         image = Image.open(uploaded_file)
         if image.format not in IMAGE_FORMATS:
-            raise ValidationError(_("Use a PNG, JPEG, or WebP image."))
+            raise ValidationError(_("Use a PNG, JPEG, GIF, or WebP image."))
         width, height = image.size
         if width < 1 or height < 1 or width * height > MAX_IMAGE_PIXELS:
             raise ValidationError(_("The image dimensions are too large."))
@@ -80,13 +85,43 @@ def _validate_font(uploaded_file, extension):
         raise ValidationError(_("The uploaded font is invalid."))
 
 
+def _is_audio(header, extension):
+    if extension == ".ogg":
+        return header[:4] == b"OggS"
+    if extension == ".wav":
+        return header[:4] == b"RIFF" and header[8:12] == b"WAVE"
+    # MP3: an ID3 tag, or an MPEG frame header (11 sync bits, then layer III).
+    return header[:3] == b"ID3" or (
+        len(header) > 1 and header[0] == 0xFF and header[1] & 0xE6 == 0xE2
+    )
+
+
+def _validate_audio(uploaded_file, extension):
+    if uploaded_file.size > MAX_AUDIO_BYTES:
+        raise ValidationError(_("Sounds may not exceed 5 MB."))
+
+    if extension not in {".mp3", ".ogg", ".wav"}:
+        raise ValidationError(_("Use an MP3, OGG, or WAV sound."))
+
+    position = uploaded_file.tell()
+    header = uploaded_file.read(12)
+    _rewind(uploaded_file, position)
+
+    if not _is_audio(header, extension):
+        raise ValidationError(_("The uploaded sound is invalid."))
+
+
 def asset_content_type(filename):
     extension = Path(filename).suffix.lower()
     return {
         ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg",
+        ".gif": "image/gif",
         ".png": "image/png",
         ".webp": "image/webp",
+        ".mp3": "audio/mpeg",
+        ".ogg": "audio/ogg",
+        ".wav": "audio/wav",
         ".woff": "font/woff",
         ".woff2": "font/woff2",
         ".ttf": "font/ttf",
