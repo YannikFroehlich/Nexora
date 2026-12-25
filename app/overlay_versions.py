@@ -66,10 +66,16 @@ def overlay_type_for(overlay):
     raise TypeError("Unsupported overlay model")
 
 
+def _asset_fields(overlay):
+    if isinstance(overlay, TwitchAlertOverlay):
+        return BRANDING_FIELDS + TwitchAlertOverlay.MEDIA_ASSET_FIELDS
+    return BRANDING_FIELDS
+
+
 def _snapshot(overlay):
     snapshot = {
         "payload": overlay_transfer.export_payload(overlay),
-        "assets": {field: getattr(overlay, f"{field}_id") for field in BRANDING_FIELDS},
+        "assets": {field: getattr(overlay, f"{field}_id") for field in _asset_fields(overlay)},
     }
     if isinstance(overlay, WinChallenge):
         # Exports carry no ids; a restore needs them to find each game's current wins.
@@ -391,6 +397,9 @@ def _restore_twitch_alert(overlay, payload, assets):
     form_data = copy.deepcopy(payload["overlay"])
     form_data.setdefault("font_family", overlay.FONT_SYSTEM)
     form_data.update(_branding_data(overlay.owner, assets))
+    for field in TwitchAlertOverlay.MEDIA_ASSET_FIELDS:
+        kind = OverlayAsset.KIND_AUDIO if "_sound_" in field else OverlayAsset.KIND_IMAGE
+        form_data[field] = _asset_id(overlay.owner, assets, field, kind)
     form = TwitchAlertOverlayForm(
         data=form_data,
         instance=overlay,

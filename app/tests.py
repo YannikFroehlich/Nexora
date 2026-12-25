@@ -834,6 +834,7 @@ class UploadValidatorTests(SimpleTestCase):
             ("logo.JPG", "JPEG"),
             ("logo.jpeg", "JPEG"),
             ("logo.webp", "WEBP"),
+            ("logo.gif", "GIF"),
         ):
             with self.subTest(name=name):
                 uploaded = SimpleUploadedFile(name, self.image_bytes(image_format))
@@ -844,13 +845,12 @@ class UploadValidatorTests(SimpleTestCase):
         self.assert_rejected(SimpleUploadedFile("logo.png", self.image_bytes()), "script")
 
     def test_image_with_disallowed_extension_is_rejected(self):
-        for name in ("logo.gif", "logo.svg", "logo.png.html", "logo", "logo.exe"):
+        for name in ("logo.bmp", "logo.svg", "logo.png.html", "logo", "logo.exe"):
             with self.subTest(name=name):
                 self.assert_rejected(SimpleUploadedFile(name, self.image_bytes()), "image")
 
     def test_image_content_must_match_an_allowed_format(self):
         for content in (
-            self.image_bytes("GIF"),
             self.image_bytes("BMP"),
             b"<svg onload=alert(1)></svg>",
             b"",
@@ -2117,6 +2117,8 @@ class YfComponentWidgetTests(TestCase):
                             expected = "yf-select"
                         elif isinstance(widget, django_forms.FileInput):
                             expected = "yf-file"
+                        elif widget.input_type == "range":
+                            expected = "yf-range"
                         self.assertEqual(widget.attrs.get("class"), expected)
                     checked += 1
         self.assertGreater(checked, 100)

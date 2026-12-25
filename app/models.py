@@ -53,9 +53,11 @@ def overlay_asset_upload_to(instance, filename):
 class OverlayAsset(models.Model):
     KIND_IMAGE = "image"
     KIND_FONT = "font"
+    KIND_AUDIO = "audio"
     KIND_CHOICES = (
         (KIND_IMAGE, _("Image")),
         (KIND_FONT, _("Font")),
+        (KIND_AUDIO, _("Sound")),
     )
 
     owner = models.ForeignKey(
@@ -2739,6 +2741,17 @@ class ChatOverlay(OverlayBrandingMixin, models.Model):
         }
 
 
+def _alert_asset_field(kind):
+    return models.ForeignKey(
+        OverlayAsset,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        blank=True,
+        null=True,
+        limit_choices_to={"kind": kind},
+    )
+
+
 class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
     """Follow, subscription, gift, cheer and raid alerts delivered through Twitch EventSub."""
 
@@ -2769,6 +2782,12 @@ class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
         "cheer": _("{name} cheered {amount} bits!"),
         "raid": _("{name} is raiding with {amount} viewers!"),
     }
+
+    MEDIA_ASSET_FIELDS = tuple(
+        f"{event_type}_{media}_asset"
+        for event_type in ("follow", "subscription", "gift", "cheer", "raid")
+        for media in ("sound", "image")
+    )
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -2808,6 +2827,18 @@ class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
     gift_text = models.CharField(max_length=120, blank=True)
     cheer_text = models.CharField(max_length=120, blank=True)
     raid_text = models.CharField(max_length=120, blank=True)
+
+    # Own sound and image per alert type; without one the built-in sound and symbol are used.
+    follow_sound_asset = _alert_asset_field(OverlayAsset.KIND_AUDIO)
+    follow_image_asset = _alert_asset_field(OverlayAsset.KIND_IMAGE)
+    subscription_sound_asset = _alert_asset_field(OverlayAsset.KIND_AUDIO)
+    subscription_image_asset = _alert_asset_field(OverlayAsset.KIND_IMAGE)
+    gift_sound_asset = _alert_asset_field(OverlayAsset.KIND_AUDIO)
+    gift_image_asset = _alert_asset_field(OverlayAsset.KIND_IMAGE)
+    cheer_sound_asset = _alert_asset_field(OverlayAsset.KIND_AUDIO)
+    cheer_image_asset = _alert_asset_field(OverlayAsset.KIND_IMAGE)
+    raid_sound_asset = _alert_asset_field(OverlayAsset.KIND_AUDIO)
+    raid_image_asset = _alert_asset_field(OverlayAsset.KIND_IMAGE)
 
     design_template = models.CharField(
         max_length=20,
@@ -2897,6 +2928,14 @@ class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
             if enabled
         ]
 
+    def alert_media(self, media):
+        """URLs by event type; `media` is "sound" or "image"."""
+        assets = {
+            event_type: getattr(self, f"{event_type}_{media}_asset")
+            for event_type in self.DEFAULT_TEXTS
+        }
+        return {event_type: asset.public_url for event_type, asset in assets.items() if asset}
+
     def alert_texts(self):
         custom = {
             TwitchAlertEvent.TYPE_FOLLOW: self.follow_text,
@@ -2941,6 +2980,8 @@ class TwitchAlertOverlay(OverlayBrandingMixin, models.Model):
                 "duration_seconds": self.alert_duration_seconds,
                 "show_user_message": self.show_user_message,
                 "texts": self.alert_texts(),
+                "sounds": self.alert_media("sound"),
+                "images": self.alert_media("image"),
                 "sound": self.sound_type,
                 "volume": self.sound_volume,
             },

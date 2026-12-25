@@ -247,7 +247,12 @@ def twitch_eventsub_callback(request):
 
 def public_twitch_alert(public_token):
     return get_object_or_404(
-        TwitchAlertOverlay.objects.select_related("font_asset", "logo_asset", "background_asset"),
+        TwitchAlertOverlay.objects.select_related(
+            "font_asset",
+            "logo_asset",
+            "background_asset",
+            *TwitchAlertOverlay.MEDIA_ASSET_FIELDS,
+        ),
         public_token=public_token,
     )
 

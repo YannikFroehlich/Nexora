@@ -147,6 +147,7 @@ Play follow, subscription, gift, cheer and raid alerts as they happen on your ch
 - Custom alert texts with `{name}` and `{amount}` placeholders, optional user message
 - Minimal, glass and neon designs with pop, slide or fade animation
 - Built-in alert sounds with adjustable volume and alert duration
+- Own sound (MP3, OGG, WAV) and own image or GIF for each alert type, with a preview in the editor
 - Test alerts in the editor, so the design can be tried without a live event
 
 ### 🏅 Latest Events overlay
@@ -202,7 +203,7 @@ A full-screen 1920 × 1080 scene for the start, breaks, and end of a stream.
 - Automatic version history with the 30 most recent distinct states and one-click restore
 - Built-in font presets including Arial, Verdana, Georgia, Times New Roman, and Courier New
 - Reusable custom fonts, logos, and background images across all overlay types
-- Validated image uploads (PNG, JPEG, WebP up to 5 MB) and font uploads (WOFF, WOFF2, TTF, OTF up to 3 MB)
+- Validated image uploads (PNG, JPEG, GIF, WebP up to 5 MB), font uploads (WOFF, WOFF2, TTF, OTF up to 3 MB) and sound uploads (MP3, OGG, WAV up to 5 MB)
 - Automatic adoption of existing ownerless overlays by the first registered account
 - SQLite database for local development
 - Version display based on the `VERSION` file

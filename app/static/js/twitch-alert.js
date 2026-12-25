@@ -41,6 +41,23 @@
         } catch { /* Audio is optional in restricted browser contexts. */ }
     };
 
+    let currentAudio = null;
+    const playAlertSound = (url, fallbackSound, volume) => {
+        currentAudio?.pause();
+        currentAudio = null;
+        if (!url) {
+            playSound(fallbackSound, volume);
+            return;
+        }
+        if (volume <= 0) return;
+        const audio = new Audio(url);
+        audio.volume = Math.min(volume / 100, 1);
+        currentAudio = audio;
+        // A deleted or unreadable file must not leave the alert silent.
+        audio.addEventListener("error", () => playSound(fallbackSound, volume), {once: true});
+        audio.play().catch(() => { /* The error event covers files, autoplay rules need no fallback. */ });
+    };
+
     // Builds "{name} cheered {amount} bits!" as DOM nodes; viewer names never touch innerHTML.
     const fillTitle = (node, template, event) => {
         node.replaceChildren();
@@ -60,6 +77,7 @@
     const createAlerts = (overlay, initialState, {sampleEvent = null} = {}) => {
         const card = overlay.querySelector("[data-alert-card]");
         const icon = card.querySelector("[data-alert-icon]");
+        const image = card.querySelector("[data-alert-image]");
         const title = card.querySelector("[data-alert-title]");
         const message = card.querySelector("[data-alert-message]");
         let settings = initialState.settings || {};
@@ -69,10 +87,25 @@
         let shownEvent = null;
         let lastSeenId = Math.max(0, ...(initialState.events || []).map((event) => event.id || 0));
 
+        const showImage = (url) => {
+            // Setting the same src again would restart a GIF on every poll.
+            if ((image.getAttribute("src") || "") !== url) {
+                if (url) image.src = url;
+                else image.removeAttribute("src");
+            }
+            image.hidden = !url;
+            icon.hidden = Boolean(url);
+        };
+        image.addEventListener("error", () => {
+            image.hidden = true;
+            icon.hidden = false;
+        });
+
         const render = (event) => {
             shownEvent = event;
             card.dataset.type = event.type;
             icon.textContent = ICONS[event.type] || ICONS.follow;
+            showImage((settings.images || {})[event.type] || "");
             fillTitle(title, (settings.texts || {})[event.type], event);
             const showMessage = Boolean(settings.show_user_message && event.message);
             message.textContent = showMessage ? event.message : "";
@@ -102,7 +135,11 @@
             card.classList.remove("is-entering", "is-leaving");
             void card.offsetWidth;
             card.classList.add("is-entering");
-            playSound(settings.sound, numberValue(settings.volume, 70));
+            playAlertSound(
+                (settings.sounds || {})[event.type],
+                settings.sound,
+                numberValue(settings.volume, 70),
+            );
             const duration = Math.max(numberValue(settings.duration_seconds, 6), 2) * 1000;
             window.setTimeout(() => {
                 card.classList.add("is-leaving");
@@ -200,6 +237,13 @@
         ]),
     );
 
+    const assetsFromForm = (media) => Object.fromEntries(
+        Array.from(form.querySelectorAll(`[data-alert-${media}-field]`)).map((field) => [
+            field.getAttribute(`data-alert-${media}-field`),
+            field.selectedOptions[0]?.dataset.assetUrl || "",
+        ]),
+    );
+
     const updatePreview = () => {
         const color = fieldValue("background_color", "#0b1020");
         const opacity = Math.min(Math.max(numberValue(fieldValue("background_opacity", 86)), 0), 100);
@@ -208,6 +252,8 @@
             duration_seconds: numberValue(fieldValue("alert_duration_seconds", 6), 6),
             show_user_message: checked("show_user_message"),
             texts: textsFromForm(),
+            sounds: assetsFromForm("sound"),
+            images: assetsFromForm("image"),
             sound: fieldValue("sound_type", "chime"),
             volume: numberValue(fieldValue("sound_volume", 70), 70),
         });
@@ -238,6 +284,13 @@
         cheer: {amount: 500, message: ""},
         raid: {amount: 42, message: ""},
     };
+    // Only in this editor, unlike the test alerts, which OBS plays too.
+    editor.querySelectorAll("[data-alert-preview]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const type = button.dataset.alertPreview;
+            alerts.play({type, name: "NexoraFan", ...previewEvents[type]});
+        });
+    });
     const csrfToken = () => editor.querySelector("[name=csrfmiddlewaretoken]")?.value || "";
 
     editor.querySelectorAll("[data-alert-test]").forEach((button) => {
