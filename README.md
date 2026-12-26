@@ -475,9 +475,10 @@ Set an `_ATTEMPTS` value to `0` to disable that limit. Once the limit is hit,
 login and signup show a generic form error and password reset silently
 redirects to the same "check your email" page as a real request, so none of
 the three endpoints reveals that it is throttled. The counters live in
-Django's default in-process cache (`LocMemCache`), so they are per worker
-process — the Docker deployment runs Gunicorn with 3 workers, so the
-effective limit is up to roughly 3× the configured value there.
+Django's default in-process cache (`LocMemCache`), so the Docker deployment runs
+Gunicorn with one worker process and 8 threads. More worker processes would each
+count on their own; add a shared cache before raising `--workers`. IPv6 visitors
+are counted per /64 network.
 
 ## 🎥 Add an overlay to OBS
 

@@ -1,5 +1,7 @@
 """Cache-based request throttling for public authentication endpoints."""
 
+import ipaddress
+
 from django.conf import settings
 from django.core.cache import cache
 
@@ -17,17 +19,29 @@ def client_ip(request):
     return request.META.get("REMOTE_ADDR") or "unknown"
 
 
-def register_attempt(request, scope, max_attempts, window_seconds):
-    """Record one attempt for (scope, client IP) and report whether the limit is exceeded.
+def client_network(request):
+    """Return the client IP, or its /64 for IPv6: one connection owns the whole /64."""
 
-    Uses the default cache as a fixed-window counter per worker process. Set
+    address = client_ip(request)
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    return str(ipaddress.ip_network((ip, 64), strict=False)) if ip.version == 6 else str(ip)
+
+
+def register_attempt(request, scope, max_attempts, window_seconds):
+    """Record one attempt for (scope, client network) and report whether the limit is exceeded.
+
+    Uses the default cache as a fixed-window counter. LocMemCache counts per process, so the
+    Dockerfile runs a single Gunicorn worker with threads. Set
     max_attempts to 0 to disable throttling for a scope.
     """
 
     if max_attempts <= 0:
         return False
 
-    key = f"ratelimit:{scope}:{client_ip(request)}"
+    key = f"ratelimit:{scope}:{client_network(request)}"
 
     try:
         count = cache.incr(key)
