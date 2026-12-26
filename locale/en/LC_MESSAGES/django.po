@@ -107,10 +107,6 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: .\app\forms.py:404
-msgid "My logo or font"
-msgstr ""
-
 #: .\app\forms.py:496 .\app\forms.py:670
 msgid "Overlay title"
 msgstr ""
@@ -3242,12 +3238,6 @@ msgstr ""
 msgid "Upload a new asset"
 msgstr ""
 
-#: .\app\templates\app\partials\_overlay_branding_controls.html:35
-msgid ""
-"Images: PNG, JPEG or WebP up to 5 MB. Fonts: WOFF, WOFF2, TTF or OTF up to 3 "
-"MB."
-msgstr ""
-
 #: .\app\templates\app\partials\_overlay_branding_controls.html:51
 msgid "Upload asset"
 msgstr ""
@@ -4771,10 +4761,6 @@ msgstr ""
 msgid "Images may not exceed 5 MB."
 msgstr ""
 
-#: .\app\upload_validators.py:47 .\app\upload_validators.py:53
-msgid "Use a PNG, JPEG, or WebP image."
-msgstr ""
-
 #: .\app\upload_validators.py:56 .\app\upload_validators.py:60
 msgid "The image dimensions are too large."
 msgstr ""
@@ -5860,4 +5846,53 @@ msgstr ""
 msgid ""
 "Encrypted backups are stored with Cloudflare. They may still contain "
 "deleted data for about a year."
+msgstr ""
+
+#: app/forms.py
+msgid "Own sound"
+msgstr ""
+
+#: app/forms.py
+msgid "Own image or GIF"
+msgstr ""
+
+#: app/templates/app/twitch_alert/create.html
+msgid "Own sounds and images"
+msgstr ""
+
+#: app/templates/app/twitch_alert/create.html
+msgid "Without a selection, the alert uses the sound above and its symbol. Upload files under Branding."
+msgstr ""
+
+#: app/templates/app/twitch_alert/create.html
+#, python-format
+msgid "Preview %(alert)s"
+msgstr ""
+
+#: app/models.py
+msgid "Sound"
+msgstr ""
+
+#: app/forms.py
+msgid "My logo, font or sound"
+msgstr ""
+
+#: app/upload_validators.py
+msgid "Use a PNG, JPEG, GIF, or WebP image."
+msgstr ""
+
+#: app/upload_validators.py
+msgid "Sounds may not exceed 5 MB."
+msgstr ""
+
+#: app/upload_validators.py
+msgid "Use an MP3, OGG, or WAV sound."
+msgstr ""
+
+#: app/upload_validators.py
+msgid "The uploaded sound is invalid."
+msgstr ""
+
+#: app/templates/app/twitch_alert/create.html
+msgid "Images: PNG, JPEG, GIF or WebP up to 5 MB. Fonts: WOFF, WOFF2, TTF or OTF up to 3 MB. Sounds for Twitch alerts: MP3, OGG or WAV up to 5 MB."
 msgstr ""

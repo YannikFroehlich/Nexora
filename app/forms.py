@@ -26,6 +26,7 @@ from app.models import (
     ScoreParticipant,
     SpotifyOverlay,
     TimerOverlay,
+    TwitchAlertEvent,
     TwitchAlertOverlay,
     TwitchGoalOverlay,
     WinChallenge,
@@ -50,6 +51,23 @@ class OverlayAssetSelect(forms.Select):
         return option
 
 
+def _owner_assets(owner):
+    if owner and owner.is_authenticated:
+        return OverlayAsset.objects.filter(owner=owner)
+    return OverlayAsset.objects.none()
+
+
+def _configure_asset_field(field, queryset, label, attrs):
+    field.queryset = queryset
+    field.label = label
+    field.required = False
+    field.empty_label = _("None")
+    widget_attrs = {"class": SELECT_CLASS, **attrs}
+    if not queryset.exists():
+        widget_attrs.update({"disabled": True, "aria-disabled": "true"})
+    field.widget = OverlayAssetSelect(attrs=widget_attrs, choices=field.choices)
+
+
 def _configure_branding_fields(form, asset_owner):
     font_family = form.fields.get("font_family")
     if font_family is not None:
@@ -62,11 +80,7 @@ def _configure_branding_fields(form, asset_owner):
             }
         )
 
-    owner_assets = (
-        OverlayAsset.objects.filter(owner=asset_owner)
-        if asset_owner and asset_owner.is_authenticated
-        else OverlayAsset.objects.none()
-    )
+    owner_assets = _owner_assets(asset_owner)
     field_config = {
         "font_asset": (OverlayAsset.KIND_FONT, _("Custom font")),
         "logo_asset": (OverlayAsset.KIND_IMAGE, _("Logo")),
@@ -77,24 +91,8 @@ def _configure_branding_fields(form, asset_owner):
         field = form.fields.get(field_name)
         if field is None:
             continue
-        field.queryset = owner_assets.filter(kind=kind)
-        field.label = label
-        field.required = False
-        field.empty_label = _("None")
-        widget_attrs = {
-            "class": SELECT_CLASS,
-            "data-branding-field": field_name,
-        }
-        if not field.queryset.exists():
-            widget_attrs.update(
-                {
-                    "disabled": True,
-                    "aria-disabled": "true",
-                }
-            )
-        field.widget = OverlayAssetSelect(
-            attrs=widget_attrs,
-            choices=field.choices,
+        _configure_asset_field(
+            field, owner_assets.filter(kind=kind), label, {"data-branding-field": field_name}
         )
 
 
@@ -417,7 +415,7 @@ class OverlayAssetUploadForm(forms.ModelForm):
             "name": forms.TextInput(
                 attrs={
                     "class": BASE_INPUT_CLASS,
-                    "placeholder": _("My logo or font"),
+                    "placeholder": _("My logo, font or sound"),
                     "form": "overlay-asset-upload-form",
                 }
             ),
@@ -430,7 +428,7 @@ class OverlayAssetUploadForm(forms.ModelForm):
             "file": forms.FileInput(
                 attrs={
                     "class": FILE_CLASS,
-                    "accept": ".png,.jpg,.jpeg,.webp,.woff,.woff2,.ttf,.otf",
+                    "accept": ".png,.jpg,.jpeg,.gif,.webp,.woff,.woff2,.ttf,.otf,.mp3,.ogg,.wav",
                     "form": "overlay-asset-upload-form",
                 }
             ),
@@ -2374,6 +2372,7 @@ class TwitchAlertOverlayForm(forms.ModelForm):
             "font_asset",
             "logo_asset",
             "background_asset",
+            *TwitchAlertOverlay.MEDIA_ASSET_FIELDS,
         )
         labels = {
             "name": _("Overlay name"),
@@ -2425,7 +2424,7 @@ class TwitchAlertOverlayForm(forms.ModelForm):
             "animation": forms.Select(attrs={"class": SELECT_CLASS}),
             "sound_type": forms.Select(attrs={"class": SELECT_CLASS}),
             "sound_volume": forms.NumberInput(
-                attrs={"class": BASE_INPUT_CLASS, "min": 0, "max": 100, "step": 1}
+                attrs={"type": "range", "class": "yf-range", "min": 0, "max": 100, "step": 1}
             ),
             "background_color": ColorInput(),
             "background_opacity": forms.NumberInput(
@@ -2450,6 +2449,18 @@ class TwitchAlertOverlayForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         _configure_branding_fields(self, asset_owner)
         self.fields["name"].required = False
+        owner_assets = _owner_assets(asset_owner)
+        for event_type in TwitchAlertOverlay.DEFAULT_TEXTS:
+            for media, kind, label in (
+                ("sound", OverlayAsset.KIND_AUDIO, _("Own sound")),
+                ("image", OverlayAsset.KIND_IMAGE, _("Own image or GIF")),
+            ):
+                _configure_asset_field(
+                    self.fields[f"{event_type}_{media}_asset"],
+                    owner_assets.filter(kind=kind),
+                    label,
+                    {f"data-alert-{media}-field": event_type},
+                )
         defaults = TwitchAlertOverlay.DEFAULT_TEXTS
         for field_name in self.TEXT_FIELDS:
             event_type = field_name.removesuffix("_text")
@@ -2468,6 +2479,19 @@ class TwitchAlertOverlayForm(forms.ModelForm):
 
         if not self.is_bound and self.instance.pk is None:
             self.initial["name"] = _("Twitch Alerts")
+
+    def media_rows(self):
+        return [
+            {
+                "type": event_type,
+                "label": label,
+                "fields": (
+                    self[f"{event_type}_sound_asset"],
+                    self[f"{event_type}_image_asset"],
+                ),
+            }
+            for event_type, label in TwitchAlertEvent.TYPE_CHOICES
+        ]
 
     def clean_name(self):
         return self.cleaned_data["name"].strip() or "Twitch Alerts"

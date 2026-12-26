@@ -147,6 +147,7 @@ Play follow, subscription, gift, cheer and raid alerts as they happen on your ch
 - Custom alert texts with `{name}` and `{amount}` placeholders, optional user message
 - Minimal, glass and neon designs with pop, slide or fade animation
 - Built-in alert sounds with adjustable volume and alert duration
+- Own sound (MP3, OGG, WAV) and own image or GIF for each alert type, with a preview in the editor
 - Test alerts in the editor, so the design can be tried without a live event
 
 ### 🏅 Latest Events overlay
@@ -202,7 +203,7 @@ A full-screen 1920 × 1080 scene for the start, breaks, and end of a stream.
 - Automatic version history with the 30 most recent distinct states and one-click restore
 - Built-in font presets including Arial, Verdana, Georgia, Times New Roman, and Courier New
 - Reusable custom fonts, logos, and background images across all overlay types
-- Validated image uploads (PNG, JPEG, WebP up to 5 MB) and font uploads (WOFF, WOFF2, TTF, OTF up to 3 MB)
+- Validated image uploads (PNG, JPEG, GIF, WebP up to 5 MB), font uploads (WOFF, WOFF2, TTF, OTF up to 3 MB) and sound uploads (MP3, OGG, WAV up to 5 MB)
 - Automatic adoption of existing ownerless overlays by the first registered account
 - SQLite database for local development
 - Version display based on the `VERSION` file
@@ -474,9 +475,10 @@ Set an `_ATTEMPTS` value to `0` to disable that limit. Once the limit is hit,
 login and signup show a generic form error and password reset silently
 redirects to the same "check your email" page as a real request, so none of
 the three endpoints reveals that it is throttled. The counters live in
-Django's default in-process cache (`LocMemCache`), so they are per worker
-process — the Docker deployment runs Gunicorn with 3 workers, so the
-effective limit is up to roughly 3× the configured value there.
+Django's default in-process cache (`LocMemCache`), so the Docker deployment runs
+Gunicorn with one worker process and 8 threads. More worker processes would each
+count on their own; add a shared cache before raising `--workers`. IPv6 visitors
+are counted per /64 network.
 
 ## 🎥 Add an overlay to OBS
 

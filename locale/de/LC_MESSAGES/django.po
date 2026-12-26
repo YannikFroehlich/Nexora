@@ -109,10 +109,6 @@ msgstr "Dateityp"
 msgid "File"
 msgstr "Datei"
 
-#: .\app\forms.py:404
-msgid "My logo or font"
-msgstr "Mein Logo oder meine Schriftart"
-
 #: .\app\forms.py:496 .\app\forms.py:670
 msgid "Overlay title"
 msgstr "Overlay-Titel"
@@ -3295,14 +3291,6 @@ msgstr ""
 msgid "Upload a new asset"
 msgstr "Neue Datei hochladen"
 
-#: .\app\templates\app\partials\_overlay_branding_controls.html:35
-msgid ""
-"Images: PNG, JPEG or WebP up to 5 MB. Fonts: WOFF, WOFF2, TTF or OTF up to 3 "
-"MB."
-msgstr ""
-"Bilder: PNG, JPEG oder WebP bis 5 MB. Schriftarten: WOFF, WOFF2, TTF oder "
-"OTF bis 3 MB."
-
 #: .\app\templates\app\partials\_overlay_branding_controls.html:51
 msgid "Upload asset"
 msgstr "Datei hochladen"
@@ -4971,10 +4959,6 @@ msgstr "Wähle einen gültigen Dateityp."
 msgid "Images may not exceed 5 MB."
 msgstr "Bilder dürfen nicht größer als 5 MB sein."
 
-#: .\app\upload_validators.py:47 .\app\upload_validators.py:53
-msgid "Use a PNG, JPEG, or WebP image."
-msgstr "Verwende ein PNG-, JPEG- oder WebP-Bild."
-
 #: .\app\upload_validators.py:56 .\app\upload_validators.py:60
 msgid "The image dimensions are too large."
 msgstr "Die Bildabmessungen sind zu groß."
@@ -6184,3 +6168,52 @@ msgstr "Chat-Spiele öffnen"
 #: app/templates/app/privacy.html
 msgid "The chat game overlay also reads the public Twitch chat directly in that browser. The names of the entrants are stored only there, for up to 12 hours, and are not sent to Nexora."
 msgstr "Auch das Chat-Spiel-Overlay liest den öffentlichen Twitch-Chat direkt in diesem Browser. Die Namen der Teilnehmer werden nur dort gespeichert, höchstens 12 Stunden, und nicht an Nexora geschickt."
+
+#: app/forms.py
+msgid "Own sound"
+msgstr "Eigener Sound"
+
+#: app/forms.py
+msgid "Own image or GIF"
+msgstr "Eigenes Bild oder GIF"
+
+#: app/templates/app/twitch_alert/create.html
+msgid "Own sounds and images"
+msgstr "Eigene Sounds und Bilder"
+
+#: app/templates/app/twitch_alert/create.html
+msgid "Without a selection, the alert uses the sound above and its symbol. Upload files under Branding."
+msgstr "Ohne Auswahl nutzt der Alert den Sound oben und sein Symbol. Dateien lädst du unter Branding hoch."
+
+#: app/templates/app/twitch_alert/create.html
+#, python-format
+msgid "Preview %(alert)s"
+msgstr "%(alert)s: Vorschau"
+
+#: app/models.py
+msgid "Sound"
+msgstr "Sound"
+
+#: app/forms.py
+msgid "My logo, font or sound"
+msgstr "Mein Logo, meine Schriftart oder mein Sound"
+
+#: app/upload_validators.py
+msgid "Use a PNG, JPEG, GIF, or WebP image."
+msgstr "Verwende ein PNG-, JPEG-, GIF- oder WebP-Bild."
+
+#: app/upload_validators.py
+msgid "Sounds may not exceed 5 MB."
+msgstr "Sounds dürfen höchstens 5 MB groß sein."
+
+#: app/upload_validators.py
+msgid "Use an MP3, OGG, or WAV sound."
+msgstr "Verwende einen Sound im Format MP3, OGG oder WAV."
+
+#: app/upload_validators.py
+msgid "The uploaded sound is invalid."
+msgstr "Der hochgeladene Sound ist ungültig."
+
+#: app/templates/app/twitch_alert/create.html
+msgid "Images: PNG, JPEG, GIF or WebP up to 5 MB. Fonts: WOFF, WOFF2, TTF or OTF up to 3 MB. Sounds for Twitch alerts: MP3, OGG or WAV up to 5 MB."
+msgstr "Bilder: PNG, JPEG, GIF oder WebP bis 5 MB. Schriftarten: WOFF, WOFF2, TTF oder OTF bis 3 MB. Sounds für Twitch-Alerts: MP3, OGG oder WAV bis 5 MB."

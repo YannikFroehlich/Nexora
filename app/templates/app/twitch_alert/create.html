@@ -154,6 +154,23 @@
                             {% endfor %}
                         </div>
 
+                        <fieldset class="alert-fieldset">
+                            <legend>{% translate "Own sounds and images" %}</legend>
+                            <p>{% translate "Without a selection, the alert uses the sound above and its symbol. Upload files under Branding." %}</p>
+                            {% for row in form.media_rows %}
+                                <div class="alert-media" role="group" aria-labelledby="alert-media-{{ row.type }}">
+                                    <strong id="alert-media-{{ row.type }}">{{ row.label }}</strong>
+                                    <button class="btn glass-design" type="button" data-alert-preview="{{ row.type }}" aria-label="{% blocktranslate with alert=row.label %}Preview {{ alert }}{% endblocktranslate %}">{% translate "Preview" %}</button>
+                                    {% for field in row.fields %}
+                                        <div class="timer-field">
+                                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                            {{ field }}{{ field.errors }}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                        </fieldset>
+
                         <div class="timer-field-grid timer-field-grid--colors">
                             {% for field in form %}
                                 {% if field.name == "background_color" or field.name == "text_color" or field.name == "accent_color" or field.name == "border_color" %}

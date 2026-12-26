@@ -834,6 +834,7 @@ class UploadValidatorTests(SimpleTestCase):
             ("logo.JPG", "JPEG"),
             ("logo.jpeg", "JPEG"),
             ("logo.webp", "WEBP"),
+            ("logo.gif", "GIF"),
         ):
             with self.subTest(name=name):
                 uploaded = SimpleUploadedFile(name, self.image_bytes(image_format))
@@ -844,13 +845,12 @@ class UploadValidatorTests(SimpleTestCase):
         self.assert_rejected(SimpleUploadedFile("logo.png", self.image_bytes()), "script")
 
     def test_image_with_disallowed_extension_is_rejected(self):
-        for name in ("logo.gif", "logo.svg", "logo.png.html", "logo", "logo.exe"):
+        for name in ("logo.bmp", "logo.svg", "logo.png.html", "logo", "logo.exe"):
             with self.subTest(name=name):
                 self.assert_rejected(SimpleUploadedFile(name, self.image_bytes()), "image")
 
     def test_image_content_must_match_an_allowed_format(self):
         for content in (
-            self.image_bytes("GIF"),
             self.image_bytes("BMP"),
             b"<svg onload=alert(1)></svg>",
             b"",
@@ -2117,6 +2117,8 @@ class YfComponentWidgetTests(TestCase):
                             expected = "yf-select"
                         elif isinstance(widget, django_forms.FileInput):
                             expected = "yf-file"
+                        elif widget.input_type == "range":
+                            expected = "yf-range"
                         self.assertEqual(widget.attrs.get("class"), expected)
                     checked += 1
         self.assertGreater(checked, 100)
@@ -5890,6 +5892,27 @@ class RateLimitTests(TestCase):
         )
 
         self.assertContains(response, 'class="auth-error-summary"')
+
+    @override_settings(
+        LOGIN_RATE_LIMIT_ATTEMPTS=2,
+        LOGIN_RATE_LIMIT_WINDOW_SECONDS=300,
+        CLIENT_IP_HEADER="CF-Connecting-IP",
+    )
+    def test_login_limit_counts_an_ipv6_network_as_one_visitor(self):
+        def sign_in(ip, password):
+            return self.client.post(
+                reverse("login"),
+                {"username": "throttle-user", "password": password},
+                HTTP_CF_CONNECTING_IP=ip,
+            )
+
+        sign_in("2001:db8:0:1::1", "wrong")
+        sign_in("2001:db8:0:1::2", "wrong")
+        blocked = sign_in("2001:db8:0:1::3", "Correct-Password-2026!")
+        other_network = sign_in("2001:db8:0:2::1", "Correct-Password-2026!")
+
+        self.assertContains(blocked, 'class="auth-error-summary"')
+        self.assertRedirects(other_network, reverse("home"))
 
     @override_settings(LOGIN_RATE_LIMIT_ATTEMPTS=0)
     def test_login_rate_limit_can_be_disabled(self):
