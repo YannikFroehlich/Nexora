@@ -6324,3 +6324,14 @@ class TitleSuffixTests(TestCase):
             for title in pattern.findall(template.read_text(encoding="utf-8")):
                 with self.subTest(template=template.name):
                     self.assertEqual(title, title.strip())
+
+    def test_content_security_policy_only_runs_our_own_scripts(self):
+        policy = self.client.get(reverse("login")).headers["Content-Security-Policy"]
+        script_src = next(part for part in policy.split("; ") if part.startswith("script-src"))
+        self.assertEqual(script_src, "script-src 'self' https://www.googletagmanager.com")
+
+        # The browser blocks inline scripts and handlers, so none may come back.
+        inline = re.compile(r"<script(?![^>]*\b(?:src=|type=\"application/json\"))|\son\w+=\"")
+        for template in Path(settings.BASE_DIR, "app", "templates").rglob("*.html"):
+            with self.subTest(template=template.name):
+                self.assertIsNone(inline.search(template.read_text(encoding="utf-8")))

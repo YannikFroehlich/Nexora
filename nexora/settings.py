@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.csp import CSP
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -185,6 +186,33 @@ TWITCH_METRIC_CACHE_SECONDS = _environment_non_negative_int(
 OIDC_ISSUER = os.environ.get("OIDC_ISSUER", "").strip().rstrip("/")
 OIDC_CLIENT_ID = os.environ.get("OIDC_CLIENT_ID", "").strip()
 OIDC_CLIENT_SECRET = os.environ.get("OIDC_CLIENT_SECRET", "").strip()
+
+# Scripts only from our own files, so injected markup cannot run code. Styles stay inline-friendly:
+# overlays and templates set many style attributes.
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, "https://www.googletagmanager.com"],
+    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE],
+    "img-src": [CSP.SELF, "data:", "blob:", "https:"],
+    "media-src": [CSP.SELF, "data:", "blob:"],
+    "font-src": [CSP.SELF, "data:"],
+    "connect-src": [
+        CSP.SELF,
+        "wss://irc-ws.chat.twitch.tv",
+        "https://api.betterttv.net",
+        "https://api.frankerfacez.com",
+        "https://7tv.io",
+        "https://api.ivr.fi",
+        "https://www.googletagmanager.com",
+        "https://*.google-analytics.com",
+    ],
+    "object-src": [CSP.NONE],
+    "base-uri": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
+    # Signing out redirects to Keycloak; browsers apply form-action to that redirect too.
+    "form-action": [CSP.SELF, *(["/".join(OIDC_ISSUER.split("/")[:3])] if OIDC_ISSUER else [])],
+}
+
 # Only members of this Keycloak group may sign in, e.g. dev-access on the dev instance.
 OIDC_REQUIRED_GROUP = os.environ.get("OIDC_REQUIRED_GROUP", "").strip()
 # Keycloak only: password sign-in stays open to staff as a break-glass login; sign-up and
@@ -223,6 +251,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",

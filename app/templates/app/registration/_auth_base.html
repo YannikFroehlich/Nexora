@@ -37,10 +37,6 @@
     </main>
 
     <footer class="yf-auth-foot yf-rise" style="--i:7"><a class="yf-link" href="https://my.yfserver.de">← {% translate "All apps" %}</a><span>Nexora · {% translate "part of" %} yfserver.de</span></footer>
-    <script>
-        // Focus the error summary so screen readers announce it (same as base.js on the other pages).
-        const errorSummary = document.querySelector("[data-error-summary]");
-        if (errorSummary) addEventListener("load", () => errorSummary.focus(), {once: true});
-    </script>
+    <script src="{% static 'js/auth.js' %}"></script>
 </body>
 </html>
