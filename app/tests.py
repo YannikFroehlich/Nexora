@@ -5893,6 +5893,27 @@ class RateLimitTests(TestCase):
 
         self.assertContains(response, 'class="auth-error-summary"')
 
+    @override_settings(
+        LOGIN_RATE_LIMIT_ATTEMPTS=2,
+        LOGIN_RATE_LIMIT_WINDOW_SECONDS=300,
+        CLIENT_IP_HEADER="CF-Connecting-IP",
+    )
+    def test_login_limit_counts_an_ipv6_network_as_one_visitor(self):
+        def sign_in(ip, password):
+            return self.client.post(
+                reverse("login"),
+                {"username": "throttle-user", "password": password},
+                HTTP_CF_CONNECTING_IP=ip,
+            )
+
+        sign_in("2001:db8:0:1::1", "wrong")
+        sign_in("2001:db8:0:1::2", "wrong")
+        blocked = sign_in("2001:db8:0:1::3", "Correct-Password-2026!")
+        other_network = sign_in("2001:db8:0:2::1", "Correct-Password-2026!")
+
+        self.assertContains(blocked, 'class="auth-error-summary"')
+        self.assertRedirects(other_network, reverse("home"))
+
     @override_settings(LOGIN_RATE_LIMIT_ATTEMPTS=0)
     def test_login_rate_limit_can_be_disabled(self):
         for _ in range(5):
