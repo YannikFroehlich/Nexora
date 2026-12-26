@@ -107,7 +107,18 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
             ]
         )
 
+        self.csp_violations = []
+        self.context.on(
+            "console",
+            lambda message: (
+                self.csp_violations.append(message.text)
+                if "Content Security Policy" in message.text
+                else None
+            ),
+        )
+
     def tearDown(self):
+        self.assertEqual(self.csp_violations, [])
         self.context.close()
         self.browser.close()
         self.playwright.stop()
@@ -122,6 +133,33 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
                 else route.abort()
             ),
         )
+
+    def test_pages_do_not_violate_the_content_security_policy(self):
+        # tearDown checks the collected violations.
+        self.block_external_requests(self.context)
+        page = self.context.new_page()
+        paths = [
+            reverse("home"),
+            reverse("about"),
+            reverse("privacy_policy"),
+            reverse("overlay_dashboard"),
+            reverse("timer_manage", args=[self.timer.pk]),
+            reverse("score_manage", args=[self.score.pk]),
+            reverse("twitch_goal_manage", args=[self.goal.pk]),
+            reverse("winchallenge_manage", args=[self.challenge.pk]),
+            reverse("scene_manage", args=[self.scene.pk]),
+            reverse("chat_manage", args=[self.chat.pk]),
+            reverse("twitch_alert_manage", args=[self.alerts.pk]),
+            reverse("recent_events_manage", args=[self.recent_events.pk]),
+            reverse("chat_game_manage", args=[self.chat_game.pk]),
+        ]
+        for path in paths:
+            response = page.goto(self.live_server_url + path)
+            self.assertEqual(response.status, 200, path)
+        self.context.clear_cookies()
+        for path in [reverse("login"), reverse("admin:login")]:
+            response = page.goto(self.live_server_url + path)
+            self.assertEqual(response.status, 200, path)
 
     def test_spotify_drag_autosave_undo_and_redo(self):
         page = self.context.new_page()
@@ -656,7 +694,7 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
 
         editor.locator("[data-replay-obs]").click()
         public.wait_for_function(
-            "document.querySelector('[data-twitch-goal-canvas]').classList.contains('is-celebrating-neon')",
+            "() => document.querySelector('[data-twitch-goal-canvas]').classList.contains('is-celebrating-neon')",
             timeout=6_000,
         )
         self.assertEqual(public.evaluate("window.__goalSoundPlayCount"), 1)
@@ -672,7 +710,7 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
 
         expect(editor.locator("[data-replay-obs]")).to_be_enabled(timeout=5_000)
         editor.locator("[data-replay-obs]").click()
-        public.wait_for_function("window.__goalSoundPlayCount === 1", timeout=6_000)
+        public.wait_for_function("() => window.__goalSoundPlayCount === 1", timeout=6_000)
         self.assertEqual(public.evaluate("window.__goalSoundPlayCount"), 1)
 
         reduced_context = self.browser.new_context(
@@ -686,7 +724,7 @@ class OverlayEditorBrowserTests(StaticLiveServerTestCase):
         expect(editor.locator("[data-replay-obs]")).to_be_enabled(timeout=5_000)
         editor.locator("[data-replay-obs]").click()
         reduced.wait_for_function(
-            "document.querySelector('[data-twitch-goal-canvas]').classList.contains('is-goal-flash')",
+            "() => document.querySelector('[data-twitch-goal-canvas]').classList.contains('is-goal-flash')",
             timeout=6_000,
         )
         self.assertFalse(
